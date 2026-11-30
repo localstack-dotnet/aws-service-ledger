@@ -30,7 +30,7 @@ public sealed class VerifyTests
         Assert.Equal(vendors, Vendors(lockSources["properties"]!.AsObject().Select(property => property.Key)));
         Assert.Equal(vendors, Vendors(Names(lockSources["required"]!)));
         Assert.Equal(vendors, Vendors(Names(snapshotSchema["properties"]!["source"]!["enum"]!)));
-        Assert.Equal(vendors, Vendors(Names(vendorCondition!["if"]!["properties"]!["source"]!["enum"]!)));
+        Assert.Equal(vendors, Names(vendorCondition!["if"]!["properties"]!["source"]!["enum"]!).Order(StringComparer.Ordinal));
         var pins = fixture.ReadJson("sources/sources.lock.json")["sources"]!.AsObject();
         Assert.Equal(vendors, Vendors(pins.Select(property => property.Key)));
         Assert.Equal(vendors, Vendors(Directory.EnumerateFiles(Path.Combine(fixture.Root, "snapshots"), "*.json")
