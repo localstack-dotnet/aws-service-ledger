@@ -15,6 +15,8 @@ internal sealed class CatalogFiles(string root)
     internal const string LedgerSchema = $"ledger.v{SchemaMajor}.schema.json";
     internal const string LedgerPath = "ledger.json";
     internal const string LockPath = "sources/sources.lock.json";
+    internal const string LockSchema = "sources-lock.schema.json";
+    internal const string SnapshotSchema = "snapshot.schema.json";
     internal const string AliasesPath = "aliases.json";
     internal const string GeneratedDirectory = "generated";
     internal const string CatalogMarkdownPath = $"{GeneratedCatalog}.md";
@@ -105,7 +107,7 @@ internal sealed class CatalogFiles(string root)
             throw new InvalidDataException($"{file} SHA-256 does not match {LockPath}.");
         }
 
-        var snapshot = Parse<Snapshot<T>>(bytes, file, "snapshot.schema.json");
+        var snapshot = Parse<Snapshot<T>>(bytes, file, SnapshotSchema);
         if (snapshot.Source != source || snapshot.Ref != pin.Ref || snapshot.Integrity != pin.Integrity)
         {
             throw new InvalidDataException($"{file} identity does not match {LockPath}.");

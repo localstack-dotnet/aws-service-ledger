@@ -4,6 +4,7 @@ using System.IO.Compression;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
+using static ServiceLedger.Generator;
 
 namespace ServiceLedger;
 
@@ -13,9 +14,10 @@ internal static class AwsSourceReaders
     {
         var clients = new Dictionary<string, string>(StringComparer.Ordinal);
         var shapes = new Dictionary<string, List<(string Slug, string Shape)>>(StringComparer.Ordinal);
-        foreach (var (index, (path, data)) in ArchiveFiles(archive, "aws-sdk-net").Index())
+        var source = AwsSdkNetSource;
+        foreach (var (index, (path, data)) in ArchiveFiles(archive, source.Id).Index())
         {
-            var config = Regex.Match(path, @"^sdk/src/Services/([^/]+)/Generated/Amazon[^/]+Config\.cs$");
+            var config = Regex.Match(path, source.EntryPath!);
             if (config.Success)
             {
                 using var reader = new StreamReader(data, leaveOpen: true);
@@ -23,18 +25,18 @@ internal static class AwsSourceReaders
                     .Select(match => match.Groups[1].Value).Distinct(StringComparer.Ordinal).ToArray();
                 if (ids.Length != 1)
                 {
-                    throw new InvalidDataException(FormattableString.Invariant($"aws-sdk-net archive entry {index + 1} has a missing or ambiguous service ID."));
+                    throw new InvalidDataException(FormattableString.Invariant($"{source.Id} archive entry {index + 1} has a missing or ambiguous service ID."));
                 }
 
                 if (!clients.TryAdd(ids[0], $"AWSSDK.{config.Groups[1].Value}"))
                 {
-                    throw new InvalidDataException(FormattableString.Invariant($"aws-sdk-net archive entry {index + 1} has a duplicate service ID."));
+                    throw new InvalidDataException(FormattableString.Invariant($"{source.Id} archive entry {index + 1} has a duplicate service ID."));
                 }
             }
-            else if (Regex.Match(path, @"^generator/ServiceModels/([^/]+)/smithy\.json$") is { Success: true } model)
+            else if (Regex.Match(path, source.AuxiliaryPath!) is { Success: true } model)
             {
                 var entries = JsonNode.Parse(data)?["shapes"]?.AsObject()
-                    ?? throw new InvalidDataException(FormattableString.Invariant($"aws-sdk-net archive entry {index + 1} has no Smithy shapes."));
+                    ?? throw new InvalidDataException(FormattableString.Invariant($"{source.Id} archive entry {index + 1} has no Smithy shapes."));
                 foreach (var (key, shape) in entries)
                 {
                     if (shape?["type"]?.GetValue<string>() == "service"
@@ -54,14 +56,14 @@ internal static class AwsSourceReaders
 
         if (clients.Count == 0)
         {
-            throw new InvalidDataException("aws-sdk-net archive contains no client configs.");
+            throw new InvalidDataException($"{source.Id} archive contains no client configs.");
         }
 
         return clients.OrderBy(pair => pair.Key, StringComparer.Ordinal).Select((client, index) =>
         {
             if (!shapes.TryGetValue(client.Key, out var matches) || matches.Count != 1)
             {
-                throw new InvalidDataException(FormattableString.Invariant($"aws-sdk-net client record {index + 1} has no unique Smithy shape."));
+                throw new InvalidDataException(FormattableString.Invariant($"{source.Id} client record {index + 1} has no unique Smithy shape."));
             }
 
             var (slug, shape) = matches[0];
@@ -72,9 +74,10 @@ internal static class AwsSourceReaders
     internal static Botocore[] Botocore(Stream archive)
     {
         var models = new SortedDictionary<string, (string Date, Botocore Entry)>(StringComparer.Ordinal);
-        foreach (var (index, (path, data)) in ArchiveFiles(archive, "botocore").Index())
+        var source = BotocoreSource;
+        foreach (var (index, (path, data)) in ArchiveFiles(archive, source.Id).Index())
         {
-            var model = Regex.Match(path, @"^botocore/data/([^/]+)/([^/]+)/service-2\.json$");
+            var model = Regex.Match(path, source.EntryPath!);
             if (!model.Success)
             {
                 continue;
@@ -84,7 +87,7 @@ internal static class AwsSourceReaders
             var date = model.Groups[2].Value;
             if (!DateOnly.TryParseExact(date, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out _))
             {
-                throw new InvalidDataException(FormattableString.Invariant($"botocore archive entry {index + 1} has an invalid API date."));
+                throw new InvalidDataException(FormattableString.Invariant($"{source.Id} archive entry {index + 1} has an invalid API date."));
             }
 
             if (models.TryGetValue(directory, out var previous) && string.CompareOrdinal(date, previous.Date) < 0)
@@ -97,14 +100,14 @@ internal static class AwsSourceReaders
                 || metadata["endpointPrefix"] is not JsonValue endpoint || !endpoint.TryGetValue<string>(out var prefix)
                 || date == previous.Date)
             {
-                throw new InvalidDataException(FormattableString.Invariant($"botocore archive entry {index + 1} has incomplete or duplicate service metadata."));
+                throw new InvalidDataException(FormattableString.Invariant($"{source.Id} archive entry {index + 1} has incomplete or duplicate service metadata."));
             }
 
             models[directory] = (date, new Botocore(directory, id, prefix));
         }
 
         return models.Count > 0 ? models.Values.Select(model => model.Entry).ToArray()
-            : throw new InvalidDataException("botocore archive contains no service models.");
+            : throw new InvalidDataException($"{source.Id} archive contains no service models.");
     }
 
     private static IEnumerable<(string Path, Stream Data)> ArchiveFiles(Stream archive, string source)
@@ -129,7 +132,7 @@ internal static class AwsSourceReaders
             }
             catch (Exception exception) when (exception is IOException or InvalidDataException or ArgumentException)
             {
-                throw new InvalidDataException($"{source} archive has a malformed tar entry.");
+                throw new InvalidDataException($"{source} archive has a malformed tar entry.", exception);
             }
         }
     }

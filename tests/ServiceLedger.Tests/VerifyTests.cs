@@ -1,4 +1,5 @@
 using System.Text.Json.Nodes;
+using System.Text.RegularExpressions;
 using Xunit;
 
 namespace ServiceLedger.Tests;
@@ -57,6 +58,26 @@ public sealed class VerifyTests
             ("localstack-current", "0.0.0-fixture"), ("localstack-legacy", "0.0.0-fixture"),
             ("floci", "0.0.0-fixture"),
         ], tags);
+    }
+
+    [Fact]
+    public void SourceIdentifiersAndKindsAreOnlyDeclaredInTheSourceTable()
+    {
+        var literals = string.Join('|', Generator.SourceLiterals.Select(Regex.Escape));
+        var token = new Regex($@"(?<![\w-])(?:{literals})(?![\w-])");
+        const string stringLiteral = """
+            (?<quotes>"{3,})[\s\S]*?\k<quotes>|@"(?:""|[^"])*"|"(?:\\.|[^"\\\r\n])*"
+            """;
+        var root = Path.Combine(Fixture.Repository, "src");
+        var duplicates = Directory.EnumerateFiles(root, "*.cs", SearchOption.AllDirectories)
+            .Select(file => Path.GetRelativePath(root, file))
+            .Where(path => path != Path.Combine("ServiceLedger", "Generator.cs")
+                && !path.Split(Path.DirectorySeparatorChar).Any(folder => folder is "obj" or "bin"))
+            .Order(StringComparer.Ordinal)
+            .SelectMany(path => Regex.Matches(File.ReadAllText(Path.Combine(root, path)), stringLiteral)
+                .SelectMany(text => token.Matches(text.Value).Select(match => $"{path}: {match.Value}")));
+
+        Assert.Empty(duplicates);
     }
 
     [Fact]

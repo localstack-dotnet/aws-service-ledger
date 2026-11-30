@@ -105,6 +105,23 @@ public sealed class RefreshTests
         var exception = Assert.Throws<InvalidDataException>(() => Refresh.Run(new CatalogFiles(fixture.Root), Get));
         Assert.Equal(error, exception.Message);
         Assert.DoesNotContain(marker, exception.Message, StringComparison.Ordinal);
+        Assert.Contains(marker, Assert.IsType<ArgumentException>(exception.InnerException).Message, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void RefreshRetainsTheArchiveParseCauseWithoutPrintingIt()
+    {
+        using var fixture = new Fixture();
+        SetDates(fixture);
+        const string marker = "DO-NOT-ECHO";
+        static HttpResponseMessage Get(Uri uri) => uri.Host == "codeload.github.com"
+            ? Archive(("generator/ServiceModels/sample/smithy.json", """{"DO-NOT-ECHO":0,"DO-NOT-ECHO":1}""")) : Source(uri);
+
+        var result = Run(fixture, Get);
+        Assert.Equal((1, "aws-sdk-net response could not be read or parsed."), result);
+        Assert.DoesNotContain(marker, result.Item2, StringComparison.Ordinal);
+        var exception = Assert.Throws<InvalidDataException>(() => Refresh.Run(new CatalogFiles(fixture.Root), Get));
+        Assert.Contains(marker, Assert.IsType<ArgumentException>(exception.InnerException).Message, StringComparison.Ordinal);
     }
 
     [Theory]

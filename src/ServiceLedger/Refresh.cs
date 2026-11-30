@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using static ServiceLedger.Generator;
 
 namespace ServiceLedger;
 
@@ -14,7 +15,7 @@ internal static class Refresh
 
     internal static void Run(CatalogFiles files, Func<Uri, HttpResponseMessage> get)
     {
-        var sourceLock = files.Parse<SourceLock>(CatalogFiles.LockPath, "sources-lock.schema.json");
+        var sourceLock = files.Parse<SourceLock>(CatalogFiles.LockPath, CatalogFiles.LockSchema);
         foreach (var (source, pin) in sourceLock.Sources.OrderBy(pair => pair.Key, StringComparer.Ordinal))
         {
             if (pin.CapturedAt is null)
@@ -24,20 +25,21 @@ internal static class Refresh
         }
 
         var pins = sourceLock.Sources;
-        var floci = pins["floci"];
-        var matrix = pins["floci-matrix"];
+        var floci = pins[FlociSource.Id];
+        var matrix = pins[FlociMatrixSource.Id];
         if (floci.Ref != matrix.Ref || floci.Integrity != matrix.Integrity)
         {
-            throw new InvalidDataException("floci and floci-matrix must pin the same Git tag and commit.");
+            throw new InvalidDataException($"{FlociSource.Id} and {FlociMatrixSource.Id} must pin the same Git tag and commit.");
         }
 
-        const string legacySource = "localstack-legacy";
+        var legacySource = LocalStackLegacySource.Id;
         var legacyPin = pins[legacySource];
-        Generator.CheckVersionTag(legacySource, legacyPin);
+        CheckVersionTag(legacySource, legacyPin);
         var legacy = files.LoadSnapshot<VendorEntry>(legacySource, legacyPin);
         var legacyVendor = legacy.Vendor!;
         if (legacyVendor.CapturedAt != legacy.CapturedAt
-            || legacyVendor.MembershipSource || legacyVendor.SourceKind != "health-snapshot"
+            || legacyVendor.MembershipSource != LocalStackLegacySource.MembershipSource
+            || legacyVendor.SourceKind != LocalStackLegacySource.SourceKind
             || legacyVendor.Version != legacyPin.Ref || legacyVendor.ImageReference != legacyPin.ImageReference
             || legacy.Entries.Length == 0
             || legacy.Entries.Select(entry => entry.Key).Distinct(StringComparer.Ordinal).Count() != legacy.Entries.Length)
@@ -45,32 +47,32 @@ internal static class Refresh
             throw new InvalidDataException($"{CatalogFiles.SnapshotPath(legacySource)} has inconsistent frozen health data.");
         }
 
-        VerifyTag(get, "aws-sdk-net", "aws/aws-sdk-net", pins["aws-sdk-net"]);
-        VerifyTag(get, "botocore", "boto/botocore", pins["botocore"]);
-        VerifyTag(get, "floci", "floci-io/floci", pins["floci"]);
+        foreach (var source in GitTagSources)
+        {
+            VerifyTag(get, source, pins[source.Id]);
+        }
+
         var staged = new Dictionary<string, string>(StringComparer.Ordinal);
-        const string coverageSource = "localstack-current";
-        const string coverageUrl = "https://docs.localstack.cloud/api-coverage/v1/index.json";
+        var coverageSource = LocalStackCurrentSource.Id;
+        var coverageUrl = LocalStackCurrentSource.FetchUrl();
         using var coverage = Read(get, coverageUrl, coverageSource);
         var current = ReadContent(coverageSource, () => EmulatorSourceReaders.Coverage(
             coverage.Content.ReadAsByteArrayAsync().GetAwaiter().GetResult(), pins[coverageSource], coverageUrl));
         Stage(files, pins, staged, current);
-        ReadArchive("aws-sdk-net", "aws/aws-sdk-net", AwsSourceReaders.Sdk);
-        ReadArchive("botocore", "boto/botocore", AwsSourceReaders.Botocore);
-        var raw = $"https://raw.githubusercontent.com/floci-io/floci/{floci.Integrity}/";
-        const string javaRoot = "src/main/java/io/floci/aws/";
-        var registryUrl = raw + javaRoot + "core/common/ResolvedServiceCatalog.java";
-        using var registryResponse = Read(get, registryUrl, "floci");
-        using var matrixResponse = Read(get, raw + "docs/services/index.md", "floci-matrix");
-        var java = ReadText("floci", registryResponse);
+        ReadArchive(AwsSdkNetSource, AwsSourceReaders.Sdk);
+        ReadArchive(BotocoreSource, AwsSourceReaders.Botocore);
+        var registryUrl = FlociSource.FetchUrl(floci.Integrity);
+        using var registryResponse = Read(get, registryUrl, FlociSource.Id);
+        using var matrixResponse = Read(get, FlociMatrixSource.FetchUrl(matrix.Integrity), FlociMatrixSource.Id);
+        var java = ReadText(FlociSource.Id, registryResponse);
         using var swfResponse = java.Contains("SwfConstants.", StringComparison.Ordinal)
-            ? Read(get, raw + javaRoot + "services/swf/model/SwfConstants.java", "floci SWF constants") : null;
-        var swfConstants = swfResponse is null ? null : ReadText("floci SWF constants", swfResponse);
-        Stage(files, pins, staged, ReadContent("floci", () => EmulatorSourceReaders.Floci(java, swfConstants, floci, registryUrl)));
-        Stage(files, pins, staged, new Snapshot<JsonObject>("floci-matrix", matrix.Ref, matrix.Integrity, matrix.CapturedAt!,
-            null, EmulatorSourceReaders.FlociMatrix(ReadText("floci-matrix", matrixResponse)), null));
+            ? Read(get, FlociSource.FetchUrl(floci.Integrity, FlociSource.AuxiliaryPath), $"{FlociSource.Id} SWF constants") : null;
+        var swfConstants = swfResponse is null ? null : ReadText($"{FlociSource.Id} SWF constants", swfResponse);
+        Stage(files, pins, staged, ReadContent(FlociSource.Id, () => EmulatorSourceReaders.Floci(java, swfConstants, floci, registryUrl)));
+        Stage(files, pins, staged, new Snapshot<JsonObject>(FlociMatrixSource.Id, matrix.Ref, matrix.Integrity, matrix.CapturedAt!,
+            null, EmulatorSourceReaders.FlociMatrix(ReadText(FlociMatrixSource.Id, matrixResponse)), null));
         var lockContents = CatalogFiles.Serialize(sourceLock);
-        files.Parse<SourceLock>(System.Text.Encoding.UTF8.GetBytes(lockContents), CatalogFiles.LockPath, "sources-lock.schema.json");
+        files.Parse<SourceLock>(System.Text.Encoding.UTF8.GetBytes(lockContents), CatalogFiles.LockPath, CatalogFiles.LockSchema);
         foreach (var (path, contents) in staged)
         {
             files.Write(path, contents);
@@ -78,16 +80,16 @@ internal static class Refresh
 
         files.Write(CatalogFiles.LockPath, lockContents);
 
-        void ReadArchive<T>(string source, string repository, Func<Stream, T[]> parse)
+        void ReadArchive<T>(VendorDefinition source, Func<Stream, T[]> parse)
         {
-            var pin = pins[source];
-            using var response = Read(get, $"https://codeload.github.com/{repository}/tar.gz/{pin.Integrity}", source);
-            var entries = ReadContent(source, () =>
+            var pin = pins[source.Id];
+            using var response = Read(get, source.FetchUrl(pin.Integrity), source.Id);
+            var entries = ReadContent(source.Id, () =>
             {
                 using var body = response.Content.ReadAsStream();
                 return parse(body);
             });
-            var snapshot = new Snapshot<T>(source, pin.Ref, pin.Integrity, pin.CapturedAt!, null, entries, null);
+            var snapshot = new Snapshot<T>(source.Id, pin.Ref, pin.Integrity, pin.CapturedAt!, null, entries, null);
             Stage(files, pins, staged, snapshot);
         }
     }
@@ -104,7 +106,7 @@ internal static class Refresh
         catch (Exception exception) when (exception is IOException or JsonException or InvalidOperationException
             or HttpRequestException or OperationCanceledException or ArgumentException)
         {
-            throw new InvalidDataException($"{source} response could not be read or parsed.");
+            throw new InvalidDataException($"{source} response could not be read or parsed.", exception);
         }
     }
 
@@ -114,22 +116,21 @@ internal static class Refresh
         var path = CatalogFiles.SnapshotPath(snapshot.Source);
         var contents = CatalogFiles.Serialize(snapshot);
         var bytes = System.Text.Encoding.UTF8.GetBytes(contents);
-        files.Parse<Snapshot<T>>(bytes, path, "snapshot.schema.json");
+        files.Parse<Snapshot<T>>(bytes, path, CatalogFiles.SnapshotSchema);
         staged.Add(path, contents);
         pins[snapshot.Source] = pins[snapshot.Source] with { SnapshotSha256 = CatalogFiles.Sha256(bytes) };
     }
 
-    private static void VerifyTag(Func<Uri, HttpResponseMessage> get, string source, string repository, SourcePin pin)
+    private static void VerifyTag(Func<Uri, HttpResponseMessage> get, VendorDefinition source, SourcePin pin)
     {
-        var root = $"https://api.github.com/repos/{repository}/git/";
-        var url = $"ref/tags/{Uri.EscapeDataString(pin.Ref)}";
+        var url = source.TagUrl(pin.Ref);
         var visited = new HashSet<string>(StringComparer.Ordinal);
         while (visited.Add(url))
         {
-            using var response = Read(get, root + url, $"{source} tag");
+            using var response = Read(get, url, $"{source.Id} tag");
             try
             {
-                using var body = ReadContent($"{source} tag", () => response.Content.ReadAsStream());
+                using var body = ReadContent($"{source.Id} tag", () => response.Content.ReadAsStream());
                 var target = JsonNode.Parse(body)?["object"]?.AsObject();
                 if (target?["sha"] is JsonValue shaValue && shaValue.TryGetValue<string>(out var sha)
                     && sha.Length == 40 && sha.All(Uri.IsHexDigit))
@@ -139,20 +140,20 @@ internal static class Refresh
                         case "commit" when sha == pin.Integrity:
                             return;
                         case "tag":
-                            url = $"tags/{sha}";
+                            url = source.TagObjectUrl(sha);
                             continue;
                     }
                 }
             }
             catch (Exception exception) when (exception is JsonException or InvalidOperationException or IOException or ArgumentException)
             {
-                throw new InvalidDataException(FormattableString.Invariant($"{source} tag response {visited.Count} is not valid GitHub tag JSON."));
+                throw new InvalidDataException(FormattableString.Invariant($"{source.Id} tag response {visited.Count} is not valid GitHub tag JSON."), exception);
             }
 
             break;
         }
 
-        throw new InvalidDataException($"{source} tag does not resolve to its locked commit.");
+        throw new InvalidDataException($"{source.Id} tag does not resolve to its locked commit.");
     }
 
     private static HttpResponseMessage Read(Func<Uri, HttpResponseMessage> get, string url, string source)
@@ -164,7 +165,7 @@ internal static class Refresh
         }
         catch (Exception exception) when (exception is HttpRequestException or OperationCanceledException)
         {
-            throw new InvalidDataException($"{source} public read failed.");
+            throw new InvalidDataException($"{source} public read failed.", exception);
         }
 
         if (!response.IsSuccessStatusCode)
