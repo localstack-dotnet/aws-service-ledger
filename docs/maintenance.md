@@ -16,15 +16,15 @@ After the first release, verify against `ledger.json` from the latest release ta
 dotnet run --project src/ServiceLedger --no-build -- verify "$released_ledger"
 ```
 
-Before the first release, use bare `verify` only if there is no baseline:
+Before the first release tag, use the approved import as the baseline:
 
 ```sh
-dotnet run --project src/ServiceLedger --no-build -- verify
+dotnet run --project src/ServiceLedger --no-build -- verify sources/bootstrap-ledger.json
 ```
 
 `generate` validates the normalized inputs and writes `ledger.json` and both files in `generated/`. It reads any existing ledger to preserve service IDs, enum names, ordinals, and first-release versions. Give `generate` an output directory to write elsewhere with the same inputs.
 
-`verify` validates the schemas, checks the raw snapshot bytes against `sources/sources.lock.json`, generates into a temporary directory, and compares all three artifacts byte for byte. The ledger records the SHA-256 of the lock file. Verify derives membership and new ordinals from the pinned inputs and the supplied release ledger. It starts with no prior rows when called without a release ledger. CI supplies the ledger from the latest local `v1.*` release tag when one exists.
+`verify` validates the schemas, checks the raw snapshot bytes against `sources/sources.lock.json`, generates into a temporary directory, and compares all three artifacts byte for byte. The ledger records the SHA-256 of the lock file. After bootstrap, verify derives membership and new ordinals from the pinned inputs and the supplied release ledger. CI supplies the ledger from the latest local `v1.*` release tag when one exists; otherwise it supplies the bootstrap import.
 
 On a schema major bump, update the `v1.*` release tag selection (including its version regex) and the `release/1.0` branch triggers in [`verify.yml`](../.github/workflows/verify.yml).
 
@@ -50,6 +50,8 @@ The LocalStack coverage index is a moving public document, so `refresh` fails cl
 
 ## Bootstrap and release
 
-The checked-in fixtures and the `1.0.0-fixture` row markers are synthetic. When bootstrapping `v1.0.0`, replace the fixture inputs with pinned snapshots and supply the approved imported identities as the verification baseline until the first release tag exists. Keep the fixture scenarios available to the test suite. The first released ledger establishes the immutable identity baseline.
+`sources/bootstrap-ledger.json` is the independent schema-v1 import from [LocalStack.Client at `6cd31d4`](https://github.com/localstack-dotnet/localstack-dotnet-client/tree/6cd31d47600bd8361584a20058e278302acb321b/src/LocalStack.Client/Enums). It keeps the shipped enum names, ordinals, service IDs and original CLI names. Do not regenerate it from the working ledger. For `ledgerRelease=1.0.0`, generation derives listings and lifecycle without admitting new rows; `verify` requires a baseline. The two approved CLI changes are `elasticsearch` to `es` and `eventbridge` to `events`. For `1.1.0` and later, normal append-only admission applies. Synthetic S0 data remains under `tests/ServiceLedger.Tests/Fixtures/S0/`.
+
+When generation or verification uses the import, it checks the approved SHA-256 of the UTF-8 lines containing service ID, enum name, ordinal, and original CLI name, separated by tabs and ending in LF, in ordinal order. The 1.0.0 regression tests use frozen inputs under `tests/ServiceLedger.Tests/Fixtures/Bootstrap-1.0.0/`; live ledgers may append rows without changing the imported identities.
 
 For a release, record new rows, lifecycle transitions, listing changes, and pin moves in the changelog. After verification, publish `ledger.json`, both matrix views, and `SHA256SUMS` at the release tag. [Versioning and compatibility](../README.md#compatibility)

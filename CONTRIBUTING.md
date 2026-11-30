@@ -16,10 +16,10 @@ After the first release, set `released_ledger` to the path of `ledger.json` from
 dotnet run --project src/ServiceLedger --no-build -- verify "$released_ledger"
 ```
 
-Before the first release, use bare `verify` only if there is no baseline:
+Before the first release tag, verify against the approved bootstrap import:
 
 ```sh
-dotnet run --project src/ServiceLedger --no-build -- verify
+dotnet run --project src/ServiceLedger --no-build -- verify sources/bootstrap-ledger.json
 ```
 
 Commit the generated files with the input change that produced them. Add a reason and a deciding PR to each alias. [Maintenance](docs/maintenance.md)

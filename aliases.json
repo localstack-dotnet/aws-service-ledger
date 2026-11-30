@@ -1,42 +1,237 @@
 {
   "cliName": {
-    "beta ALL": {
-      "value": "beta-fixture",
-      "reason": "Fixture CLI override.",
-      "pr": "S0 fixture"
+    "CloudWatch Events": {
+      "value": "events",
+      "reason": "The old CLI name remains events: botocore 1.44.15 assigns the only events directory to EventBridge and has no CloudWatch Events service ID.",
+      "pr": "aws-service-ledger#3"
+    },
+    "Elasticsearch Service": {
+      "value": "es",
+      "reason": "C3: use the actual botocore directory es in place of the obsolete Python name elasticsearch.",
+      "pr": "aws-service-ledger#3"
+    },
+    "EventBridge": {
+      "value": "events",
+      "reason": "C3: botocore 1.44.15 gives EventBridge the events directory; eventbridge is not its CLI key.",
+      "pr": "aws-service-ledger#3"
     }
   },
-  "enumName": {
-    "Zulu Service": {
-      "value": "FixtureZulu",
-      "reason": "Fixture name override.",
-      "pr": "S0 fixture"
-    }
-  },
+  "enumName": {},
   "vendorKeys": {
     "floci": {
-      "shared-fixture": {
+      "apigateway": {
         "serviceIds": [
-          "Zulu Service",
-          "beta ALL"
+          "API Gateway"
         ],
-        "reason": "Fixture vendor key lists two clients.",
-        "pr": "S0 fixture"
+        "reason": "The v1 descriptor is distinct from apigatewayv2 despite a shared endpoint prefix.",
+        "pr": "aws-service-ledger#3"
+      },
+      "apigatewayv2": {
+        "serviceIds": [
+          "ApiGatewayManagementApi",
+          "ApiGatewayV2"
+        ],
+        "reason": "The v2 descriptor includes the WebSocket management API documented under the v2 section.",
+        "pr": "aws-service-ledger#3"
+      },
+      "connect": {
+        "serviceIds": [
+          "Connect"
+        ],
+        "reason": "The vendor Connect descriptor lists Connect, not the separate ConnectScheduling SDK service that shares its endpoint prefix.",
+        "pr": "aws-service-ledger#3"
+      },
+      "docdb": {
+        "serviceIds": [
+          "DocDB"
+        ],
+        "reason": "The registry names DocumentDB separately from Neptune and RDS despite their common SDK endpoint prefix.",
+        "pr": "aws-service-ledger#3"
+      },
+      "dynamodb": {
+        "serviceIds": [
+          "DynamoDB",
+          "DynamoDB Streams"
+        ],
+        "reason": "The descriptor gives both SDK IDs; the vendor matrix documents DynamoDB and DynamoDB Streams.",
+        "pr": "aws-service-ledger#3"
+      },
+      "elasticloadbalancing": {
+        "serviceIds": [
+          "Elastic Load Balancing v2"
+        ],
+        "reason": "The registry assigns this external key to ELB v2; classic ELB has a separate descriptor.",
+        "pr": "aws-service-ledger#3"
+      },
+      "elb": {
+        "serviceIds": [
+          "Elastic Load Balancing"
+        ],
+        "reason": "The elb descriptor is the classic API, selected by its 2012-06-01 version.",
+        "pr": "aws-service-ledger#3"
+      },
+      "email": {
+        "serviceIds": [
+          "SES",
+          "SESv2"
+        ],
+        "reason": "The SES descriptor and docs cover SES v1 and v2, not Pinpoint Email.",
+        "pr": "aws-service-ledger#3"
+      },
+      "es": {
+        "serviceIds": [
+          "OpenSearch"
+        ],
+        "reason": "The descriptor and docs use this key for OpenSearch, including legacy Elasticsearch routes; no separate listing is assigned to Elasticsearch Service or ES.",
+        "pr": "aws-service-ledger#3"
+      },
+      "events": {
+        "serviceIds": [
+          "CloudWatch Events",
+          "EventBridge"
+        ],
+        "reason": "Both imported SDK IDs address the shared Events API; the vendor serves them through one registry key.",
+        "pr": "aws-service-ledger#3"
+      },
+      "eventsv2": {
+        "serviceIds": [
+          "EventBridgeV2"
+        ],
+        "reason": "The registry lists the AWSEventsV2 Smithy shape; the .NET SDK ID is EventBridgeV2.",
+        "pr": "aws-service-ledger#3"
+      },
+      "iot": {
+        "serviceIds": [
+          "IoT",
+          "IoT Jobs Data Plane"
+        ],
+        "reason": "The IoT descriptor serves the Jobs Data Plane routes documented on the IoT page as well as IoT Core.",
+        "pr": "aws-service-ledger#3"
+      },
+      "iotdata": {
+        "serviceIds": [
+          "IoT Data Plane"
+        ],
+        "reason": "The registry external key differs from the IoT Data Plane botocore directory iot-data.",
+        "pr": "aws-service-ledger#3"
+      },
+      "kinesisanalytics": {
+        "serviceIds": [
+          "Kinesis Analytics V2"
+        ],
+        "reason": "The Flink descriptor uses the 2018 target for Kinesis Analytics v2, not v1.",
+        "pr": "aws-service-ledger#3"
+      },
+      "lambda": {
+        "serviceIds": [
+          "Lambda",
+          "Lambda Core",
+          "Lambda Microvms",
+          "Lambda Web"
+        ],
+        "reason": "The Lambda descriptor groups Lambda and Lambda Web with Lambda MicroVMs and the Lambda Core network-connector model. See https://github.com/floci-io/floci/blob/53ebf2a18cc384337d4c7762c3bf1fc0faa3e5fd/docs/services/lambda-microvms.md#L4-L6.",
+        "pr": "aws-service-ledger#3"
+      },
+      "marketplace": {
+        "serviceIds": [
+          "Marketplace Agreement",
+          "Marketplace Catalog",
+          "Marketplace Deployment",
+          "Marketplace Discovery",
+          "Marketplace Entitlement Service",
+          "Marketplace Metering",
+          "Marketplace Reporting"
+        ],
+        "reason": "The Marketplace descriptor serves the Catalog, Agreement, Entitlement, Deployment, Reporting, Discovery and Metering APIs documented on its service page.",
+        "pr": "aws-service-ledger#3"
+      },
+      "monitoring": {
+        "serviceIds": [
+          "CloudWatch"
+        ],
+        "reason": "The registry names the GraniteServiceVersion20100801 shape for the CloudWatch Metrics API; the SDK ID is CloudWatch.",
+        "pr": "aws-service-ledger#3"
+      },
+      "neptune": {
+        "serviceIds": [
+          "Neptune"
+        ],
+        "reason": "The registry names Neptune separately from DocumentDB and RDS despite their common SDK endpoint prefix.",
+        "pr": "aws-service-ledger#3"
+      },
+      "rds": {
+        "serviceIds": [
+          "RDS"
+        ],
+        "reason": "The RDS descriptor does not include the separately listed Neptune and DocumentDB services sharing its SDK endpoint prefix.",
+        "pr": "aws-service-ledger#3"
+      },
+      "sagemaker": {
+        "serviceIds": [
+          "SageMaker",
+          "SageMaker Runtime"
+        ],
+        "reason": "The vendor matrix and registry group SageMaker endpoint invocation with the SageMaker control plane.",
+        "pr": "aws-service-ledger#3"
+      },
+      "sso": {
+        "serviceIds": [
+          "SSO",
+          "SSO Admin"
+        ],
+        "reason": "The sso descriptor groups SSO Admin and the distinct SSO access-portal SDK client under the same namespace and enablement flag. See https://github.com/floci-io/floci/blob/53ebf2a18cc384337d4c7762c3bf1fc0faa3e5fd/docs/services/ssoportal.md#L39-L45.",
+        "pr": "aws-service-ledger#3"
+      },
+      "states": {
+        "serviceIds": [
+          "SFN"
+        ],
+        "reason": "The registry uses the Step Functions SigV4 name; the SDK service ID is SFN.",
+        "pr": "aws-service-ledger#3"
+      },
+      "transcribe": {
+        "serviceIds": [
+          "Transcribe"
+        ],
+        "reason": "The Transcribe docs exclude streaming; this descriptor lists the non-streaming Transcribe SDK service only.",
+        "pr": "aws-service-ledger#3"
+      }
+    },
+    "localstack-current": {
+      "elastictranscoder": {
+        "serviceIds": [
+          "Elastic Transcoder"
+        ],
+        "reason": "The current coverage index still lists this imported service but botocore no longer provides its directory.",
+        "pr": "aws-service-ledger#3"
+      },
+      "events": {
+        "serviceIds": [
+          "CloudWatch Events",
+          "EventBridge"
+        ],
+        "reason": "The Events key covers CloudWatch Events and EventBridge; at this pin botocore assigns the directory to EventBridge.",
+        "pr": "aws-service-ledger#3"
+      }
+    },
+    "localstack-legacy": {
+      "events": {
+        "serviceIds": [
+          "CloudWatch Events",
+          "EventBridge"
+        ],
+        "reason": "The frozen health key names the shared Events API; retain its listing on both imported identities.",
+        "pr": "aws-service-ledger#3"
       }
     }
   },
   "ignoredVendorKeys": {
     "floci": {
-      "fixture-ignore": {
-        "reason": "Fixture key has no SDK client.",
-        "pr": "S0 fixture"
+      "ec2messages": {
+        "reason": "The Floci SSM Messages facet has no matching AWS SDK for .NET client.",
+        "pr": "aws-service-ledger#3"
       }
     }
   },
-  "excludedServices": {
-    "Excluded Sample": {
-      "reason": "Fixture service exercises admission exclusion.",
-      "pr": "S0 fixture"
-    }
-  }
+  "excludedServices": {}
 }

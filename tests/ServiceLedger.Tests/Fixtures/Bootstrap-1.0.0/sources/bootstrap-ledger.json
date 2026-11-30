@@ -1,0 +1,1749 @@
+{
+  "schemaVersion": "1.0",
+  "sourcesLockSha256": "2fbb8d568cbabf9856fff3579c027162db24a38963a80a927f035e26735511b6",
+  "vendors": {},
+  "services": [
+    {
+      "serviceId": "API Gateway",
+      "enum": {
+        "name": "ApiGateway",
+        "ordinal": 0
+      },
+      "cliName": "apigateway",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "ApiGatewayV2",
+      "enum": {
+        "name": "ApiGatewayV2",
+        "ordinal": 1
+      },
+      "cliName": "apigatewayv2",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "Kinesis",
+      "enum": {
+        "name": "Kinesis",
+        "ordinal": 2
+      },
+      "cliName": "kinesis",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "DynamoDB",
+      "enum": {
+        "name": "DynamoDb",
+        "ordinal": 3
+      },
+      "cliName": "dynamodb",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "DynamoDB Streams",
+      "enum": {
+        "name": "DynamoDbStreams",
+        "ordinal": 4
+      },
+      "cliName": "dynamodbstreams",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "Elasticsearch Service",
+      "enum": {
+        "name": "ElasticSearch",
+        "ordinal": 5
+      },
+      "cliName": "elasticsearch",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "OpenSearch",
+      "enum": {
+        "name": "OpenSearch",
+        "ordinal": 6
+      },
+      "cliName": "opensearch",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "S3",
+      "enum": {
+        "name": "S3",
+        "ordinal": 7
+      },
+      "cliName": "s3",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "Firehose",
+      "enum": {
+        "name": "Firehose",
+        "ordinal": 8
+      },
+      "cliName": "firehose",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "Lambda",
+      "enum": {
+        "name": "Lambda",
+        "ordinal": 9
+      },
+      "cliName": "lambda",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "SNS",
+      "enum": {
+        "name": "Sns",
+        "ordinal": 10
+      },
+      "cliName": "sns",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "SQS",
+      "enum": {
+        "name": "Sqs",
+        "ordinal": 11
+      },
+      "cliName": "sqs",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "Redshift",
+      "enum": {
+        "name": "Redshift",
+        "ordinal": 12
+      },
+      "cliName": "redshift",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "Redshift Data",
+      "enum": {
+        "name": "RedshiftData",
+        "ordinal": 13
+      },
+      "cliName": "redshift-data",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "ES",
+      "enum": {
+        "name": "Es",
+        "ordinal": 14
+      },
+      "cliName": "es",
+      "lifecycle": {
+        "state": "removedFromAwsSdk",
+        "note": "ES is an unmatched shipped identity; no SDK removal tag or package is known."
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "SES",
+      "enum": {
+        "name": "Ses",
+        "ordinal": 15
+      },
+      "cliName": "ses",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "SESv2",
+      "enum": {
+        "name": "Sesv2",
+        "ordinal": 16
+      },
+      "cliName": "sesv2",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "Route 53",
+      "enum": {
+        "name": "Route53",
+        "ordinal": 17
+      },
+      "cliName": "route53",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "Route53Resolver",
+      "enum": {
+        "name": "Route53Resolver",
+        "ordinal": 18
+      },
+      "cliName": "route53resolver",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "Route 53 Domains",
+      "enum": {
+        "name": "Route53Domains",
+        "ordinal": 19
+      },
+      "cliName": "route53domains",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "CloudFormation",
+      "enum": {
+        "name": "CloudFormation",
+        "ordinal": 20
+      },
+      "cliName": "cloudformation",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "CloudWatch",
+      "enum": {
+        "name": "CloudWatch",
+        "ordinal": 21
+      },
+      "cliName": "cloudwatch",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "SSM",
+      "enum": {
+        "name": "Ssm",
+        "ordinal": 22
+      },
+      "cliName": "ssm",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "Secrets Manager",
+      "enum": {
+        "name": "SecretsManager",
+        "ordinal": 23
+      },
+      "cliName": "secretsmanager",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "SFN",
+      "enum": {
+        "name": "StepFunctions",
+        "ordinal": 24
+      },
+      "cliName": "stepfunctions",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "CloudWatch Logs",
+      "enum": {
+        "name": "Logs",
+        "ordinal": 25
+      },
+      "cliName": "logs",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "CloudWatch Events",
+      "enum": {
+        "name": "Events",
+        "ordinal": 26
+      },
+      "cliName": "events",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "Elastic Load Balancing",
+      "enum": {
+        "name": "Elb",
+        "ordinal": 27
+      },
+      "cliName": "elb",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "IoT",
+      "enum": {
+        "name": "Iot",
+        "ordinal": 28
+      },
+      "cliName": "iot",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "IoTAnalytics",
+      "enum": {
+        "name": "IoTAnalytics",
+        "ordinal": 29
+      },
+      "cliName": "iotanalytics",
+      "sdkPackage": "AWSSDK.IoTAnalytics",
+      "lifecycle": {
+        "state": "removedFromAwsSdk",
+        "note": "Last published NuGet package: AWSSDK.IoTAnalytics 4.0.2.15. The first AWS SDK for .NET tag without this client was not established."
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "IoT Events",
+      "enum": {
+        "name": "IoTEvents",
+        "ordinal": 30
+      },
+      "cliName": "iotevents",
+      "sdkPackage": "AWSSDK.IoTEvents",
+      "lifecycle": {
+        "state": "removedFromAwsSdk",
+        "note": "Last published NuGet package: AWSSDK.IoTEvents 4.0.3.5. The first AWS SDK for .NET tag without this client was not established."
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "IoT Events Data",
+      "enum": {
+        "name": "IoTEventsData",
+        "ordinal": 31
+      },
+      "cliName": "iotevents-data",
+      "sdkPackage": "AWSSDK.IoTEventsData",
+      "lifecycle": {
+        "state": "removedFromAwsSdk",
+        "note": "Last published NuGet package: AWSSDK.IoTEventsData 4.0.3.6. The first AWS SDK for .NET tag without this client was not established."
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "IoT Wireless",
+      "enum": {
+        "name": "IoTWireless",
+        "ordinal": 32
+      },
+      "cliName": "iotwireless",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "IoT Data Plane",
+      "enum": {
+        "name": "IoTDataPlane",
+        "ordinal": 33
+      },
+      "cliName": "iot-data",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "IoT Jobs Data Plane",
+      "enum": {
+        "name": "IoTJobsDataPlane",
+        "ordinal": 34
+      },
+      "cliName": "iot-jobs-data",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "Cognito Identity Provider",
+      "enum": {
+        "name": "CognitoIdp",
+        "ordinal": 35
+      },
+      "cliName": "cognito-idp",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "Cognito Identity",
+      "enum": {
+        "name": "CognitoIdentity",
+        "ordinal": 36
+      },
+      "cliName": "cognito-identity",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "STS",
+      "enum": {
+        "name": "Sts",
+        "ordinal": 37
+      },
+      "cliName": "sts",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "IAM",
+      "enum": {
+        "name": "Iam",
+        "ordinal": 38
+      },
+      "cliName": "iam",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "RDS",
+      "enum": {
+        "name": "Rds",
+        "ordinal": 39
+      },
+      "cliName": "rds",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "RDS Data",
+      "enum": {
+        "name": "RdsData",
+        "ordinal": 40
+      },
+      "cliName": "rds-data",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "CloudSearch",
+      "enum": {
+        "name": "CloudSearch",
+        "ordinal": 41
+      },
+      "cliName": "cloudsearch",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "SWF",
+      "enum": {
+        "name": "Swf",
+        "ordinal": 42
+      },
+      "cliName": "swf",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "EC2",
+      "enum": {
+        "name": "Ec2",
+        "ordinal": 43
+      },
+      "cliName": "ec2",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "ElastiCache",
+      "enum": {
+        "name": "ElastiCache",
+        "ordinal": 44
+      },
+      "cliName": "elasticache",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "KMS",
+      "enum": {
+        "name": "Kms",
+        "ordinal": 45
+      },
+      "cliName": "kms",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "EMR",
+      "enum": {
+        "name": "Emr",
+        "ordinal": 46
+      },
+      "cliName": "emr",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "ECS",
+      "enum": {
+        "name": "Ecs",
+        "ordinal": 47
+      },
+      "cliName": "ecs",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "EKS",
+      "enum": {
+        "name": "Eks",
+        "ordinal": 48
+      },
+      "cliName": "eks",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "XRay",
+      "enum": {
+        "name": "XRay",
+        "ordinal": 49
+      },
+      "cliName": "xray",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "Elastic Beanstalk",
+      "enum": {
+        "name": "ElasticBeanstalk",
+        "ordinal": 50
+      },
+      "cliName": "elasticbeanstalk",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "AppSync",
+      "enum": {
+        "name": "AppSync",
+        "ordinal": 51
+      },
+      "cliName": "appsync",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "CloudFront",
+      "enum": {
+        "name": "CloudFront",
+        "ordinal": 52
+      },
+      "cliName": "cloudfront",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "Athena",
+      "enum": {
+        "name": "Athena",
+        "ordinal": 53
+      },
+      "cliName": "athena",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "Glue",
+      "enum": {
+        "name": "Glue",
+        "ordinal": 54
+      },
+      "cliName": "glue",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "SageMaker",
+      "enum": {
+        "name": "SageMaker",
+        "ordinal": 55
+      },
+      "cliName": "sagemaker",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "SageMaker Runtime",
+      "enum": {
+        "name": "SageMakerRuntime",
+        "ordinal": 56
+      },
+      "cliName": "sagemaker-runtime",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "ECR",
+      "enum": {
+        "name": "Ecr",
+        "ordinal": 57
+      },
+      "cliName": "ecr",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "QLDB",
+      "enum": {
+        "name": "Qldb",
+        "ordinal": 58
+      },
+      "cliName": "qldb",
+      "sdkPackage": "AWSSDK.QLDB",
+      "lifecycle": {
+        "state": "removedFromAwsSdk",
+        "note": "Last published NuGet package: AWSSDK.QLDB 4.0.2.2. The first AWS SDK for .NET tag without this client was not established."
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "QLDB Session",
+      "enum": {
+        "name": "QldbSession",
+        "ordinal": 59
+      },
+      "cliName": "qldb-session",
+      "sdkPackage": "AWSSDK.QLDBSession",
+      "lifecycle": {
+        "state": "removedFromAwsSdk",
+        "note": "Last published NuGet package: AWSSDK.QLDBSession 4.0.2.2. The first AWS SDK for .NET tag without this client was not established."
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "CloudTrail",
+      "enum": {
+        "name": "CloudTrail",
+        "ordinal": 60
+      },
+      "cliName": "cloudtrail",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "Glacier",
+      "enum": {
+        "name": "Glacier",
+        "ordinal": 61
+      },
+      "cliName": "glacier",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "Batch",
+      "enum": {
+        "name": "Batch",
+        "ordinal": 62
+      },
+      "cliName": "batch",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "Organizations",
+      "enum": {
+        "name": "Organizations",
+        "ordinal": 63
+      },
+      "cliName": "organizations",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "Auto Scaling",
+      "enum": {
+        "name": "AutoScaling",
+        "ordinal": 64
+      },
+      "cliName": "autoscaling",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "MediaStore",
+      "enum": {
+        "name": "MediaStore",
+        "ordinal": 65
+      },
+      "cliName": "mediastore",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "MediaStore Data",
+      "enum": {
+        "name": "MediaStoreData",
+        "ordinal": 66
+      },
+      "cliName": "mediastore-data",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "Transfer",
+      "enum": {
+        "name": "Transfer",
+        "ordinal": 67
+      },
+      "cliName": "transfer",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "ACM",
+      "enum": {
+        "name": "Acm",
+        "ordinal": 68
+      },
+      "cliName": "acm",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "CodeCommit",
+      "enum": {
+        "name": "CodeCommit",
+        "ordinal": 69
+      },
+      "cliName": "codecommit",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "Kinesis Analytics",
+      "enum": {
+        "name": "KinesisAnalytics",
+        "ordinal": 70
+      },
+      "cliName": "kinesisanalytics",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "Kinesis Analytics V2",
+      "enum": {
+        "name": "KinesisAnalyticsV2",
+        "ordinal": 71
+      },
+      "cliName": "kinesisanalyticsv2",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "Amplify",
+      "enum": {
+        "name": "Amplify",
+        "ordinal": 72
+      },
+      "cliName": "amplify",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "Application Auto Scaling",
+      "enum": {
+        "name": "ApplicationAutoscaling",
+        "ordinal": 73
+      },
+      "cliName": "application-autoscaling",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "Kafka",
+      "enum": {
+        "name": "Kafka",
+        "ordinal": 74
+      },
+      "cliName": "kafka",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "ApiGatewayManagementApi",
+      "enum": {
+        "name": "ApiGatewayManagementApi",
+        "ordinal": 75
+      },
+      "cliName": "apigatewaymanagementapi",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "Timestream Query",
+      "enum": {
+        "name": "TimeStreamQuery",
+        "ordinal": 76
+      },
+      "cliName": "timestream-query",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "Timestream Write",
+      "enum": {
+        "name": "TimeStreamWrite",
+        "ordinal": 77
+      },
+      "cliName": "timestream-write",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "S3 Control",
+      "enum": {
+        "name": "S3Control",
+        "ordinal": 78
+      },
+      "cliName": "s3control",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "Elastic Load Balancing v2",
+      "enum": {
+        "name": "ElbV2",
+        "ordinal": 79
+      },
+      "cliName": "elbv2",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "Support",
+      "enum": {
+        "name": "Support",
+        "ordinal": 80
+      },
+      "cliName": "support",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "Neptune",
+      "enum": {
+        "name": "Neptune",
+        "ordinal": 81
+      },
+      "cliName": "neptune",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "DocDB",
+      "enum": {
+        "name": "DocDb",
+        "ordinal": 82
+      },
+      "cliName": "docdb",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "ServiceDiscovery",
+      "enum": {
+        "name": "ServiceDiscovery",
+        "ordinal": 83
+      },
+      "cliName": "servicediscovery",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "ServerlessApplicationRepository",
+      "enum": {
+        "name": "ServerlessApplicationRepository",
+        "ordinal": 84
+      },
+      "cliName": "serverlessrepo",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "AppConfig",
+      "enum": {
+        "name": "AppConfig",
+        "ordinal": 85
+      },
+      "cliName": "appconfig",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "Cost Explorer",
+      "enum": {
+        "name": "CostExplorer",
+        "ordinal": 86
+      },
+      "cliName": "ce",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "MediaConvert",
+      "enum": {
+        "name": "MediaConvert",
+        "ordinal": 87
+      },
+      "cliName": "mediaconvert",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "Resource Groups Tagging API",
+      "enum": {
+        "name": "ResourceGroupsTaggingApi",
+        "ordinal": 88
+      },
+      "cliName": "resourcegroupstaggingapi",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "Resource Groups",
+      "enum": {
+        "name": "ResourceGroups",
+        "ordinal": 89
+      },
+      "cliName": "resource-groups",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "EFS",
+      "enum": {
+        "name": "Efs",
+        "ordinal": 90
+      },
+      "cliName": "efs",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "Backup",
+      "enum": {
+        "name": "Backup",
+        "ordinal": 91
+      },
+      "cliName": "backup",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "LakeFormation",
+      "enum": {
+        "name": "LakeFormation",
+        "ordinal": 92
+      },
+      "cliName": "lakeformation",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "WAF",
+      "enum": {
+        "name": "Waf",
+        "ordinal": 93
+      },
+      "cliName": "waf",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "WAFV2",
+      "enum": {
+        "name": "WafV2",
+        "ordinal": 94
+      },
+      "cliName": "wafv2",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "Config Service",
+      "enum": {
+        "name": "ConfigService",
+        "ordinal": 95
+      },
+      "cliName": "config",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "MWAA",
+      "enum": {
+        "name": "Mwaa",
+        "ordinal": 96
+      },
+      "cliName": "mwaa",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "EventBridge",
+      "enum": {
+        "name": "EventBridge",
+        "ordinal": 97
+      },
+      "cliName": "eventbridge",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "fis",
+      "enum": {
+        "name": "Fis",
+        "ordinal": 98
+      },
+      "cliName": "fis",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "Marketplace Metering",
+      "enum": {
+        "name": "MarketplaceMetering",
+        "ordinal": 99
+      },
+      "cliName": "meteringmarketplace",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "Transcribe",
+      "enum": {
+        "name": "Transcribe",
+        "ordinal": 100
+      },
+      "cliName": "transcribe",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "mq",
+      "enum": {
+        "name": "Mq",
+        "ordinal": 101
+      },
+      "cliName": "mq",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "EMR Serverless",
+      "enum": {
+        "name": "EmrServerless",
+        "ordinal": 102
+      },
+      "cliName": "emr-serverless",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "Appflow",
+      "enum": {
+        "name": "Appflow",
+        "ordinal": 103
+      },
+      "cliName": "appflow",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "Keyspaces",
+      "enum": {
+        "name": "Keyspaces",
+        "ordinal": 104
+      },
+      "cliName": "keyspaces",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "Scheduler",
+      "enum": {
+        "name": "Scheduler",
+        "ordinal": 105
+      },
+      "cliName": "scheduler",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "RAM",
+      "enum": {
+        "name": "Ram",
+        "ordinal": 106
+      },
+      "cliName": "ram",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "AppConfigData",
+      "enum": {
+        "name": "AppConfigData",
+        "ordinal": 107
+      },
+      "cliName": "appconfigdata",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "Pinpoint",
+      "enum": {
+        "name": "Pinpoint",
+        "ordinal": 108
+      },
+      "cliName": "pinpoint",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "Pipes",
+      "enum": {
+        "name": "Pipes",
+        "ordinal": 109
+      },
+      "cliName": "pipes",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "Account",
+      "enum": {
+        "name": "Account",
+        "ordinal": 110
+      },
+      "cliName": "account",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "ACM PCA",
+      "enum": {
+        "name": "ACMPCA",
+        "ordinal": 111
+      },
+      "cliName": "acm-pca",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "Bedrock",
+      "enum": {
+        "name": "Bedrock",
+        "ordinal": 112
+      },
+      "cliName": "bedrock",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "CloudControl",
+      "enum": {
+        "name": "CloudControl",
+        "ordinal": 113
+      },
+      "cliName": "cloudcontrol",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "CodeBuild",
+      "enum": {
+        "name": "CodeBuild",
+        "ordinal": 114
+      },
+      "cliName": "codebuild",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "CodeConnections",
+      "enum": {
+        "name": "CodeConnections",
+        "ordinal": 115
+      },
+      "cliName": "codeconnections",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "CodeDeploy",
+      "enum": {
+        "name": "CodeDeploy",
+        "ordinal": 116
+      },
+      "cliName": "codedeploy",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "CodePipeline",
+      "enum": {
+        "name": "CodePipeline",
+        "ordinal": 117
+      },
+      "cliName": "codepipeline",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "Elastic Transcoder",
+      "enum": {
+        "name": "ElasticTranscoder",
+        "ordinal": 118
+      },
+      "cliName": "elastictranscoder",
+      "sdkPackage": "AWSSDK.ElasticTranscoder",
+      "lifecycle": {
+        "state": "removedFromAwsSdk",
+        "note": "Last published NuGet package: AWSSDK.ElasticTranscoder 4.0.2.8. The first AWS SDK for .NET tag without this client was not established."
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "MemoryDB",
+      "enum": {
+        "name": "MemoryDb",
+        "ordinal": 119
+      },
+      "cliName": "memorydb",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "Shield",
+      "enum": {
+        "name": "Shield",
+        "ordinal": 120
+      },
+      "cliName": "shield",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "VerifiedPermissions",
+      "enum": {
+        "name": "VerifiedPermissions",
+        "ordinal": 121
+      },
+      "cliName": "verifiedpermissions",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "DSQL",
+      "enum": {
+        "name": "Dsql",
+        "ordinal": 122
+      },
+      "cliName": "dsql",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "S3Tables",
+      "enum": {
+        "name": "S3Tables",
+        "ordinal": 123
+      },
+      "cliName": "s3tables",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "Bedrock Runtime",
+      "enum": {
+        "name": "BedrockRuntime",
+        "ordinal": 124
+      },
+      "cliName": "bedrock-runtime",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "codeartifact",
+      "enum": {
+        "name": "CodeArtifact",
+        "ordinal": 125
+      },
+      "cliName": "codeartifact",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "Database Migration Service",
+      "enum": {
+        "name": "DatabaseMigrationService",
+        "ordinal": 126
+      },
+      "cliName": "dms",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "identitystore",
+      "enum": {
+        "name": "IdentityStore",
+        "ordinal": 127
+      },
+      "cliName": "identitystore",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "ManagedBlockchain",
+      "enum": {
+        "name": "ManagedBlockchain",
+        "ordinal": 128
+      },
+      "cliName": "managedblockchain",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "SSO Admin",
+      "enum": {
+        "name": "SsoAdmin",
+        "ordinal": 129
+      },
+      "cliName": "sso-admin",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "Textract",
+      "enum": {
+        "name": "Textract",
+        "ordinal": 130
+      },
+      "cliName": "textract",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "Lambda Web",
+      "enum": {
+        "name": "LambdaWeb",
+        "ordinal": 131
+      },
+      "cliName": "lambda-web",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    },
+    {
+      "serviceId": "S3Files",
+      "enum": {
+        "name": "S3Files",
+        "ordinal": 132
+      },
+      "cliName": "s3files",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {},
+      "addedIn": "1.0.0"
+    }
+  ]
+}

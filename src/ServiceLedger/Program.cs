@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text;
 using System.Text.Json;
 
@@ -5,6 +6,10 @@ namespace ServiceLedger;
 
 internal static class Program
 {
+    private const string BootstrapPath = "sources/bootstrap-ledger.json";
+    // Client 6cd31d4: UTF-8, ordinal order, original CLI names.
+    private const string BootstrapFingerprint = "ab58950ffcdb80de82ae6cc83a2831876bdce87932ef9c9518de3e1cb99d807a";
+
     internal static int Main(string[] args) =>
         Run(Directory.GetCurrentDirectory(), args, Console.Out, Console.Error);
 
@@ -43,17 +48,46 @@ internal static class Program
             var previous = verifying && argument is not null
                 ? files.Parse<Ledger>(argument, CatalogFiles.LedgerSchema)
                 : null;
+            var sourceLock = files.Parse<SourceLock>(CatalogFiles.LockPath, "sources-lock.schema.json");
+            var bootstrap = sourceLock.LedgerRelease == "1.0.0";
             if (previous is not null)
             {
                 LedgerIdentity.Check(previous);
+                if (!bootstrap && argument == Path.GetFullPath(BootstrapPath, root))
+                {
+                    CheckBootstrapFingerprint(previous);
+                }
             }
 
-            if (existing is not null)
+            Ledger? seed = verifying ? previous : existing;
+            if (bootstrap)
+            {
+                if (verifying && previous is null)
+                {
+                    throw new InvalidDataException("The 1.0.0 bootstrap requires an explicit ledger baseline for verify.");
+                }
+
+                var imported = files.Parse<Ledger>(BootstrapPath, CatalogFiles.LedgerSchema);
+                LedgerIdentity.Check(imported);
+                CheckBootstrapFingerprint(imported);
+                if (previous is not null)
+                {
+                    CheckBootstrap(previous, imported);
+                }
+
+                if (existing is not null)
+                {
+                    CheckBootstrap(existing, imported);
+                }
+
+                seed = imported;
+            }
+            else if (existing is not null)
             {
                 LedgerIdentity.Check(existing, previous);
             }
 
-            var ledger = new Generator(files).Generate(verifying ? previous : existing);
+            var ledger = new Generator(files).Generate(seed);
             var artifacts = Artifacts.Render(ledger);
             files.Parse<Ledger>(Encoding.UTF8.GetBytes(artifacts[CatalogFiles.LedgerPath]),
                 CatalogFiles.LedgerPath, CatalogFiles.LedgerSchema);
@@ -74,6 +108,37 @@ internal static class Program
         {
             error.WriteLine(exception.Message);
             return 1;
+        }
+    }
+
+    private static void CheckBootstrapFingerprint(Ledger imported)
+    {
+        var lines = new StringBuilder();
+        foreach (var row in imported.Services.OrderBy(row => row.Enum.Ordinal))
+        {
+            if (row.ServiceId.AsSpan().ContainsAny('\t', '\r', '\n') || row.CliName.AsSpan().ContainsAny('\t', '\r', '\n'))
+            {
+                throw new InvalidDataException("Bootstrap identity fields cannot contain tabs or line endings.");
+            }
+
+            lines.Append(CultureInfo.InvariantCulture, $"{row.ServiceId}\t{row.Enum.Name}\t{row.Enum.Ordinal}\t{row.CliName}\n");
+        }
+
+        if (CatalogFiles.Sha256(Encoding.UTF8.GetBytes(lines.ToString())) != BootstrapFingerprint)
+        {
+            throw new InvalidDataException("Bootstrap identity fingerprint does not match the approved Client import.");
+        }
+    }
+
+    private static void CheckBootstrap(Ledger ledger, Ledger imported)
+    {
+        LedgerIdentity.Check(ledger, imported);
+        var identities = imported.Services.Select(row => row.ServiceId).ToHashSet(StringComparer.Ordinal);
+        var extra = ledger.Services.Where(row => !identities.Contains(row.ServiceId)).OrderBy(row => row.Enum.Ordinal)
+            .Select(row => $"Unexpected bootstrap service '{row.ServiceId}'.").ToArray();
+        if (extra.Length > 0)
+        {
+            throw new InvalidDataException(string.Join('\n', extra));
         }
     }
 

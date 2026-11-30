@@ -2,7 +2,7 @@
 
 The AWS Service Ledger is the shared catalog of AWS service identities and emulator listings used by LocalStack.Client and the Aspire integration. It gives both consumers the same AWS SDK service IDs, enum names, and explicit ordinals.
 
-The checked-in data is synthetic. The first release, `v1.0.0`, will bootstrap the catalog from the existing Client enum and pinned upstream snapshots.
+The `v1.0.0` bootstrap contains the 133 existing LocalStack.Client service identities, with lifecycle and listings derived from pinned upstream snapshots. See the [generated service matrix](generated/service-catalog.md).
 
 ## Listings
 
