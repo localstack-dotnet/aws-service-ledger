@@ -1,0 +1,43 @@
+{
+  "ledgerRelease": "1.0.0-fixture",
+  "sources": {
+    "aws-sdk-net": {
+      "ref": "fixture-aws-sdk-net",
+      "integrity": "1111111111111111111111111111111111111111",
+      "snapshotSha256": "b2da0b622e9a484f9de5287fbf3a3b4081b2e354f5af79a7c120f633a7c72730"
+    },
+    "botocore": {
+      "ref": "fixture-botocore",
+      "integrity": "2222222222222222222222222222222222222222",
+      "snapshotSha256": "18cfaaa2a4bfad1f28945e0481c11207bdeb4035d849dbc17dd22b260d3564ee"
+    },
+    "localstack-current": {
+      "ref": "fixture-localstack-current",
+      "integrity": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+      "snapshotSha256": "ef96a7fd02018c1555aec92ce93dd62c6ced588b607d545e5cb7cb6c25f58984",
+      "sourceRevision": "fixture-coverage-revision",
+      "imageReference": "fixture.invalid/localstack-current:fixture",
+      "imageDigest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
+      "generatedAt": "2000-01-01T00:00:00Z"
+    },
+    "localstack-legacy": {
+      "ref": "fixture-localstack-legacy",
+      "integrity": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+      "snapshotSha256": "611db6918e1c8a5171df4aaf34da8ec6f90ab7fc8200079ffdea19155dc08e18",
+      "imageReference": "fixture.invalid/localstack-legacy:fixture",
+      "imageDigest": "sha256:4444444444444444444444444444444444444444444444444444444444444444"
+    },
+    "floci": {
+      "ref": "fixture-floci",
+      "integrity": "5555555555555555555555555555555555555555",
+      "snapshotSha256": "021d8de033d2443c558a8f33977114225b743a068aa4aedec72ba29fd7955985",
+      "imageReference": "fixture.invalid/floci:fixture",
+      "imageDigest": "sha256:6666666666666666666666666666666666666666666666666666666666666666"
+    },
+    "floci-matrix": {
+      "ref": "fixture-floci",
+      "integrity": "5555555555555555555555555555555555555555",
+      "snapshotSha256": "1e8d26ae3ab0d30fda7501ed1bfc645b6cf1330c8d805da6b436aa91ba5ef926"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "source": "localstack-legacy",
+  "ref": "fixture-localstack-legacy",
+  "integrity": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+  "capturedAt": "2000-01-01",
+  "vendor": {
+    "product": "localstack-legacy fixture",
+    "sourceKind": "health-snapshot",
+    "version": "fixture-localstack-legacy",
+    "imageDigest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+    "capturedAt": "2000-01-01",
+    "membershipSource": false,
+    "imageReference": "fixture.invalid/localstack-legacy:fixture"
+  },
+  "entries": [
+    {
+      "key": "legacy-sample"
+    },
+    {
+      "key": "alpha-store"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "source": "floci",
+  "ref": "fixture-floci",
+  "integrity": "5555555555555555555555555555555555555555",
+  "capturedAt": "2000-01-01",
+  "vendor": {
+    "product": "floci fixture",
+    "sourceKind": "registry-source",
+    "version": "fixture-floci",
+    "gitTag": "fixture-floci",
+    "gitCommit": "5555555555555555555555555555555555555555",
+    "capturedAt": "2000-01-01",
+    "membershipSource": true,
+    "imageReference": "fixture.invalid/floci:fixture",
+    "imageDigest": "sha256:6666666666666666666666666666666666666666666666666666666666666666"
+  },
+  "entries": [
+    {
+      "key": "shared-fixture"
+    },
+    {
+      "key": "fixture-ignore"
+    },
+    {
+      "key": "excluded-sample"
+    },
+    {
+      "key": "beta-all",
+      "cborSdkServiceIds": [
+        "Alpha Store"
+      ],
+      "targetPrefixes": [
+        "BetaTarget"
+      ],
+      "configKey": "fixture-config"
+    }
+  ]
+}
