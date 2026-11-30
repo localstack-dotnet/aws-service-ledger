@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/ServiceLedger/ServiceLedger.csproj" />
+  <Project Path="tests/ServiceLedger.Tests/ServiceLedger.Tests.csproj" />
+</Solution>
