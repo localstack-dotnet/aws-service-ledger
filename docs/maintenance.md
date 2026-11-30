@@ -26,6 +26,8 @@ dotnet run --project src/ServiceLedger --no-build -- verify
 
 `verify` validates the schemas, checks the raw snapshot bytes against `sources/sources.lock.json`, generates into a temporary directory, and compares all three artifacts byte for byte. The ledger records the SHA-256 of the lock file. Verify derives membership and new ordinals from the pinned inputs and the supplied release ledger. It starts with no prior rows when called without a release ledger. CI supplies the ledger from the latest local `v1.*` release tag when one exists.
 
+On a schema major bump, update the `v1.*` release tag selection (including its version regex) and the `release/1.0` branch triggers in [`verify.yml`](../.github/workflows/verify.yml).
+
 ## Review source and alias changes
 
 - Pin Git sources to a ref and commit and coverage documents to a source ref and SHA-256. The coverage pin also records the source revision and generation time. Pin a legacy health snapshot with a `MAJOR.MINOR.PATCH` version tag, optionally qualified as `repository:tag`. Do not use an image digest as the ref. The lock separately hashes each normalized snapshot.
