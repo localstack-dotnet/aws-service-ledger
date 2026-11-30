@@ -1,5 +1,6 @@
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
+using Microsoft.CodeAnalysis.CSharp;
 using Xunit;
 
 namespace ServiceLedger.Tests;
@@ -63,21 +64,44 @@ public sealed class VerifyTests
     [Fact]
     public void SourceIdentifiersAndKindsAreOnlyDeclaredInTheSourceTable()
     {
+        var root = Path.Combine(Fixture.Repository, "src");
+        var files = Directory.EnumerateFiles(root, "*.cs", SearchOption.AllDirectories)
+            .Select(file => Path.GetRelativePath(root, file))
+            .Where(path => path != Path.Combine("ServiceLedger", "Generator.cs"))
+            .Order(StringComparer.Ordinal).ToArray();
+        Assert.NotEmpty(files);
+        Assert.Contains(Path.Combine("ServiceLedger", "Refresh.cs"), files);
+        Assert.Contains(Path.Combine("ServiceLedger", "AwsSourceReaders.cs"), files);
+        Assert.Contains(Path.Combine("ServiceLedger", "EmulatorSourceReaders.cs"), files);
+
+        Assert.Empty(files.SelectMany(path =>
+            FindSourceLiterals(File.ReadAllText(Path.Combine(root, path))).Select(match => $"{path}: {match}")));
+    }
+
+    [Theory]
+    [InlineData("""$"{pins["floci"].Ref} …" """, "floci")]
+    [InlineData("""$"{floci.Ref} …" """)]
+    [InlineData("""@"floci" """, "floci")]
+    [InlineData("""$"floci {item}" """, "floci")]
+    [InlineData(""""new[] { "floci"u8, """floci"""u8 }"""", "floci", "floci")]
+    [InlineData("new[] { \"\"\"\nfloci\n\"\"\", \"\"\"\ncoverage-index\n\"\"\"u8 }", "floci", "coverage-index")]
+    public void SourceLiteralGuardDistinguishesStringTokensFromIdentifiers(string expression, params string[] expected)
+    {
+        var source = $"class Sample {{ void Check() {{ _ = {expression}; }} }}";
+
+        Assert.Equal(expected, FindSourceLiterals(source));
+    }
+
+    private static IEnumerable<string> FindSourceLiterals(string source)
+    {
         var literals = string.Join('|', Generator.SourceLiterals.Select(Regex.Escape));
         var token = new Regex($@"(?<![\w-])(?:{literals})(?![\w-])");
-        const string stringLiteral = """
-            (?<quotes>"{3,})[\s\S]*?\k<quotes>|@"(?:""|[^"])*"|"(?:\\.|[^"\\\r\n])*"
-            """;
-        var root = Path.Combine(Fixture.Repository, "src");
-        var duplicates = Directory.EnumerateFiles(root, "*.cs", SearchOption.AllDirectories)
-            .Select(file => Path.GetRelativePath(root, file))
-            .Where(path => path != Path.Combine("ServiceLedger", "Generator.cs")
-                && !path.Split(Path.DirectorySeparatorChar).Any(folder => folder is "obj" or "bin"))
-            .Order(StringComparer.Ordinal)
-            .SelectMany(path => Regex.Matches(File.ReadAllText(Path.Combine(root, path)), stringLiteral)
-                .SelectMany(text => token.Matches(text.Value).Select(match => $"{path}: {match.Value}")));
-
-        Assert.Empty(duplicates);
+        return CSharpSyntaxTree.ParseText(source).GetRoot().DescendantTokens()
+            .Where(text => text.Kind() is SyntaxKind.StringLiteralToken or SyntaxKind.InterpolatedStringTextToken
+                or SyntaxKind.Utf8StringLiteralToken or SyntaxKind.SingleLineRawStringLiteralToken
+                or SyntaxKind.MultiLineRawStringLiteralToken or SyntaxKind.Utf8SingleLineRawStringLiteralToken
+                or SyntaxKind.Utf8MultiLineRawStringLiteralToken)
+            .SelectMany(text => token.Matches(text.ValueText).Select(match => match.Value));
     }
 
     [Fact]

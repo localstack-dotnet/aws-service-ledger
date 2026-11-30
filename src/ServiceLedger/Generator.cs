@@ -270,7 +270,7 @@ internal sealed class Generator(CatalogFiles files)
         if (cli is null)
         {
             var detail = names.Length == 0 ? "no match" : $"ambiguous ({string.Join(", ", names)})";
-            throw new InvalidDataException($"Botocore join for '{id}' has {detail}. Decide cliName/{id}.");
+            throw new InvalidDataException($"{BotocoreSource.Product} join for '{id}' has {detail}. Decide cliName/{id}.");
         }
 
         return new Service(id, member, cli, botocoreName, client.SmithySlug, client.SdkPackage,
