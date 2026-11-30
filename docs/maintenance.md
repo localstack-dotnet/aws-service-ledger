@@ -2,7 +2,7 @@
 
 ## Generate and verify
 
-The repository targets .NET 11 and uses the SDK selection in `global.json`. Build with `dotnet build` and run the suite with `dotnet test`. The build uses the .NET SDK's recommended analyzer set pinned to analysis level 10.0 and treats warnings as errors. This selects the recommended correctness and maintainability rules consistently across both projects.
+The repository targets .NET 11 and uses the SDK selection in `global.json`. Build with `dotnet build` and run the xUnit v3 suite on Microsoft.Testing.Platform with `dotnet test --project tests/ServiceLedger.Tests/ServiceLedger.Tests.csproj`. The build uses the .NET SDK's recommended analyzer set pinned to analysis level 10.0 and treats warnings as errors. This selects the recommended correctness and maintainability rules consistently across both projects.
 
 Generate from the repository root after changing fixtures, pins, or aliases.
 

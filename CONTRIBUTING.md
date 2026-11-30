@@ -7,7 +7,7 @@ Install the SDK pinned in `global.json` and run these commands from the reposito
 ```sh
 dotnet restore
 dotnet build --no-restore
-dotnet test --no-build
+dotnet test --project tests/ServiceLedger.Tests/ServiceLedger.Tests.csproj --no-build
 ```
 
 After the first release, set `released_ledger` to the path of `ledger.json` from the latest release tag, not the working-tree ledger:

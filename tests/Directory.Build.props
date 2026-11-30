@@ -1,0 +1,7 @@
+<Project>
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+  <PropertyGroup>
+    <!-- xUnit v3 test projects are executables; global.json selects Microsoft.Testing.Platform to run them. -->
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+</Project>
