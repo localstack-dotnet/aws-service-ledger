@@ -98,7 +98,7 @@ internal sealed class Generator(CatalogFiles files)
 
             vendors.Add(vendor.Id, identity);
             ResolveListings(vendor, snapshot.Entries, clients, botocore,
-                aliases, listings, admitted);
+                aliases, listings, admitted, admitNewServices: sourceLock.LedgerRelease != "1.0.0");
         }
 
         var services = new List<Service>();
@@ -152,7 +152,8 @@ internal sealed class Generator(CatalogFiles files)
     private void ResolveListings(
         VendorDefinition definition, VendorEntry[] entries, Dictionary<string, Client> clients,
         Botocore[] botocore, Aliases aliases,
-        Dictionary<string, SortedDictionary<string, List<ResolvedKey>>> listings, HashSet<string> admitted)
+        Dictionary<string, SortedDictionary<string, List<ResolvedKey>>> listings, HashSet<string> admitted,
+        bool admitNewServices)
     {
         var vendor = definition.Id;
         foreach (var entry in entries.OrderBy(entry => entry.Key, StringComparer.Ordinal))
@@ -195,6 +196,11 @@ internal sealed class Generator(CatalogFiles files)
                             unused.Remove($"excludedServices/{id}");
                         }
 
+                        continue;
+                    }
+
+                    if (!admitNewServices)
+                    {
                         continue;
                     }
                 }

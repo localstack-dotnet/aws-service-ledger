@@ -1,15 +1,744 @@
 {
   "source": "floci-matrix",
-  "ref": "fixture-floci",
-  "integrity": "5555555555555555555555555555555555555555",
-  "capturedAt": "2000-01-01",
+  "ref": "2.5.0",
+  "integrity": "53ebf2a18cc384337d4c7762c3bf1fc0faa3e5fd",
+  "capturedAt": "2026-11-30",
   "entries": [
     {
-      "key": "shared-fixture",
-      "displayName": "Shared fixture",
+      "key": "access-analyzer.md|IAM Access Analyzer",
+      "displayName": "IAM Access Analyzer",
+      "facets": []
+    },
+    {
+      "key": "account.md|AWS Account Management",
+      "displayName": "AWS Account Management",
+      "facets": []
+    },
+    {
+      "key": "acm.md|ACM",
+      "displayName": "ACM",
+      "facets": []
+    },
+    {
+      "key": "amazonmq.md|Amazon MQ",
+      "displayName": "Amazon MQ",
+      "facets": []
+    },
+    {
+      "key": "api-gateway.md#v2",
+      "displayName": "API Gateway v2",
+      "facets": []
+    },
+    {
+      "key": "api-gateway.md|API Gateway v1",
+      "displayName": "API Gateway v1",
       "facets": [
-        "fixture"
+        "v2"
       ]
+    },
+    {
+      "key": "appconfig.md#data-plane",
+      "displayName": "AppConfigData",
+      "facets": []
+    },
+    {
+      "key": "appconfig.md|AppConfig",
+      "displayName": "AppConfig",
+      "facets": [
+        "data-plane"
+      ]
+    },
+    {
+      "key": "appintegrations.md|Amazon AppIntegrations",
+      "displayName": "Amazon AppIntegrations",
+      "facets": []
+    },
+    {
+      "key": "applicationautoscaling.md|Application Auto Scaling",
+      "displayName": "Application Auto Scaling",
+      "facets": []
+    },
+    {
+      "key": "appsync.md|AppSync",
+      "displayName": "AppSync",
+      "facets": []
+    },
+    {
+      "key": "athena.md|Athena",
+      "displayName": "Athena",
+      "facets": []
+    },
+    {
+      "key": "autoscaling.md|Auto Scaling",
+      "displayName": "Auto Scaling",
+      "facets": []
+    },
+    {
+      "key": "backup.md|AWS Backup",
+      "displayName": "AWS Backup",
+      "facets": []
+    },
+    {
+      "key": "batch.md|AWS Batch",
+      "displayName": "AWS Batch",
+      "facets": []
+    },
+    {
+      "key": "bcm-data-exports.md|BCM Data Exports",
+      "displayName": "BCM Data Exports",
+      "facets": []
+    },
+    {
+      "key": "bcm-pricing-calculator.md|BCM Pricing Calculator",
+      "displayName": "BCM Pricing Calculator",
+      "facets": []
+    },
+    {
+      "key": "bedrock-agentcore.md#data-plane-invokeagentruntime",
+      "displayName": "Bedrock AgentCore",
+      "facets": []
+    },
+    {
+      "key": "bedrock-agentcore.md|Bedrock AgentCore Control",
+      "displayName": "Bedrock AgentCore Control",
+      "facets": [
+        "data-plane-invokeagentruntime"
+      ]
+    },
+    {
+      "key": "bedrock-runtime.md|Bedrock Runtime",
+      "displayName": "Bedrock Runtime",
+      "facets": []
+    },
+    {
+      "key": "bedrock.md|Amazon Bedrock",
+      "displayName": "Amazon Bedrock",
+      "facets": []
+    },
+    {
+      "key": "budgets.md|AWS Budgets",
+      "displayName": "AWS Budgets",
+      "facets": []
+    },
+    {
+      "key": "ce.md|Cost Explorer",
+      "displayName": "Cost Explorer",
+      "facets": []
+    },
+    {
+      "key": "cloudcontrol.md|Cloud Control API",
+      "displayName": "Cloud Control API",
+      "facets": []
+    },
+    {
+      "key": "cloudformation.md|CloudFormation",
+      "displayName": "CloudFormation",
+      "facets": []
+    },
+    {
+      "key": "cloudfront.md|CloudFront",
+      "displayName": "CloudFront",
+      "facets": []
+    },
+    {
+      "key": "cloudhsmv2.md|CloudHSM v2",
+      "displayName": "CloudHSM v2",
+      "facets": []
+    },
+    {
+      "key": "cloudmap.md|Cloud Map",
+      "displayName": "Cloud Map",
+      "facets": []
+    },
+    {
+      "key": "cloudtrail.md|CloudTrail",
+      "displayName": "CloudTrail",
+      "facets": []
+    },
+    {
+      "key": "cloudwatch.md#metrics",
+      "displayName": "CloudWatch Metrics",
+      "facets": []
+    },
+    {
+      "key": "cloudwatch.md|CloudWatch Logs",
+      "displayName": "CloudWatch Logs",
+      "facets": [
+        "metrics"
+      ]
+    },
+    {
+      "key": "codeartifact.md|CodeArtifact",
+      "displayName": "CodeArtifact",
+      "facets": []
+    },
+    {
+      "key": "codebuild.md|CodeBuild",
+      "displayName": "CodeBuild",
+      "facets": []
+    },
+    {
+      "key": "codedeploy.md|CodeDeploy",
+      "displayName": "CodeDeploy",
+      "facets": []
+    },
+    {
+      "key": "codegurureviewer.md|CodeGuru Reviewer",
+      "displayName": "CodeGuru Reviewer",
+      "facets": []
+    },
+    {
+      "key": "codepipeline.md|CodePipeline",
+      "displayName": "CodePipeline",
+      "facets": []
+    },
+    {
+      "key": "cognito.md|Cognito",
+      "displayName": "Cognito",
+      "facets": []
+    },
+    {
+      "key": "cognitoidentity.md|Cognito Identity",
+      "displayName": "Cognito Identity",
+      "facets": []
+    },
+    {
+      "key": "comprehend.md|Comprehend",
+      "displayName": "Comprehend",
+      "facets": []
+    },
+    {
+      "key": "config.md|AWS Config",
+      "displayName": "AWS Config",
+      "facets": []
+    },
+    {
+      "key": "connect.md|Amazon Connect",
+      "displayName": "Amazon Connect",
+      "facets": []
+    },
+    {
+      "key": "controlcatalog.md|Control Catalog",
+      "displayName": "Control Catalog",
+      "facets": []
+    },
+    {
+      "key": "controltower.md|Control Tower",
+      "displayName": "Control Tower",
+      "facets": []
+    },
+    {
+      "key": "cur.md|Cost and Usage Reports",
+      "displayName": "Cost and Usage Reports",
+      "facets": []
+    },
+    {
+      "key": "datasync.md|DataSync",
+      "displayName": "DataSync",
+      "facets": []
+    },
+    {
+      "key": "detective.md|Amazon Detective",
+      "displayName": "Amazon Detective",
+      "facets": []
+    },
+    {
+      "key": "dlm.md|Amazon Data Lifecycle Manager",
+      "displayName": "Amazon Data Lifecycle Manager",
+      "facets": []
+    },
+    {
+      "key": "dms.md|DMS",
+      "displayName": "DMS",
+      "facets": []
+    },
+    {
+      "key": "docdb.md|DocumentDB",
+      "displayName": "DocumentDB",
+      "facets": []
+    },
+    {
+      "key": "dsql.md|Aurora DSQL",
+      "displayName": "Aurora DSQL",
+      "facets": []
+    },
+    {
+      "key": "dynamodb.md#streams",
+      "displayName": "DynamoDB Streams",
+      "facets": []
+    },
+    {
+      "key": "dynamodb.md|DynamoDB",
+      "displayName": "DynamoDB",
+      "facets": [
+        "streams"
+      ]
+    },
+    {
+      "key": "ec2-instance-connect.md|EC2 Instance Connect",
+      "displayName": "EC2 Instance Connect",
+      "facets": []
+    },
+    {
+      "key": "ec2.md|EC2",
+      "displayName": "EC2",
+      "facets": []
+    },
+    {
+      "key": "ecr.md|ECR",
+      "displayName": "ECR",
+      "facets": []
+    },
+    {
+      "key": "ecs.md|ECS",
+      "displayName": "ECS",
+      "facets": []
+    },
+    {
+      "key": "efs.md|EFS",
+      "displayName": "EFS",
+      "facets": []
+    },
+    {
+      "key": "eks.md|EKS",
+      "displayName": "EKS",
+      "facets": []
+    },
+    {
+      "key": "elastic-beanstalk.md|Elastic Beanstalk",
+      "displayName": "Elastic Beanstalk",
+      "facets": []
+    },
+    {
+      "key": "elasticache.md|ElastiCache",
+      "displayName": "ElastiCache",
+      "facets": []
+    },
+    {
+      "key": "elb-classic.md|ELB Classic (v1)",
+      "displayName": "ELB Classic (v1)",
+      "facets": []
+    },
+    {
+      "key": "elb.md|ELB v2",
+      "displayName": "ELB v2",
+      "facets": []
+    },
+    {
+      "key": "emr-serverless.md|EMR Serverless",
+      "displayName": "EMR Serverless",
+      "facets": []
+    },
+    {
+      "key": "emr.md|EMR",
+      "displayName": "EMR",
+      "facets": []
+    },
+    {
+      "key": "eventbridge.md|EventBridge",
+      "displayName": "EventBridge",
+      "facets": []
+    },
+    {
+      "key": "eventbridgev2.md|EventBridge V2",
+      "displayName": "EventBridge V2",
+      "facets": []
+    },
+    {
+      "key": "firehose.md|Data Firehose",
+      "displayName": "Data Firehose",
+      "facets": []
+    },
+    {
+      "key": "fis.md|AWS FIS",
+      "displayName": "AWS FIS",
+      "facets": []
+    },
+    {
+      "key": "globalaccelerator.md|Global Accelerator",
+      "displayName": "Global Accelerator",
+      "facets": []
+    },
+    {
+      "key": "glue.md|Glue",
+      "displayName": "Glue",
+      "facets": []
+    },
+    {
+      "key": "guardduty.md|GuardDuty",
+      "displayName": "GuardDuty",
+      "facets": []
+    },
+    {
+      "key": "iam.md#aws-sign-in-login-credentials",
+      "displayName": "AWS Sign-In",
+      "facets": []
+    },
+    {
+      "key": "iam.md|IAM",
+      "displayName": "IAM",
+      "facets": [
+        "aws-sign-in-login-credentials"
+      ]
+    },
+    {
+      "key": "identitystore.md|Identity Store",
+      "displayName": "Identity Store",
+      "facets": []
+    },
+    {
+      "key": "inspector2.md|Amazon Inspector",
+      "displayName": "Amazon Inspector",
+      "facets": []
+    },
+    {
+      "key": "iot.md|IoT Core",
+      "displayName": "IoT Core",
+      "facets": []
+    },
+    {
+      "key": "iot.md|IoT Data",
+      "displayName": "IoT Data",
+      "facets": []
+    },
+    {
+      "key": "kinesis.md|Kinesis",
+      "displayName": "Kinesis",
+      "facets": []
+    },
+    {
+      "key": "kinesisanalytics.md|Managed Service for Apache Flink",
+      "displayName": "Managed Service for Apache Flink",
+      "facets": []
+    },
+    {
+      "key": "kms.md|KMS",
+      "displayName": "KMS",
+      "facets": []
+    },
+    {
+      "key": "lakeformation.md|Lake Formation",
+      "displayName": "Lake Formation",
+      "facets": []
+    },
+    {
+      "key": "lambda-microvms.md|Lambda MicroVMs",
+      "displayName": "Lambda MicroVMs",
+      "facets": []
+    },
+    {
+      "key": "lambda-web-functions.md|Lambda Web Functions",
+      "displayName": "Lambda Web Functions",
+      "facets": []
+    },
+    {
+      "key": "lambda.md|Lambda",
+      "displayName": "Lambda",
+      "facets": []
+    },
+    {
+      "key": "lightsail.md|Lightsail",
+      "displayName": "Lightsail",
+      "facets": []
+    },
+    {
+      "key": "macie2.md|Amazon Macie",
+      "displayName": "Amazon Macie",
+      "facets": []
+    },
+    {
+      "key": "managed-prometheus.md|Managed Prometheus (AMP)",
+      "displayName": "Managed Prometheus (AMP)",
+      "facets": []
+    },
+    {
+      "key": "marketplace.md|AWS Marketplace",
+      "displayName": "AWS Marketplace",
+      "facets": []
+    },
+    {
+      "key": "memorydb.md|MemoryDB",
+      "displayName": "MemoryDB",
+      "facets": []
+    },
+    {
+      "key": "msk.md|MSK",
+      "displayName": "MSK",
+      "facets": []
+    },
+    {
+      "key": "mwaa.md|MWAA",
+      "displayName": "MWAA",
+      "facets": []
+    },
+    {
+      "key": "neptune.md|Neptune",
+      "displayName": "Neptune",
+      "facets": []
+    },
+    {
+      "key": "network-firewall.md|AWS Network Firewall",
+      "displayName": "AWS Network Firewall",
+      "facets": []
+    },
+    {
+      "key": "oam.md|CloudWatch OAM",
+      "displayName": "CloudWatch OAM",
+      "facets": []
+    },
+    {
+      "key": "opensearch.md|OpenSearch",
+      "displayName": "OpenSearch",
+      "facets": []
+    },
+    {
+      "key": "organizations.md|Organizations",
+      "displayName": "Organizations",
+      "facets": []
+    },
+    {
+      "key": "payment-cryptography-data.md|Payment Cryptography data plane",
+      "displayName": "Payment Cryptography data plane",
+      "facets": []
+    },
+    {
+      "key": "payment-cryptography.md|Payment Cryptography",
+      "displayName": "Payment Cryptography",
+      "facets": []
+    },
+    {
+      "key": "pipes.md|EventBridge Pipes",
+      "displayName": "EventBridge Pipes",
+      "facets": []
+    },
+    {
+      "key": "pricing.md|Pricing",
+      "displayName": "Pricing",
+      "facets": []
+    },
+    {
+      "key": "quicksight.md|QuickSight",
+      "displayName": "QuickSight",
+      "facets": []
+    },
+    {
+      "key": "ram.md|AWS RAM",
+      "displayName": "AWS RAM",
+      "facets": []
+    },
+    {
+      "key": "rds-data.md|RDS Data API",
+      "displayName": "RDS Data API",
+      "facets": []
+    },
+    {
+      "key": "rds.md|RDS",
+      "displayName": "RDS",
+      "facets": []
+    },
+    {
+      "key": "redshift-data.md|Redshift Data API",
+      "displayName": "Redshift Data API",
+      "facets": []
+    },
+    {
+      "key": "redshift-serverless.md|Redshift Serverless",
+      "displayName": "Redshift Serverless",
+      "facets": []
+    },
+    {
+      "key": "redshift.md|Redshift",
+      "displayName": "Redshift",
+      "facets": []
+    },
+    {
+      "key": "rekognition.md|Rekognition",
+      "displayName": "Rekognition",
+      "facets": []
+    },
+    {
+      "key": "resource-explorer.md|Resource Explorer",
+      "displayName": "Resource Explorer",
+      "facets": []
+    },
+    {
+      "key": "resource-groups-tagging.md|Resource Groups Tagging API",
+      "displayName": "Resource Groups Tagging API",
+      "facets": []
+    },
+    {
+      "key": "resource-groups.md|AWS Resource Groups",
+      "displayName": "AWS Resource Groups",
+      "facets": []
+    },
+    {
+      "key": "route53.md|Route53",
+      "displayName": "Route53",
+      "facets": []
+    },
+    {
+      "key": "route53resolver.md|Route 53 Resolver",
+      "displayName": "Route 53 Resolver",
+      "facets": []
+    },
+    {
+      "key": "rum.md|CloudWatch RUM",
+      "displayName": "CloudWatch RUM",
+      "facets": []
+    },
+    {
+      "key": "s3.md|S3",
+      "displayName": "S3",
+      "facets": []
+    },
+    {
+      "key": "s3tables.md|S3 Tables",
+      "displayName": "S3 Tables",
+      "facets": []
+    },
+    {
+      "key": "s3vectors.md|S3 Vectors",
+      "displayName": "S3 Vectors",
+      "facets": []
+    },
+    {
+      "key": "sagemaker.md#endpoint-hosting",
+      "displayName": "SageMaker Runtime",
+      "facets": []
+    },
+    {
+      "key": "sagemaker.md|Amazon SageMaker",
+      "displayName": "Amazon SageMaker",
+      "facets": [
+        "endpoint-hosting"
+      ]
+    },
+    {
+      "key": "scheduler.md|EventBridge Scheduler",
+      "displayName": "EventBridge Scheduler",
+      "facets": []
+    },
+    {
+      "key": "secrets-manager.md|Secrets Manager",
+      "displayName": "Secrets Manager",
+      "facets": []
+    },
+    {
+      "key": "securityhub.md|Security Hub",
+      "displayName": "Security Hub",
+      "facets": []
+    },
+    {
+      "key": "service-catalog.md|AWS Service Catalog",
+      "displayName": "AWS Service Catalog",
+      "facets": []
+    },
+    {
+      "key": "servicequotas.md|Service Quotas",
+      "displayName": "Service Quotas",
+      "facets": []
+    },
+    {
+      "key": "ses.md#v2",
+      "displayName": "SES v2",
+      "facets": []
+    },
+    {
+      "key": "ses.md|SES",
+      "displayName": "SES",
+      "facets": [
+        "v2"
+      ]
+    },
+    {
+      "key": "signer.md|AWS Signer",
+      "displayName": "AWS Signer",
+      "facets": []
+    },
+    {
+      "key": "sns.md|SNS",
+      "displayName": "SNS",
+      "facets": []
+    },
+    {
+      "key": "sqs.md|SQS",
+      "displayName": "SQS",
+      "facets": []
+    },
+    {
+      "key": "ssm.md|SSM",
+      "displayName": "SSM",
+      "facets": []
+    },
+    {
+      "key": "ssoadmin.md|IAM Identity Center (SSO Admin)",
+      "displayName": "IAM Identity Center (SSO Admin)",
+      "facets": []
+    },
+    {
+      "key": "ssooidc.md|IAM Identity Center OIDC",
+      "displayName": "IAM Identity Center OIDC",
+      "facets": []
+    },
+    {
+      "key": "ssoportal.md|IAM Identity Center Access Portal",
+      "displayName": "IAM Identity Center Access Portal",
+      "facets": []
+    },
+    {
+      "key": "step-functions.md|Step Functions",
+      "displayName": "Step Functions",
+      "facets": []
+    },
+    {
+      "key": "sts.md|STS",
+      "displayName": "STS",
+      "facets": []
+    },
+    {
+      "key": "swf.md|SWF",
+      "displayName": "SWF",
+      "facets": []
+    },
+    {
+      "key": "textract.md|Textract",
+      "displayName": "Textract",
+      "facets": []
+    },
+    {
+      "key": "timestream-influxdb.md|Timestream for InfluxDB",
+      "displayName": "Timestream for InfluxDB",
+      "facets": []
+    },
+    {
+      "key": "transcribe.md|Transcribe",
+      "displayName": "Transcribe",
+      "facets": []
+    },
+    {
+      "key": "transfer.md|Transfer Family",
+      "displayName": "Transfer Family",
+      "facets": []
+    },
+    {
+      "key": "translate.md|Translate",
+      "displayName": "Translate",
+      "facets": []
+    },
+    {
+      "key": "verifiedpermissions.md|Amazon Verified Permissions",
+      "displayName": "Amazon Verified Permissions",
+      "facets": []
+    },
+    {
+      "key": "wafv2.md|WAF v2",
+      "displayName": "WAF v2",
+      "facets": []
+    },
+    {
+      "key": "xray.md|X-Ray",
+      "displayName": "X-Ray",
+      "facets": []
     }
   ]
 }

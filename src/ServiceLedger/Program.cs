@@ -43,17 +43,41 @@ internal static class Program
             var previous = verifying && argument is not null
                 ? files.Parse<Ledger>(argument, CatalogFiles.LedgerSchema)
                 : null;
+            var sourceLock = files.Parse<SourceLock>(CatalogFiles.LockPath, "sources-lock.schema.json");
+            var bootstrap = sourceLock.LedgerRelease == "1.0.0";
             if (previous is not null)
             {
                 LedgerIdentity.Check(previous);
             }
 
-            if (existing is not null)
+            Ledger? seed = verifying ? previous : existing;
+            if (bootstrap)
+            {
+                if (verifying && previous is null)
+                {
+                    throw new InvalidDataException("The 1.0.0 bootstrap requires an explicit ledger baseline for verify.");
+                }
+
+                var imported = files.Parse<Ledger>("sources/bootstrap-ledger.json", CatalogFiles.LedgerSchema);
+                LedgerIdentity.Check(imported);
+                if (previous is not null)
+                {
+                    CheckBootstrap(previous, imported);
+                }
+
+                if (existing is not null)
+                {
+                    CheckBootstrap(existing, imported);
+                }
+
+                seed = imported;
+            }
+            else if (existing is not null)
             {
                 LedgerIdentity.Check(existing, previous);
             }
 
-            var ledger = new Generator(files).Generate(verifying ? previous : existing);
+            var ledger = new Generator(files).Generate(seed);
             var artifacts = Artifacts.Render(ledger);
             files.Parse<Ledger>(Encoding.UTF8.GetBytes(artifacts[CatalogFiles.LedgerPath]),
                 CatalogFiles.LedgerPath, CatalogFiles.LedgerSchema);
@@ -74,6 +98,18 @@ internal static class Program
         {
             error.WriteLine(exception.Message);
             return 1;
+        }
+    }
+
+    private static void CheckBootstrap(Ledger ledger, Ledger imported)
+    {
+        LedgerIdentity.Check(ledger, imported);
+        var identities = imported.Services.Select(row => row.ServiceId).ToHashSet(StringComparer.Ordinal);
+        var extra = ledger.Services.Where(row => !identities.Contains(row.ServiceId)).OrderBy(row => row.Enum.Ordinal)
+            .Select(row => $"Unexpected bootstrap service '{row.ServiceId}'.").ToArray();
+        if (extra.Length > 0)
+        {
+            throw new InvalidDataException(string.Join('\n', extra));
         }
     }
 
