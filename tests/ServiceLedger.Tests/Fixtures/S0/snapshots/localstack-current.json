@@ -1,0 +1,24 @@
+{
+  "source": "localstack-current",
+  "ref": "fixture-localstack-current",
+  "integrity": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+  "capturedAt": "2000-01-01",
+  "vendor": {
+    "product": "localstack-current fixture",
+    "sourceKind": "coverage-index",
+    "version": "fixture-localstack-current",
+    "contentSha256": "3333333333333333333333333333333333333333333333333333333333333333",
+    "capturedAt": "2000-01-01",
+    "membershipSource": true,
+    "imageReference": "fixture.invalid/localstack-current:0.0.0-fixture",
+    "generatedAt": "2000-01-01T00:00:00Z"
+  },
+  "entries": [
+    {
+      "key": "alpha-store",
+      "minimumPlans": [
+        "fixture-plan"
+      ]
+    }
+  ]
+}

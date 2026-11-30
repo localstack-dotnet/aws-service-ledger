@@ -3,7 +3,8 @@ namespace ServiceLedger;
 internal sealed record SourceLock(string LedgerRelease, Dictionary<string, SourcePin> Sources);
 
 internal sealed record SourcePin(
-    string Ref, string? Integrity, string SnapshotSha256, string? ImageReference, string? GeneratedAt);
+    string Ref, string? Integrity, string SnapshotSha256, string? ImageReference, string? GeneratedAt,
+    string? SourceRevision, string? CapturedAt);
 
 internal sealed record Snapshot<T>(
     string Source, string Ref, string? Integrity, string CapturedAt, VendorSnapshot? Vendor,
@@ -14,7 +15,8 @@ internal sealed record Client(string ServiceId, string SdkPackage, string? Smith
 internal sealed record Botocore(string Directory, string ServiceId, string EndpointPrefix);
 
 internal sealed record VendorEntry(
-    string Key, string[]? MinimumPlans, string? ConfigKey, string[]? CborSdkServiceIds, string[]? TargetPrefixes);
+    string Key, string[]? MinimumPlans, string? ConfigKey, string[]? CborSdkServiceIds, string[]? TargetPrefixes,
+    bool? IncludeInStatus = null);
 
 internal sealed record Aliases(
     Dictionary<string, NameDecision> CliName,

@@ -77,7 +77,8 @@
         "minimumPlans": { "$ref": "#/$defs/textList" },
         "configKey": { "$ref": "#/$defs/text" },
         "cborSdkServiceIds": { "$ref": "#/$defs/textList" },
-        "targetPrefixes": { "$ref": "#/$defs/textList" }
+        "targetPrefixes": { "$ref": "#/$defs/textList" },
+        "includeInStatus": { "type": "boolean" }
       },
       "additionalProperties": false
     },
@@ -85,7 +86,10 @@
       "type": "object",
       "required": ["key", "displayName", "facets"],
       "properties": {
-        "key": { "$ref": "#/$defs/text" },
+        "key": {
+          "$ref": "#/$defs/text",
+          "description": "Floci Markdown page#anchor, or page|exact display name when unanchored. The literal | separator cannot appear in a page path."
+        },
         "displayName": { "$ref": "#/$defs/text" },
         "facets": { "$ref": "#/$defs/textList" }
       },

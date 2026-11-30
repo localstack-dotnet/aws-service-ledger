@@ -8,17 +8,33 @@ internal static class Program
     internal static int Main(string[] args) =>
         Run(Directory.GetCurrentDirectory(), args, Console.Out, Console.Error);
 
-    internal static int Run(string root, string[] args, TextWriter output, TextWriter error)
+    internal static int Run(
+        string root, string[] args, TextWriter output, TextWriter error, Func<Uri, HttpResponseMessage>? get = null)
     {
-        if (args is not ([("generate" or "verify")] or [("generate" or "verify"), _]))
+        if (args is not (["refresh"] or [("generate" or "verify")] or [("generate" or "verify"), _]))
         {
-            error.WriteLine("Usage: ServiceLedger generate [output-directory] | verify [previous-ledger]");
+            error.WriteLine("Usage: ServiceLedger refresh | generate [output-directory] | verify [previous-ledger]");
             return 2;
         }
 
         try
         {
             var files = new CatalogFiles(root);
+            if (args[0] == "refresh")
+            {
+                if (get is null)
+                {
+                    using var client = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false });
+                    Refresh.Run(files, client);
+                }
+                else
+                {
+                    Refresh.Run(files, get);
+                }
+                output.WriteLine("Refreshed the pinned source snapshots.");
+                return 0;
+            }
+
             var existing = files.Exists(CatalogFiles.LedgerPath)
                 ? files.Parse<Ledger>(CatalogFiles.LedgerPath, CatalogFiles.LedgerSchema)
                 : null;

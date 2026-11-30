@@ -9,7 +9,7 @@ internal sealed class Generator(CatalogFiles files)
     private const string AwsSdkNetSource = "aws-sdk-net";
     private const string BotocoreSource = "botocore";
     private const string FlociMatrixSource = "floci-matrix";
-    private const string VersionTagPattern =
+    internal const string VersionTagPattern =
         """^(?:[A-Za-z0-9._/-]+(?::[0-9]+/[A-Za-z0-9._/-]+)?:)?v?[0-9]+\.[0-9]+\.[0-9]+(?:[-._][A-Za-z0-9][A-Za-z0-9_.-]*)?(?![\s\S])""";
 
     private static readonly VendorDefinition[] VendorDefinitions =
@@ -34,10 +34,20 @@ internal sealed class Generator(CatalogFiles files)
         var pins = sourceLock.Sources;
         foreach (var vendor in VendorDefinitions)
         {
-            if (vendor.RequiresVersionTag
-                && !Regex.IsMatch(pins[vendor.Id].Ref, VersionTagPattern, RegexOptions.CultureInvariant))
+            if (!vendor.RequiresVersionTag)
+            {
+                continue;
+            }
+
+            var pin = pins[vendor.Id];
+            if (!Regex.IsMatch(pin.Ref, VersionTagPattern, RegexOptions.CultureInvariant))
             {
                 throw new InvalidDataException($"{CatalogFiles.LockPath} has an invalid version tag for '{vendor.Id}'.");
+            }
+
+            if (pin.ImageReference is { } image && Tag(image) != Tag(pin.Ref))
+            {
+                throw new InvalidDataException($"{CatalogFiles.LockPath} image tag does not match the ref for '{vendor.Id}'.");
             }
         }
 
@@ -305,6 +315,8 @@ internal sealed class Generator(CatalogFiles files)
 
     private static string[] Ordered(IEnumerable<string> values) =>
         values.Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal).ToArray();
+
+    private static string Tag(string reference) => reference[(reference.LastIndexOf(':') + 1)..];
 
     private static string EnumName(string id)
     {

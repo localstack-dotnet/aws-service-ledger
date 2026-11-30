@@ -1,0 +1,42 @@
+{
+  "cliName": {
+    "beta ALL": {
+      "value": "beta-fixture",
+      "reason": "Fixture CLI override.",
+      "pr": "S0 fixture"
+    }
+  },
+  "enumName": {
+    "Zulu Service": {
+      "value": "FixtureZulu",
+      "reason": "Fixture name override.",
+      "pr": "S0 fixture"
+    }
+  },
+  "vendorKeys": {
+    "floci": {
+      "shared-fixture": {
+        "serviceIds": [
+          "Zulu Service",
+          "beta ALL"
+        ],
+        "reason": "Fixture vendor key lists two clients.",
+        "pr": "S0 fixture"
+      }
+    }
+  },
+  "ignoredVendorKeys": {
+    "floci": {
+      "fixture-ignore": {
+        "reason": "Fixture key has no SDK client.",
+        "pr": "S0 fixture"
+      }
+    }
+  },
+  "excludedServices": {
+    "Excluded Sample": {
+      "reason": "Fixture service exercises admission exclusion.",
+      "pr": "S0 fixture"
+    }
+  }
+}

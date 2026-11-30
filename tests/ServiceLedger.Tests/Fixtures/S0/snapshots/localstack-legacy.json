@@ -1,0 +1,21 @@
+{
+  "source": "localstack-legacy",
+  "ref": "0.0.0-fixture",
+  "capturedAt": "2000-01-01",
+  "vendor": {
+    "product": "localstack-legacy fixture",
+    "sourceKind": "health-snapshot",
+    "version": "0.0.0-fixture",
+    "capturedAt": "2000-01-01",
+    "membershipSource": false,
+    "imageReference": "fixture.invalid/localstack-legacy:0.0.0-fixture"
+  },
+  "entries": [
+    {
+      "key": "legacy-sample"
+    },
+    {
+      "key": "alpha-store"
+    }
+  ]
+}

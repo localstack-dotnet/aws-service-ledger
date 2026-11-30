@@ -45,6 +45,8 @@ internal sealed class CatalogFiles(string root)
 
     internal byte[] Read(string file) => File.ReadAllBytes(Path.Combine(root, file));
 
+    internal void Write(string file, string contents) => File.WriteAllText(Path.Combine(root, file), contents);
+
     internal bool Exists(string file) => File.Exists(Path.Combine(root, file));
 
     internal T Parse<T>(byte[] bytes, string file, string schemaName)

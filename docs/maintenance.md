@@ -30,6 +30,16 @@ On a schema major bump, update the `v1.*` release tag selection (including its v
 
 ## Review source and alias changes
 
+To regenerate pinned upstream extracts, run `dotnet run --project src/ServiceLedger --no-build -- refresh`
+from the repository root. First update `sources/sources.lock.json` with the reviewed refs, integrity
+anchors and capture dates. Refresh uses only public unauthenticated GETs: AWS SDK for .NET and
+botocore Git tags and commit archives, the LocalStack coverage index, and Floci's registry and docs at
+the pinned tag. It validates the frozen legacy snapshot locally and leaves its bytes unchanged.
+If a source requires login, a Git tag moves, or the coverage bytes, revision or date no longer match
+the lock, stop and review the pin. Refresh does not publish snapshots until all inputs validate.
+The LocalStack coverage index is a moving public document, so `refresh` fails closed when it changes and requires a reviewed pin update; `--bump` and the drift job are planned for S2.
+`generate` and `verify` use the committed snapshots and do not fetch upstream content.
+
 - Pin Git sources to a ref and commit and coverage documents to a source ref and SHA-256. The coverage pin also records the source revision and generation time. Pin a legacy health snapshot with a `MAJOR.MINOR.PATCH` version tag, optionally qualified as `repository:tag`. Do not use an image digest as the ref. The lock separately hashes each normalized snapshot.
 - For a new vendor, add an entry to the generator's vendor table, register the ID in the source-lock schema's `sources` properties and required list and in the snapshot schema's source enums, and add a pinned snapshot fixture. The vendor drift test fails if any of those entries or the fixture is missing.
 - Keep an existing row when its SDK client or vendor listing disappears. The generator records the SDK tag and the last package version on a removal transition. The normalized SDK snapshot provides the last package version for that transition. Old rows with unknown history can carry a lifecycle note.

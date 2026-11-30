@@ -1,0 +1,97 @@
+{
+  "vendors": {
+    "floci": {
+      "product": "floci fixture",
+      "sourceKind": "registry-source",
+      "version": "0.0.0-fixture",
+      "imageReference": "fixture.invalid/floci:0.0.0-fixture",
+      "gitTag": "0.0.0-fixture",
+      "gitCommit": "5555555555555555555555555555555555555555",
+      "capturedAt": "2000-01-01",
+      "membershipSource": true
+    },
+    "localstack-current": {
+      "product": "localstack-current fixture",
+      "sourceKind": "coverage-index",
+      "version": "fixture-localstack-current",
+      "imageReference": "fixture.invalid/localstack-current:0.0.0-fixture",
+      "contentSha256": "3333333333333333333333333333333333333333333333333333333333333333",
+      "generatedAt": "2000-01-01T00:00:00Z",
+      "capturedAt": "2000-01-01",
+      "membershipSource": true
+    },
+    "localstack-legacy": {
+      "product": "localstack-legacy fixture",
+      "sourceKind": "health-snapshot",
+      "version": "0.0.0-fixture",
+      "imageReference": "fixture.invalid/localstack-legacy:0.0.0-fixture",
+      "capturedAt": "2000-01-01",
+      "membershipSource": false
+    }
+  },
+  "services": [
+    {
+      "serviceId": "Alpha Store",
+      "enumName": "AlphaStore",
+      "ordinal": 0,
+      "cliName": "alpha-store",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "beta-all"
+          ],
+          "via": "rule",
+          "configKey": "fixture-config"
+        },
+        "localstack-current": {
+          "keys": [
+            "alpha-store"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "fixture-plan"
+          ]
+        },
+        "localstack-legacy": {
+          "keys": [
+            "alpha-store"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "beta ALL",
+      "enumName": "BetaAll",
+      "ordinal": 1,
+      "cliName": "beta-fixture",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "shared-fixture"
+          ],
+          "via": "alias",
+          "aliasId": "vendorKeys/floci/shared-fixture"
+        }
+      }
+    },
+    {
+      "serviceId": "Zulu Service",
+      "enumName": "FixtureZulu",
+      "ordinal": 2,
+      "cliName": "zulu-service",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "shared-fixture"
+          ],
+          "via": "alias",
+          "aliasId": "vendorKeys/floci/shared-fixture"
+        }
+      }
+    }
+  ]
+}

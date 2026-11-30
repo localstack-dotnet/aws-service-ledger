@@ -1,0 +1,15 @@
+{
+  "source": "floci-matrix",
+  "ref": "0.0.0-fixture",
+  "integrity": "5555555555555555555555555555555555555555",
+  "capturedAt": "2000-01-01",
+  "entries": [
+    {
+      "key": "shared-fixture",
+      "displayName": "Shared fixture",
+      "facets": [
+        "fixture"
+      ]
+    }
+  ]
+}
