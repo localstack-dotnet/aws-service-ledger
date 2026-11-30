@@ -134,23 +134,31 @@ public sealed class BootstrapTests
         using var fixture = new Fixture(Frozen);
         var files = new CatalogFiles(fixture.Root);
         var rows = files.Parse<Ledger>("ledger.json", CatalogFiles.LedgerSchema).Services;
-        var aliases = files.Parse<Aliases>(CatalogFiles.AliasesPath, "aliases.schema.json");
 
         Assert.Equal(117, rows.Count(row => row.Listings.ContainsKey("localstack-current")));
         Assert.Equal(36, rows.Count(row => row.Listings.ContainsKey("localstack-legacy")));
         Assert.Equal(101, rows.Count(row => row.Listings.ContainsKey("floci")));
         Assert.Equal(14, rows.Count(row => !row.Listings.ContainsKey("localstack-current") && !row.Listings.ContainsKey("floci")));
-        Assert.Equal((3, 3, 23, 1), (aliases.CliName.Count,
-            aliases.VendorKeys["localstack-current"].Count + aliases.VendorKeys["localstack-legacy"].Count,
-            aliases.VendorKeys["floci"].Count, aliases.IgnoredVendorKeys["floci"].Count));
-        Assert.Equal([("CloudWatch Events", "events"), ("Elasticsearch Service", "es"), ("EventBridge", "events")],
-            aliases.CliName.OrderBy(pair => pair.Key, StringComparer.Ordinal).Select(pair => (pair.Key, pair.Value.Value)));
-        Assert.Equal(["ec2messages"], aliases.IgnoredVendorKeys["floci"].Keys);
-
         var sts = Assert.Single(rows, row => row.ServiceId == "STS").Listings["floci"];
         Assert.Equal(["sts"], sts.Keys);
         Assert.Equal("iam", sts.ConfigKey);
         Assert.Empty(Assert.Single(rows, row => row.ServiceId == "ES").Listings);
+    }
+
+    [Fact]
+    public void BootstrapAliasesMatchApprovedInventory()
+    {
+        using var fixture = new Fixture(Frozen);
+        foreach (var files in BootstrapInputs(fixture))
+        {
+            var aliases = files.Parse<Aliases>(CatalogFiles.AliasesPath, "aliases.schema.json");
+            Assert.Equal((3, 3, 23, 1), (aliases.CliName.Count,
+                aliases.VendorKeys["localstack-current"].Count + aliases.VendorKeys["localstack-legacy"].Count,
+                aliases.VendorKeys["floci"].Count, aliases.IgnoredVendorKeys["floci"].Count));
+            Assert.Equal([("CloudWatch Events", "events"), ("Elasticsearch Service", "es"), ("EventBridge", "events")],
+                aliases.CliName.OrderBy(pair => pair.Key, StringComparer.Ordinal).Select(pair => (pair.Key, pair.Value.Value)));
+            Assert.Equal(["ec2messages"], aliases.IgnoredVendorKeys["floci"].Keys);
+        }
     }
 
     [Theory]
@@ -180,19 +188,31 @@ public sealed class BootstrapTests
     [InlineData("localstack-current", "elastictranscoder", "Elastic Transcoder")]
     [InlineData("localstack-current", "events", "CloudWatch Events|EventBridge")]
     [InlineData("localstack-legacy", "events", "CloudWatch Events|EventBridge")]
-    public void FrozenAliasesAndListingsMatchApprovedTargets(string vendor, string key, string ids)
+    public void BootstrapAliasesAndListingsMatchApprovedTargets(string vendor, string key, string ids)
     {
         using var fixture = new Fixture(Frozen);
-        var files = new CatalogFiles(fixture.Root);
         var expected = ids.Split('|');
-        var aliases = files.Parse<Aliases>(CatalogFiles.AliasesPath, "aliases.schema.json");
-        Assert.Equal(expected, aliases.VendorKeys[vendor].GetValueOrDefault(key)?.ServiceIds.Order(StringComparer.Ordinal));
+        foreach (var files in BootstrapInputs(fixture))
+        {
+            var aliases = files.Parse<Aliases>(CatalogFiles.AliasesPath, "aliases.schema.json");
+            Assert.Equal(expected, aliases.VendorKeys[vendor].GetValueOrDefault(key)?.ServiceIds.Order(StringComparer.Ordinal));
 
-        var rows = files.Parse<Ledger>("ledger.json", CatalogFiles.LedgerSchema).Services;
-        var known = rows.Select(row => row.ServiceId).ToHashSet(StringComparer.Ordinal);
-        Assert.Equal(expected.Where(known.Contains),
-            rows.Where(row => row.Listings.TryGetValue(vendor, out var listing) && listing.Keys.Contains(key, StringComparer.Ordinal))
-                .Select(row => row.ServiceId).Order(StringComparer.Ordinal));
+            var rows = files.Parse<Ledger>("ledger.json", CatalogFiles.LedgerSchema).Services;
+            var known = rows.Select(row => row.ServiceId).ToHashSet(StringComparer.Ordinal);
+            Assert.Equal(expected.Where(known.Contains),
+                rows.Where(row => row.Listings.TryGetValue(vendor, out var listing) && listing.Keys.Contains(key, StringComparer.Ordinal))
+                    .Select(row => row.ServiceId).Order(StringComparer.Ordinal));
+        }
+    }
+
+    private static IEnumerable<CatalogFiles> BootstrapInputs(Fixture fixture)
+    {
+        yield return new CatalogFiles(fixture.Root);
+        var live = new CatalogFiles(Fixture.Repository);
+        if (live.Parse<SourceLock>(CatalogFiles.LockPath, "sources-lock.schema.json").LedgerRelease == "1.0.0")
+        {
+            yield return live;
+        }
     }
 
     [Fact]
