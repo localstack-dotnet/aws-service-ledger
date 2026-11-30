@@ -63,9 +63,9 @@ internal static class EmulatorSourceReaders
         }
 
         var table = markdown[heading..].Split('\n').Skip(1)
-            .TakeWhile(line => !line.StartsWith("## ", StringComparison.Ordinal))
+            .TakeWhile(line => !line.StartsWith('#'))
             .SkipWhile(line => !line.StartsWith("| Service |", StringComparison.Ordinal)).ToArray();
-        if (table.Length < 2 || !Regex.IsMatch(table[1], @"^\s*\|\s*(?::?-+:?\s*\|\s*){4}$"))
+        if (table.Length < 2 || !Regex.IsMatch(table[1], @"^\s*\|?\s*(?::?-{3,}:?\s*\|\s*){3}:?-{3,}:?\s*\|?\s*$"))
         {
             throw new InvalidDataException("floci-matrix has no valid table separator.");
         }

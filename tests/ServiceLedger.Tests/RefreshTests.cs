@@ -224,12 +224,18 @@ public sealed class RefreshTests
         Assert.Equal(["Extra", "PinnedTarget"], row["targetPrefixes"]!.AsArray().Select(value => value!.GetValue<string>()));
     }
 
-    [Fact]
-    public void FlociMatrixKeepsDistinctFacetsOfSharedPage()
+    [Theory]
+    [InlineData("|---|---|---|---|", "")]
+    [InlineData("---|---|---|---", "")]
+    [InlineData(":--- | ---: | :---: | ---", "")]
+    [InlineData("|---|---|---|---|", "\n\n### Other table\n| Name | Data |\n|---|---|\n| Other | Data |")]
+    public void FlociMatrixKeepsDistinctFacetsOfSharedPage(string separator, string suffix)
     {
         using var fixture = new Fixture();
         SetDates(fixture);
-        Assert.Equal((0, ""), Run(fixture, Source));
+        var body = MatrixColumns + "\n" + separator + "\n" + MatrixFirstRow + "\n" + MatrixRows + suffix;
+        Assert.Equal((0, ""), Run(fixture, uri =>
+            uri.AbsolutePath.EndsWith("/index.md", StringComparison.Ordinal) ? Response(body) : Source(uri)));
 
         var entries = fixture.ReadJson("snapshots/floci-matrix.json")["entries"]!.AsArray();
         Assert.Equal([("api.md#v2", "API v2"), ("api.md|API", "API"),
@@ -244,6 +250,8 @@ public sealed class RefreshTests
     [InlineData("/index.md", Matrix + "\n| DO-NOT-ECHO | / | JSON | 2 |", "floci-matrix row 5 is not a linked service row.")]
     [InlineData("/index.md", MatrixHeader, "floci-matrix has no service rows.")]
     [InlineData("/index.md", MatrixColumns + "\n" + MatrixRows, "floci-matrix has no valid table separator.")]
+    [InlineData("/index.md", MatrixColumns + "\n|---|--|---|---|\n" + MatrixRows, "floci-matrix has no valid table separator.")]
+    [InlineData("/index.md", MatrixColumns + "\n|---|---|---|\n" + MatrixRows, "floci-matrix has no valid table separator.")]
     [InlineData("/index.md", MatrixHeader + "\n" + MatrixFirstRow + "\n\n" + MatrixRows, "floci-matrix has a table row after the table ended.")]
     [InlineData("/ResolvedServiceCatalog.java", "new ServiceCatalog(List.of());", "floci registry has no descriptors.")]
     [InlineData("/ResolvedServiceCatalog.java", """new ServiceCatalog(List.of(descriptor("sts")));""",
