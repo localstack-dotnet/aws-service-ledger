@@ -77,12 +77,42 @@ public sealed class RefreshTests
         }
     }
 
+    [Fact]
+    public void RefreshWritesFullyPopulatedPinsInSchemaOrder()
+    {
+        using var fixture = new Fixture();
+        SetDates(fixture);
+        Assert.Equal((0, ""), Run(fixture, Source));
+        var pin = fixture.ReadJson(CatalogFiles.LockPath)["sources"]!["localstack-current"]!.AsObject();
+
+        Assert.Equal(["ref", "integrity", "imageReference", "generatedAt", "sourceRevision", "capturedAt", "snapshotSha256"],
+            pin.Select(property => property.Key));
+    }
+
+    [Fact]
+    public void RefreshSanitizesDuplicateTagProperties()
+    {
+        using var fixture = new Fixture();
+        SetDates(fixture);
+        const string marker = "DO-NOT-ECHO";
+        const string json = """{"object":{"DO-NOT-ECHO":0,"DO-NOT-ECHO":1,"sha":"1111111111111111111111111111111111111111","type":"commit"}}""";
+        static HttpResponseMessage Get(Uri _) => Response(json);
+
+        const string error = "aws-sdk-net tag response 1 is not valid GitHub tag JSON.";
+        var result = Run(fixture, Get);
+        Assert.Equal((1, error), result);
+        Assert.DoesNotContain(marker, result.Item2, StringComparison.Ordinal);
+        var exception = Assert.Throws<InvalidDataException>(() => Refresh.Run(new CatalogFiles(fixture.Root), Get));
+        Assert.Equal(error, exception.Message);
+        Assert.DoesNotContain(marker, exception.Message, StringComparison.Ordinal);
+    }
+
     [Theory]
     [InlineData("commit", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "aws-sdk-net tag does not resolve to its locked commit.")]
     [InlineData("tag", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "aws-sdk-net tag does not resolve to its locked commit.")]
     [InlineData("redirect", "", "aws-sdk-net tag read returned HTTP 302; redirects and authentication are not allowed.")]
     [InlineData("auth", "", "aws-sdk-net tag read returned HTTP 401; redirects and authentication are not allowed.")]
-    [InlineData("html", "", "aws-sdk-net tag response is not valid GitHub tag JSON.")]
+    [InlineData("html", "", "aws-sdk-net tag response 1 is not valid GitHub tag JSON.")]
     public void RefreshRejectsAnUnusableTagWithoutChangingTheLock(string kind, string sha, string error)
     {
         using var fixture = new Fixture();
@@ -213,7 +243,11 @@ public sealed class RefreshTests
     [InlineData("/index.md", Matrix + "\n| [IoT Core](iot.md) | / | JSON | 2 |", "floci-matrix row 5 has a duplicate key.")]
     [InlineData("/index.md", Matrix + "\n| DO-NOT-ECHO | / | JSON | 2 |", "floci-matrix row 5 is not a linked service row.")]
     [InlineData("/index.md", MatrixHeader, "floci-matrix has no service rows.")]
+    [InlineData("/index.md", MatrixColumns + "\n" + MatrixRows, "floci-matrix has no valid table separator.")]
+    [InlineData("/index.md", MatrixHeader + "\n" + MatrixFirstRow + "\n\n" + MatrixRows, "floci-matrix has a table row after the table ended.")]
     [InlineData("/ResolvedServiceCatalog.java", "new ServiceCatalog(List.of());", "floci registry has no descriptors.")]
+    [InlineData("/ResolvedServiceCatalog.java", """new ServiceCatalog(List.of(descriptor("sts")));""",
+        "floci registry descriptor 1 has malformed arguments.")]
     public void RefreshRejectsInvalidFlociDataWithoutPublishing(string path, string body, string error)
     {
         using var fixture = new Fixture();
@@ -225,14 +259,15 @@ public sealed class RefreshTests
         Assert.Equal(before, OutputPaths(fixture).Select(fixture.ReadBytes));
     }
 
-    private const string MatrixHeader = """
+    private const string MatrixColumns = """
         ## Service Matrix
         | Service | Endpoint | Protocol | Supported operations |
-        |---|---|---|---|
         """;
 
-    private const string Matrix = MatrixHeader + "\n" + """
-        | [IoT Data](iot.md) | / | JSON | 3 |
+    private const string MatrixHeader = MatrixColumns + "\n|---|---|---|---|";
+    private const string MatrixFirstRow = "| [IoT Data](iot.md) | / | JSON | 3 |";
+    private const string Matrix = MatrixHeader + "\n" + MatrixFirstRow + "\n" + MatrixRows;
+    private const string MatrixRows = """
         | [API v2](api.md#v2) | / | JSON | 5 |
         | [IoT Core](iot.md) | / | JSON | 4 |
         | [API](api.md) | / | JSON | 3 |

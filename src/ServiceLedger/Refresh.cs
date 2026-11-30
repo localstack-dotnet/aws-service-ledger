@@ -127,28 +127,26 @@ internal static class Refresh
         while (visited.Add(url))
         {
             using var response = Read(get, root + url, $"{source} tag");
-            JsonObject? target;
             try
             {
                 using var body = ReadContent($"{source} tag", () => response.Content.ReadAsStream());
-                target = JsonNode.Parse(body)?["object"]?.AsObject();
-            }
-            catch (Exception exception) when (exception is JsonException or InvalidOperationException or IOException)
-            {
-                throw new InvalidDataException($"{source} tag response is not valid GitHub tag JSON.");
-            }
-
-            if (target?["sha"] is JsonValue shaValue && shaValue.TryGetValue<string>(out var sha)
-                && sha.Length == 40 && sha.All(Uri.IsHexDigit))
-            {
-                switch (target["type"]?.ToString())
+                var target = JsonNode.Parse(body)?["object"]?.AsObject();
+                if (target?["sha"] is JsonValue shaValue && shaValue.TryGetValue<string>(out var sha)
+                    && sha.Length == 40 && sha.All(Uri.IsHexDigit))
                 {
-                    case "commit" when sha == pin.Integrity:
-                        return;
-                    case "tag":
-                        url = $"tags/{sha}";
-                        continue;
+                    switch (target["type"]?.GetValue<string>())
+                    {
+                        case "commit" when sha == pin.Integrity:
+                            return;
+                        case "tag":
+                            url = $"tags/{sha}";
+                            continue;
+                    }
                 }
+            }
+            catch (Exception exception) when (exception is JsonException or InvalidOperationException or IOException or ArgumentException)
+            {
+                throw new InvalidDataException(FormattableString.Invariant($"{source} tag response {visited.Count} is not valid GitHub tag JSON."));
             }
 
             break;

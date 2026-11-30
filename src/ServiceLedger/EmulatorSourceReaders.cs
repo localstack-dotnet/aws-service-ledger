@@ -35,7 +35,7 @@ internal static class EmulatorSourceReaders
             var args = JavaArguments(descriptor, "descriptor(".Length);
             if (args.Count < 14 || !bool.TryParse(args[3], out var includeInStatus))
             {
-                throw new InvalidDataException("floci registry has malformed descriptor arguments.");
+                throw new InvalidDataException(FormattableString.Invariant($"floci registry descriptor {index + 1} has malformed arguments."));
             }
 
             var key = JavaString(args[0]);
@@ -62,9 +62,21 @@ internal static class EmulatorSourceReaders
             throw new InvalidDataException("floci-matrix has no Service Matrix heading.");
         }
 
-        var rows = markdown[heading..].Split('\n').Skip(1)
+        var table = markdown[heading..].Split('\n').Skip(1)
             .TakeWhile(line => !line.StartsWith("## ", StringComparison.Ordinal))
-            .SkipWhile(line => !line.StartsWith("| Service |", StringComparison.Ordinal)).Skip(2)
+            .SkipWhile(line => !line.StartsWith("| Service |", StringComparison.Ordinal)).ToArray();
+        if (table.Length < 2 || !Regex.IsMatch(table[1], @"^\s*\|\s*(?::?-+:?\s*\|\s*){4}$"))
+        {
+            throw new InvalidDataException("floci-matrix has no valid table separator.");
+        }
+
+        var data = table.Skip(2);
+        if (data.SkipWhile(line => !string.IsNullOrWhiteSpace(line)).Any(line => line.TrimStart().StartsWith('|')))
+        {
+            throw new InvalidDataException("floci-matrix has a table row after the table ended.");
+        }
+
+        var rows = data
             .TakeWhile(line => !string.IsNullOrWhiteSpace(line))
             .Select((line, index) => (Number: index + 1, Link: Regex.Match(line, @"^\| \[([^\]]+)\]\(([^)#|]+\.md)(?:#([^)]+))?\) \|")))
             .ToArray();
