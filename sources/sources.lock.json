@@ -20,9 +20,9 @@
       "generatedAt": "2000-01-01T00:00:00Z"
     },
     "localstack-legacy": {
-      "ref": "fixture-localstack-legacy",
-      "snapshotSha256": "0bded06302e40278f48a010e58fc9054dbb220e900f618b632421a8557b71519",
-      "imageReference": "fixture.invalid/localstack-legacy:fixture"
+      "ref": "0.0.0-fixture",
+      "snapshotSha256": "f7759cddc4516944abf4d75901b43e55412ccb7c377e051501b9dd84e7f50357",
+      "imageReference": "fixture.invalid/localstack-legacy:0.0.0-fixture"
     },
     "floci": {
       "ref": "fixture-floci",

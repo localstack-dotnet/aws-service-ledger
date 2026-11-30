@@ -261,6 +261,48 @@ public sealed class VerifyTests
             fixture.Run("verify"));
     }
 
+    [Theory]
+    [InlineData("localstack/localstack@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef")]
+    [InlineData("localstack/localstack:3.8.0@sha512:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef")]
+    [InlineData("sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef")]
+    [InlineData("localstack/localstack:3.8")]
+    [InlineData("latest")]
+    public void GenerateRejectsALegacyRefWithoutAVersionTag(string reference)
+    {
+        using var fixture = new Fixture();
+        SetLegacyVersionAnchor(fixture, reference);
+
+        Assert.Equal((1, "sources/sources.lock.json violates sources-lock.schema.json: /sources/localstack-legacy/ref:pattern."),
+            fixture.Run("generate"));
+    }
+
+    [Fact]
+    public void GenerateRejectsALegacyDigestRefEvenWithoutTheSchemaPattern()
+    {
+        using var fixture = new Fixture();
+        const string schemaPath = "schema/sources-lock.schema.json";
+        var schema = fixture.ReadJson(schemaPath);
+        schema["$defs"]!["tagPin"]!["properties"]!.AsObject().Remove("ref");
+        fixture.WriteJson(schemaPath, schema);
+        SetLegacyVersionAnchor(fixture,
+            "localstack/localstack@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef");
+
+        Assert.Equal((1, "sources/sources.lock.json has an invalid version tag for 'localstack-legacy'."),
+            fixture.Run("generate"));
+    }
+
+    [Theory]
+    [InlineData("v3.8.0")]
+    [InlineData("registry.example:5000/localstack/localstack:3.8.0-amd64")]
+    public void GeneratePublishesALegacyVersionTag(string reference)
+    {
+        using var fixture = new Fixture();
+        SetLegacyVersionAnchor(fixture, reference);
+
+        Assert.Equal((0, ""), fixture.Run("generate"));
+        Assert.Equal(reference, fixture.ReadJson("ledger.json")["vendors"]!["localstack-legacy"]!["version"]!.GetValue<string>());
+    }
+
     [Fact]
     public void VerifyRejectsAnInvalidSnapshotDateEvenWhenTheHashMatches()
     {
@@ -271,5 +313,23 @@ public sealed class VerifyTests
 
         Assert.Equal(1, result.ExitCode);
         Assert.Equal("snapshots/aws-sdk-net.json violates snapshot.schema.json: /capturedAt:format.", result.Error);
+    }
+
+    private static void SetLegacyVersionAnchor(Fixture fixture, string reference)
+    {
+        const string source = "localstack-legacy";
+        fixture.ChangeSnapshot(source, snapshot =>
+        {
+            snapshot["ref"] = reference;
+            var vendor = snapshot["vendor"]!.AsObject();
+            vendor["version"] = reference;
+            vendor.Remove("imageReference");
+        });
+        const string path = "sources/sources.lock.json";
+        var sourceLock = fixture.ReadJson(path);
+        var pin = sourceLock["sources"]![source]!.AsObject();
+        pin["ref"] = reference;
+        pin.Remove("imageReference");
+        fixture.WriteJson(path, sourceLock);
     }
 }

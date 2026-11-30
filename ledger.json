@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "sourcesLockSha256": "d711e88fd764d1f7ad9633504a5f4752185017861c7362b8672e950111d0910b",
+  "sourcesLockSha256": "9fe7f6821f111e31b5ec246821526ea257a19eb6be9ea3f81c935f2ab38ec83e",
   "vendors": {
     "floci": {
       "product": "floci fixture",
@@ -25,8 +25,8 @@
     "localstack-legacy": {
       "product": "localstack-legacy fixture",
       "sourceKind": "health-snapshot",
-      "version": "fixture-localstack-legacy",
-      "imageReference": "fixture.invalid/localstack-legacy:fixture",
+      "version": "0.0.0-fixture",
+      "imageReference": "fixture.invalid/localstack-legacy:0.0.0-fixture",
       "capturedAt": "2000-01-01",
       "membershipSource": false
     }

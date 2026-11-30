@@ -8,6 +8,17 @@ Generate from the repository root after changing fixtures, pins, or aliases.
 
 ```sh
 dotnet run --project src/ServiceLedger --no-build -- generate
+```
+
+After the first release, verify against `ledger.json` from the latest release tag. Set `released_ledger` to the path of that file, not the working-tree ledger:
+
+```sh
+dotnet run --project src/ServiceLedger --no-build -- verify "$released_ledger"
+```
+
+Before the first release, use bare `verify` only if there is no baseline:
+
+```sh
 dotnet run --project src/ServiceLedger --no-build -- verify
 ```
 
@@ -17,7 +28,7 @@ dotnet run --project src/ServiceLedger --no-build -- verify
 
 ## Review source and alias changes
 
-- Pin Git sources to a ref and commit and coverage documents to a source ref and SHA-256. The coverage pin also records the source revision and generation time. Pin a legacy health snapshot by its version tag. The lock separately hashes each normalized snapshot.
+- Pin Git sources to a ref and commit and coverage documents to a source ref and SHA-256. The coverage pin also records the source revision and generation time. Pin a legacy health snapshot with a `MAJOR.MINOR.PATCH` version tag, optionally qualified as `repository:tag`. Do not use an image digest as the ref. The lock separately hashes each normalized snapshot.
 - Keep an existing row when its SDK client or vendor listing disappears. The generator records the SDK tag and the last package version on a removal transition. The normalized SDK snapshot provides the last package version for that transition. Old rows with unknown history can carry a lifecycle note.
 - Admit a new service only if the pinned AWS SDK has a client and LocalStack current or Floci lists it. The legacy snapshot only enriches rows already admitted. Assign new ordinals starting after the highest existing ordinal, in ordinal-ignore-case service ID order.
 - Join SDK service IDs to botocore IDs. Join LocalStack keys to botocore directory names. For Floci, use CBOR service IDs, then Smithy target names, then botocore directory or endpoint prefixes. Record ambiguous joins and exceptions in `aliases.json`. Each entry has a reason and the deciding PR. Verification rejects unused entries.

@@ -23,8 +23,8 @@
     "localstack-legacy": {
       "product": "localstack-legacy fixture",
       "sourceKind": "health-snapshot",
-      "version": "fixture-localstack-legacy",
-      "imageReference": "fixture.invalid/localstack-legacy:fixture",
+      "version": "0.0.0-fixture",
+      "imageReference": "fixture.invalid/localstack-legacy:0.0.0-fixture",
       "capturedAt": "2000-01-01",
       "membershipSource": false
     }

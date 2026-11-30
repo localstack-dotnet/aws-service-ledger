@@ -1,10 +1,14 @@
 using System.Globalization;
 using System.Text;
+using System.Text.RegularExpressions;
 
 namespace ServiceLedger;
 
 internal sealed class Generator(CatalogFiles files)
 {
+    private const string VersionTagPattern =
+        """^(?:[A-Za-z0-9._/-]+(?::[0-9]+/[A-Za-z0-9._/-]+)?:)?v?[0-9]+\.[0-9]+\.[0-9]+(?:[-._][A-Za-z0-9][A-Za-z0-9_.-]*)?(?![\s\S])""";
+
     private readonly SortedSet<string> unused = new(StringComparer.Ordinal);
 
     internal Ledger Generate(Ledger? previous)
@@ -12,6 +16,11 @@ internal sealed class Generator(CatalogFiles files)
         const string lockPath = "sources/sources.lock.json";
         var lockedBytes = files.Read(lockPath);
         var sourceLock = files.Parse<SourceLock>(lockedBytes, lockPath, "sources-lock.schema.json");
+        if (!Regex.IsMatch(sourceLock.Sources["localstack-legacy"].Ref, VersionTagPattern, RegexOptions.CultureInvariant))
+        {
+            throw new InvalidDataException($"{lockPath} has an invalid version tag for 'localstack-legacy'.");
+        }
+
         var aliases = files.Parse<Aliases>("aliases.json", "aliases.schema.json");
         TrackAliases(aliases);
 
