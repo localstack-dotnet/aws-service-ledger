@@ -40,15 +40,7 @@ internal sealed class Generator(CatalogFiles files)
             }
 
             var pin = pins[vendor.Id];
-            if (!Regex.IsMatch(pin.Ref, VersionTagPattern, RegexOptions.CultureInvariant))
-            {
-                throw new InvalidDataException($"{CatalogFiles.LockPath} has an invalid version tag for '{vendor.Id}'.");
-            }
-
-            if (pin.ImageReference is { } image && Tag(image) != Tag(pin.Ref))
-            {
-                throw new InvalidDataException($"{CatalogFiles.LockPath} image tag does not match the ref for '{vendor.Id}'.");
-            }
+            CheckVersionTag(vendor.Id, pin);
         }
 
         var aliases = files.Parse<Aliases>(CatalogFiles.AliasesPath, "aliases.schema.json");
@@ -316,7 +308,20 @@ internal sealed class Generator(CatalogFiles files)
     private static string[] Ordered(IEnumerable<string> values) =>
         values.Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal).ToArray();
 
-    private static string Tag(string reference) => reference[(reference.LastIndexOf(':') + 1)..];
+    internal static void CheckVersionTag(string source, SourcePin pin)
+    {
+        if (!Regex.IsMatch(pin.Ref, VersionTagPattern, RegexOptions.CultureInvariant))
+        {
+            throw new InvalidDataException($"{CatalogFiles.LockPath} has an invalid version tag for '{source}'.");
+        }
+
+        if (pin.ImageReference is { } image && Tag(image) != Tag(pin.Ref))
+        {
+            throw new InvalidDataException($"{CatalogFiles.LockPath} image tag does not match the ref for '{source}'.");
+        }
+
+        static string Tag(string reference) => reference[(reference.LastIndexOf(':') + 1)..];
+    }
 
     private static string EnumName(string id)
     {

@@ -17,6 +17,20 @@ public sealed class VerifyTests
     }
 
     [Fact]
+    public void GenerateAndVerifyRejectALockedCaptureDateThatDiffersFromTheSnapshot()
+    {
+        using var fixture = new Fixture();
+        const string path = "sources/sources.lock.json";
+        var sourceLock = fixture.ReadJson(path);
+        sourceLock["sources"]!["localstack-current"]!["capturedAt"] = "2001-01-01";
+        fixture.WriteJson(path, sourceLock);
+
+        const string error = "snapshots/localstack-current.json capturedAt does not match sources/sources.lock.json.";
+        Assert.Equal((1, error), fixture.Run("generate"));
+        Assert.Equal((1, error), fixture.Run("verify"));
+    }
+
+    [Fact]
     public void LegacyRefPatternMatchesSchema()
     {
         using var fixture = new Fixture();

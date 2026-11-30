@@ -111,6 +111,11 @@ internal sealed class CatalogFiles(string root)
             throw new InvalidDataException($"{file} identity does not match {LockPath}.");
         }
 
+        if (pin.CapturedAt is not null && pin.CapturedAt != snapshot.CapturedAt)
+        {
+            throw new InvalidDataException($"{file} capturedAt does not match {LockPath}.");
+        }
+
         return snapshot;
     }
 }

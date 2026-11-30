@@ -3,8 +3,8 @@ namespace ServiceLedger;
 internal sealed record SourceLock(string LedgerRelease, Dictionary<string, SourcePin> Sources);
 
 internal sealed record SourcePin(
-    string Ref, string? Integrity, string SnapshotSha256, string? ImageReference, string? GeneratedAt,
-    string? SourceRevision, string? CapturedAt);
+    string Ref, string? Integrity, string? ImageReference, string? GeneratedAt, string? SourceRevision,
+    string? CapturedAt, string SnapshotSha256);
 
 internal sealed record Snapshot<T>(
     string Source, string Ref, string? Integrity, string CapturedAt, VendorSnapshot? Vendor,

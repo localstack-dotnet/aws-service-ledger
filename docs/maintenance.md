@@ -37,6 +37,7 @@ botocore Git tags and commit archives, the LocalStack coverage index, and Floci'
 the pinned tag. It validates the frozen legacy snapshot locally and leaves its bytes unchanged.
 If a source requires login, a Git tag moves, or the coverage bytes, revision or date no longer match
 the lock, stop and review the pin. Refresh does not publish snapshots until all inputs validate.
+Refresh rejects malformed or empty Floci listings and reports the source and record position without quoting upstream data.
 The LocalStack coverage index is a moving public document, so `refresh` fails closed when it changes and requires a reviewed pin update; `--bump` and the drift job are planned for S2.
 `generate` and `verify` use the committed snapshots and do not fetch upstream content.
 

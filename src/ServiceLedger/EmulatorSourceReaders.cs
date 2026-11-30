@@ -19,8 +19,13 @@ internal static class EmulatorSourceReaders
         }
 
         var list = JavaArguments(source, start + registry.Length);
+        if (list.Count == 0)
+        {
+            throw new InvalidDataException("floci registry has no descriptors.");
+        }
+
         var entries = new SortedDictionary<string, VendorEntry>(StringComparer.Ordinal);
-        foreach (var descriptor in list)
+        foreach (var (index, descriptor) in list.Index())
         {
             if (!descriptor.StartsWith("descriptor(", StringComparison.Ordinal))
             {
@@ -40,7 +45,7 @@ internal static class EmulatorSourceReaders
             var entry = new VendorEntry(key, null, config, OrderedOrNull(JavaSet(args[12]).Select(JavaString)), OrderedOrNull(targets), includeInStatus);
             if (!entries.TryAdd(key, entry))
             {
-                throw new InvalidDataException($"floci registry has duplicate key '{key}'.");
+                throw new InvalidDataException(FormattableString.Invariant($"floci registry descriptor {index + 1} has a duplicate key."));
             }
         }
 
@@ -59,23 +64,29 @@ internal static class EmulatorSourceReaders
 
         var rows = markdown[heading..].Split('\n').Skip(1)
             .TakeWhile(line => !line.StartsWith("## ", StringComparison.Ordinal))
-            .Where(line => line.StartsWith("| [", StringComparison.Ordinal))
-            .Select(line => Regex.Match(line, @"^\| \[([^\]]+)\]\(([^)#|]+\.md)(?:#([^)]+))?\) \|"))
+            .SkipWhile(line => !line.StartsWith("| Service |", StringComparison.Ordinal)).Skip(2)
+            .TakeWhile(line => !string.IsNullOrWhiteSpace(line))
+            .Select((line, index) => (Number: index + 1, Link: Regex.Match(line, @"^\| \[([^\]]+)\]\(([^)#|]+\.md)(?:#([^)]+))?\) \|")))
             .ToArray();
-        if (rows.Length == 0 || rows.Any(row => !row.Success))
+        if (rows.Length == 0)
         {
-            throw new InvalidDataException("floci-matrix has missing or malformed service matrix rows.");
+            throw new InvalidDataException("floci-matrix has no service rows.");
+        }
+
+        foreach (var row in rows.Where(row => !row.Link.Success))
+        {
+            throw new InvalidDataException(FormattableString.Invariant($"floci-matrix row {row.Number} is not a linked service row."));
         }
 
         var entries = new SortedDictionary<string, JsonObject>(StringComparer.Ordinal);
-        foreach (var group in rows.GroupBy(row => row.Groups[2].Value, StringComparer.Ordinal))
+        foreach (var group in rows.GroupBy(row => row.Link.Groups[2].Value, StringComparer.Ordinal))
         {
-            var facets = group.Where(row => row.Groups[3].Success).Select(row => row.Groups[3].Value)
+            var facets = group.Where(row => row.Link.Groups[3].Success).Select(row => row.Link.Groups[3].Value)
                 .Order(StringComparer.Ordinal).ToArray();
             foreach (var row in group)
             {
-                var name = row.Groups[1].Value;
-                var anchor = row.Groups[3];
+                var name = row.Link.Groups[1].Value;
+                var anchor = row.Link.Groups[3];
                 var key = anchor.Success ? $"{group.Key}#{anchor.Value}" : $"{group.Key}|{name}";
                 if (!entries.TryAdd(key, new JsonObject
                     {
@@ -84,7 +95,7 @@ internal static class EmulatorSourceReaders
                         ["facets"] = JsonSerializer.SerializeToNode(anchor.Success ? [] : facets),
                     }))
                 {
-                    throw new InvalidDataException($"floci-matrix has duplicate key '{key}'.");
+                    throw new InvalidDataException(FormattableString.Invariant($"floci-matrix row {row.Number} has a duplicate key."));
                 }
             }
         }
@@ -139,7 +150,7 @@ internal static class EmulatorSourceReaders
         var name = Regex.Escape(value[prefix.Length..]);
         var declaration = Regex.Match(swfConstants ?? "", $"""public static final String {name}\s*=\s*("[^"]+");""");
         return declaration.Success ? JavaString(declaration.Groups[1].Value)
-            : throw new InvalidDataException($"floci registry has no string declaration for '{value}'.");
+            : throw new InvalidDataException("floci registry refers to an undeclared SWF target constant.");
     }
 
     private static List<string> JavaSet(string value) =>
@@ -163,7 +174,7 @@ internal static class EmulatorSourceReaders
 
         try
         {
-            var index = JsonNode.Parse(bytes)!;
+            var index = JsonNode.Parse(bytes) ?? throw new InvalidDataException($"{Current} coverage has no JSON document.");
             if (index["sourceRevision"]?.GetValue<string>() != pin.SourceRevision)
             {
                 throw new InvalidDataException($"{Current} coverage sourceRevision does not match the lock.");

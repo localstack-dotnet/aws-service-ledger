@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text.Json;
 using System.Text.Json.Nodes;
 
 namespace ServiceLedger;
@@ -32,9 +33,10 @@ internal static class Refresh
 
         const string legacySource = "localstack-legacy";
         var legacyPin = pins[legacySource];
+        Generator.CheckVersionTag(legacySource, legacyPin);
         var legacy = files.LoadSnapshot<VendorEntry>(legacySource, legacyPin);
         var legacyVendor = legacy.Vendor!;
-        if (legacy.CapturedAt != legacyPin.CapturedAt || legacyVendor.CapturedAt != legacy.CapturedAt
+        if (legacyVendor.CapturedAt != legacy.CapturedAt
             || legacyVendor.MembershipSource || legacyVendor.SourceKind != "health-snapshot"
             || legacyVendor.Version != legacyPin.Ref || legacyVendor.ImageReference != legacyPin.ImageReference
             || legacy.Entries.Length == 0
@@ -50,8 +52,9 @@ internal static class Refresh
         const string coverageSource = "localstack-current";
         const string coverageUrl = "https://docs.localstack.cloud/api-coverage/v1/index.json";
         using var coverage = Read(get, coverageUrl, coverageSource);
-        var coverageBytes = coverage.Content.ReadAsByteArrayAsync().GetAwaiter().GetResult();
-        Stage(files, pins, staged, EmulatorSourceReaders.Coverage(coverageBytes, pins[coverageSource], coverageUrl));
+        var current = ReadContent(coverageSource, () => EmulatorSourceReaders.Coverage(
+            coverage.Content.ReadAsByteArrayAsync().GetAwaiter().GetResult(), pins[coverageSource], coverageUrl));
+        Stage(files, pins, staged, current);
         ReadArchive("aws-sdk-net", "aws/aws-sdk-net", AwsSourceReaders.Sdk);
         ReadArchive("botocore", "boto/botocore", AwsSourceReaders.Botocore);
         var raw = $"https://raw.githubusercontent.com/floci-io/floci/{floci.Integrity}/";
@@ -59,13 +62,13 @@ internal static class Refresh
         var registryUrl = raw + javaRoot + "core/common/ResolvedServiceCatalog.java";
         using var registryResponse = Read(get, registryUrl, "floci");
         using var matrixResponse = Read(get, raw + "docs/services/index.md", "floci-matrix");
-        var java = registryResponse.Content.ReadAsStringAsync().GetAwaiter().GetResult();
+        var java = ReadText("floci", registryResponse);
         using var swfResponse = java.Contains("SwfConstants.", StringComparison.Ordinal)
             ? Read(get, raw + javaRoot + "services/swf/model/SwfConstants.java", "floci SWF constants") : null;
-        var swfConstants = swfResponse?.Content.ReadAsStringAsync().GetAwaiter().GetResult();
-        Stage(files, pins, staged, EmulatorSourceReaders.Floci(java, swfConstants, floci, registryUrl));
+        var swfConstants = swfResponse is null ? null : ReadText("floci SWF constants", swfResponse);
+        Stage(files, pins, staged, ReadContent("floci", () => EmulatorSourceReaders.Floci(java, swfConstants, floci, registryUrl)));
         Stage(files, pins, staged, new Snapshot<JsonObject>("floci-matrix", matrix.Ref, matrix.Integrity, matrix.CapturedAt!,
-            null, EmulatorSourceReaders.FlociMatrix(matrixResponse.Content.ReadAsStringAsync().GetAwaiter().GetResult()), null));
+            null, EmulatorSourceReaders.FlociMatrix(ReadText("floci-matrix", matrixResponse)), null));
         var lockContents = CatalogFiles.Serialize(sourceLock);
         files.Parse<SourceLock>(System.Text.Encoding.UTF8.GetBytes(lockContents), CatalogFiles.LockPath, "sources-lock.schema.json");
         foreach (var (path, contents) in staged)
@@ -79,9 +82,29 @@ internal static class Refresh
         {
             var pin = pins[source];
             using var response = Read(get, $"https://codeload.github.com/{repository}/tar.gz/{pin.Integrity}", source);
-            using var body = response.Content.ReadAsStream();
-            var snapshot = new Snapshot<T>(source, pin.Ref, pin.Integrity, pin.CapturedAt!, null, parse(body), null);
+            var entries = ReadContent(source, () =>
+            {
+                using var body = response.Content.ReadAsStream();
+                return parse(body);
+            });
+            var snapshot = new Snapshot<T>(source, pin.Ref, pin.Integrity, pin.CapturedAt!, null, entries, null);
             Stage(files, pins, staged, snapshot);
+        }
+    }
+
+    private static string ReadText(string source, HttpResponseMessage response) =>
+        ReadContent(source, () => response.Content.ReadAsStringAsync().GetAwaiter().GetResult());
+
+    private static T ReadContent<T>(string source, Func<T> read)
+    {
+        try
+        {
+            return read();
+        }
+        catch (Exception exception) when (exception is IOException or JsonException or InvalidOperationException
+            or HttpRequestException or OperationCanceledException or ArgumentException)
+        {
+            throw new InvalidDataException($"{source} response could not be read or parsed.");
         }
     }
 
@@ -104,13 +127,13 @@ internal static class Refresh
         while (visited.Add(url))
         {
             using var response = Read(get, root + url, $"{source} tag");
-            using var body = response.Content.ReadAsStream();
             JsonObject? target;
             try
             {
+                using var body = ReadContent($"{source} tag", () => response.Content.ReadAsStream());
                 target = JsonNode.Parse(body)?["object"]?.AsObject();
             }
-            catch (Exception exception) when (exception is System.Text.Json.JsonException or InvalidOperationException)
+            catch (Exception exception) when (exception is JsonException or InvalidOperationException or IOException)
             {
                 throw new InvalidDataException($"{source} tag response is not valid GitHub tag JSON.");
             }
@@ -131,7 +154,7 @@ internal static class Refresh
             break;
         }
 
-        throw new InvalidDataException($"{source} tag '{pin.Ref}' does not resolve to its locked commit.");
+        throw new InvalidDataException($"{source} tag does not resolve to its locked commit.");
     }
 
     private static HttpResponseMessage Read(Func<Uri, HttpResponseMessage> get, string url, string source)
