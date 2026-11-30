@@ -1,4 +1,6 @@
 using System.Text.Json.Nodes;
+using System.Text.RegularExpressions;
+using Microsoft.CodeAnalysis.CSharp;
 using Xunit;
 
 namespace ServiceLedger.Tests;
@@ -14,6 +16,92 @@ public sealed class VerifyTests
 
         Assert.Equal((0, ""), fixture.Run(output, "verify"));
         Assert.Equal("Verified schemas, lock hashes and all 3 generated files.", output.ToString().TrimEnd());
+    }
+
+    [Fact]
+    public void GenerateAndVerifyRejectALockedCaptureDateThatDiffersFromTheSnapshot()
+    {
+        using var fixture = new Fixture();
+        const string path = "sources/sources.lock.json";
+        var sourceLock = fixture.ReadJson(path);
+        sourceLock["sources"]!["localstack-current"]!["capturedAt"] = "2001-01-01";
+        fixture.WriteJson(path, sourceLock);
+
+        const string error = "snapshots/localstack-current.json capturedAt does not match sources/sources.lock.json.";
+        Assert.Equal((1, error), fixture.Run("generate"));
+        Assert.Equal((1, error), fixture.Run("verify"));
+    }
+
+    [Fact]
+    public void LegacyRefPatternMatchesSchema()
+    {
+        using var fixture = new Fixture();
+        var pattern = fixture.ReadJson("schema/sources-lock.schema.json")["$defs"]!["tagPin"]!["properties"]!["ref"]!["pattern"]!;
+
+        Assert.Equal(Generator.VersionTagPattern, pattern.GetValue<string>());
+    }
+
+    [Fact]
+    public void S0FixtureGitAndImageTagsAreVersionShaped()
+    {
+        using var fixture = new Fixture();
+        var sources = fixture.ReadJson("sources/sources.lock.json")["sources"]!.AsObject();
+        string[] taggedSources = ["aws-sdk-net", "botocore", "floci", "floci-matrix", "localstack-legacy"];
+        var tags = taggedSources
+            .Select(source => (Source: source, Tag: sources[source]!["ref"]!.GetValue<string>()))
+            .Concat(sources.Where(pair => pair.Value!["imageReference"] is not null)
+                .Select(pair => (pair.Key, pair.Value!["imageReference"]!.GetValue<string>().Split(':')[^1])));
+
+        Assert.Equal(
+        [
+            ("aws-sdk-net", "0.0.0-fixture"), ("botocore", "0.0.0-fixture"), ("floci", "0.0.0-fixture"),
+            ("floci-matrix", "0.0.0-fixture"), ("localstack-legacy", "0.0.0-fixture"),
+            ("localstack-current", "0.0.0-fixture"), ("localstack-legacy", "0.0.0-fixture"),
+            ("floci", "0.0.0-fixture"),
+        ], tags);
+    }
+
+    [Fact]
+    public void SourceIdentifiersAndKindsAreOnlyDeclaredInTheSourceTable()
+    {
+        var root = Path.Combine(Fixture.Repository, "src");
+        var files = Directory.EnumerateFiles(root, "*.cs", SearchOption.AllDirectories)
+            .Select(file => Path.GetRelativePath(root, file))
+            .Where(path => path != Path.Combine("ServiceLedger", "Generator.cs"))
+            .Order(StringComparer.Ordinal).ToArray();
+        Assert.NotEmpty(files);
+        Assert.Contains(Path.Combine("ServiceLedger", "Refresh.cs"), files);
+        Assert.Contains(Path.Combine("ServiceLedger", "AwsSourceReaders.cs"), files);
+        Assert.Contains(Path.Combine("ServiceLedger", "EmulatorSourceReaders.cs"), files);
+
+        Assert.Empty(files.SelectMany(path =>
+            FindSourceLiterals(File.ReadAllText(Path.Combine(root, path))).Select(match => $"{path}: {match}")));
+    }
+
+    [Theory]
+    [InlineData("""$"{pins["floci"].Ref} …" """, "floci")]
+    [InlineData("""$"{floci.Ref} …" """)]
+    [InlineData("""@"floci" """, "floci")]
+    [InlineData("""$"floci {item}" """, "floci")]
+    [InlineData(""""new[] { "floci"u8, """floci"""u8 }"""", "floci", "floci")]
+    [InlineData("new[] { \"\"\"\nfloci\n\"\"\", \"\"\"\ncoverage-index\n\"\"\"u8 }", "floci", "coverage-index")]
+    public void SourceLiteralGuardDistinguishesStringTokensFromIdentifiers(string expression, params string[] expected)
+    {
+        var source = $"class Sample {{ void Check() {{ _ = {expression}; }} }}";
+
+        Assert.Equal(expected, FindSourceLiterals(source));
+    }
+
+    private static IEnumerable<string> FindSourceLiterals(string source)
+    {
+        var literals = string.Join('|', Generator.SourceLiterals.Select(Regex.Escape));
+        var token = new Regex($@"(?<![\w-])(?:{literals})(?![\w-])");
+        return CSharpSyntaxTree.ParseText(source).GetRoot().DescendantTokens()
+            .Where(text => text.Kind() is SyntaxKind.StringLiteralToken or SyntaxKind.InterpolatedStringTextToken
+                or SyntaxKind.Utf8StringLiteralToken or SyntaxKind.SingleLineRawStringLiteralToken
+                or SyntaxKind.MultiLineRawStringLiteralToken or SyntaxKind.Utf8SingleLineRawStringLiteralToken
+                or SyntaxKind.Utf8MultiLineRawStringLiteralToken)
+            .SelectMany(text => token.Matches(text.ValueText).Select(match => match.Value));
     }
 
     [Fact]
@@ -315,6 +403,29 @@ public sealed class VerifyTests
 
         Assert.Equal((1, "sources/sources.lock.json has an invalid version tag for 'localstack-legacy'."),
             fixture.Run("generate"));
+    }
+
+    [Theory]
+    [InlineData("4.14.0", "localstack/localstack:4.13.0", 1)]
+    [InlineData("registry.example:5000/localstack/localstack:4.14.0-amd64", "localstack/localstack:4.14.0-amd64", 0)]
+    [InlineData("4.14.0", null, 0)]
+    public void LegacyImageTagMustMatchRef(string reference, string? image, int exitCode)
+    {
+        using var fixture = new Fixture();
+        SetLegacyVersionAnchor(fixture, reference);
+        if (image is not null)
+        {
+            fixture.ChangeSnapshot("localstack-legacy", snapshot => snapshot["vendor"]!["imageReference"] = image);
+            const string path = "sources/sources.lock.json";
+            var sourceLock = fixture.ReadJson(path);
+            sourceLock["sources"]!["localstack-legacy"]!["imageReference"] = image;
+            fixture.WriteJson(path, sourceLock);
+        }
+
+        var error = exitCode == 1
+            ? "sources/sources.lock.json image tag does not match the ref for 'localstack-legacy'."
+            : "";
+        Assert.Equal((exitCode, error), fixture.Run("generate"));
     }
 
     [Theory]

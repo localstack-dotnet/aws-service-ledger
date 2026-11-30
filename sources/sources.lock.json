@@ -14,21 +14,21 @@
     "localstack-current": {
       "ref": "fixture-localstack-current",
       "integrity": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
-      "snapshotSha256": "5d12198ee9ede09551345b7602773e2c0a5d2572e241da38368a42e1e641322c",
-      "sourceRevision": "fixture-coverage-revision",
       "imageReference": "fixture.invalid/localstack-current:fixture",
-      "generatedAt": "2000-01-01T00:00:00Z"
+      "generatedAt": "2000-01-01T00:00:00Z",
+      "sourceRevision": "fixture-coverage-revision",
+      "snapshotSha256": "5d12198ee9ede09551345b7602773e2c0a5d2572e241da38368a42e1e641322c"
     },
     "localstack-legacy": {
       "ref": "0.0.0-fixture",
-      "snapshotSha256": "f7759cddc4516944abf4d75901b43e55412ccb7c377e051501b9dd84e7f50357",
-      "imageReference": "fixture.invalid/localstack-legacy:0.0.0-fixture"
+      "imageReference": "fixture.invalid/localstack-legacy:0.0.0-fixture",
+      "snapshotSha256": "f7759cddc4516944abf4d75901b43e55412ccb7c377e051501b9dd84e7f50357"
     },
     "floci": {
       "ref": "fixture-floci",
       "integrity": "5555555555555555555555555555555555555555",
-      "snapshotSha256": "b03bf6d31a359165f38ff80561cf6266d96f73ca8430d7996ad36e421f4eedb8",
-      "imageReference": "fixture.invalid/floci:fixture"
+      "imageReference": "fixture.invalid/floci:fixture",
+      "snapshotSha256": "b03bf6d31a359165f38ff80561cf6266d96f73ca8430d7996ad36e421f4eedb8"
     },
     "floci-matrix": {
       "ref": "fixture-floci",

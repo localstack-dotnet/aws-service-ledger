@@ -114,13 +114,13 @@ public sealed class CatalogTests
         Assert.Null(retained["listings"]!["floci"]);
         var lifecycle = retained["lifecycle"]!;
         Assert.Equal("removedFromAwsSdk", lifecycle["state"]!.GetValue<string>());
-        Assert.Equal("fixture-aws-sdk-net", lifecycle["removedAt"]!["awsSdkNetTag"]!.GetValue<string>());
+        Assert.Equal("0.0.0-fixture", lifecycle["removedAt"]!["awsSdkNetTag"]!.GetValue<string>());
         Assert.Equal("0.9.0", lifecycle["removedAt"]!["lastPackageVersion"]!.GetValue<string>());
         Assert.Contains("## Removed from the AWS SDK\n\n", fixture.ReadText("generated/service-catalog.md"), StringComparison.Ordinal);
         fixture.ChangeSnapshot("aws-sdk-net", sdk => sdk.AsObject().Remove("removed"));
         Assert.Equal((0, ""), fixture.Run("generate"));
         var refreshed = fixture.ReadJson("ledger.json")["services"]![0]!["lifecycle"]!;
-        Assert.Equal(("removedFromAwsSdk", "fixture-aws-sdk-net", "0.9.0"), (
+        Assert.Equal(("removedFromAwsSdk", "0.0.0-fixture", "0.9.0"), (
             refreshed["state"]!.GetValue<string>(),
             refreshed["removedAt"]!["awsSdkNetTag"]!.GetValue<string>(),
             refreshed["removedAt"]!["lastPackageVersion"]!.GetValue<string>()));
@@ -277,10 +277,12 @@ internal sealed class Fixture : IDisposable
 
     public Fixture()
     {
+        var data = Path.Combine(Repository, "tests", "ServiceLedger.Tests", "Fixtures", "S0");
         foreach (var folder in new[] { "schema", "sources", "snapshots", "generated" })
         {
             Directory.CreateDirectory(Path.Combine(Root, folder));
-            foreach (var file in Directory.GetFiles(Path.Combine(Repository, folder)))
+            var source = folder == "schema" ? Repository : data;
+            foreach (var file in Directory.GetFiles(Path.Combine(source, folder)))
             {
                 File.Copy(file, Path.Combine(Root, folder, Path.GetFileName(file)));
             }
@@ -288,10 +290,7 @@ internal sealed class Fixture : IDisposable
 
         foreach (var file in new[] { "aliases.json", "ledger.json" })
         {
-            if (File.Exists(Path.Combine(Repository, file)))
-            {
-                File.Copy(Path.Combine(Repository, file), Path.Combine(Root, file));
-            }
+            File.Copy(Path.Combine(data, file), Path.Combine(Root, file));
         }
     }
 

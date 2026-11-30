@@ -1,0 +1,47 @@
+{
+  "source": "aws-sdk-net",
+  "ref": "0.0.0-fixture",
+  "integrity": "1111111111111111111111111111111111111111",
+  "capturedAt": "2000-01-01",
+  "entries": [
+    {
+      "serviceId": "Zulu Service",
+      "sdkPackage": "AWSSDK.Zulu",
+      "smithySlug": "zulu",
+      "smithyServiceShape": "ZuluService"
+    },
+    {
+      "serviceId": "beta ALL",
+      "sdkPackage": "AWSSDK.Beta",
+      "smithySlug": "beta",
+      "smithyServiceShape": "BetaTarget"
+    },
+    {
+      "serviceId": "Alpha Store",
+      "sdkPackage": "AWSSDK.Alpha",
+      "smithySlug": "alpha",
+      "smithyServiceShape": "AlphaTarget"
+    },
+    {
+      "serviceId": "Legacy Sample",
+      "sdkPackage": "AWSSDK.Legacy",
+      "smithySlug": "legacy",
+      "smithyServiceShape": "LegacyTarget"
+    },
+    {
+      "serviceId": "Unlisted Sample",
+      "sdkPackage": "AWSSDK.Unlisted",
+      "smithySlug": "unlisted",
+      "smithyServiceShape": "UnlistedTarget"
+    },
+    {
+      "serviceId": "Excluded Sample",
+      "sdkPackage": "AWSSDK.Excluded",
+      "smithySlug": "excluded",
+      "smithyServiceShape": "ExcludedTarget"
+    }
+  ],
+  "removed": {
+    "Retired Fixture": "0.9.0"
+  }
+}
