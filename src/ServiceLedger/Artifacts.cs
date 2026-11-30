@@ -7,8 +7,8 @@ internal static class Artifacts
     internal static Dictionary<string, string> Render(Ledger ledger) => new(StringComparer.Ordinal)
     {
         [CatalogFiles.LedgerPath] = CatalogFiles.Serialize(ledger),
-        ["generated/service-catalog.md"] = Markdown(ledger),
-        ["generated/service-catalog.json"] = CatalogFiles.Serialize(new
+        [CatalogFiles.CatalogMarkdownPath] = Markdown(ledger),
+        [CatalogFiles.CatalogJsonPath] = CatalogFiles.Serialize(new
         {
             ledger.Vendors,
             Services = ledger.Services.Select(row => new
@@ -42,8 +42,8 @@ internal static class Artifacts
         }
 
         text.Append('\n');
-        AddTable(text, ledger.Vendors.Keys, ledger.Services.Where(row => row.Lifecycle.State == "active"));
-        var removed = ledger.Services.Where(row => row.Lifecycle.State == "removedFromAwsSdk").ToArray();
+        AddTable(text, ledger.Vendors.Keys, ledger.Services.Where(row => row.Lifecycle.State == LifecycleState.Active));
+        var removed = ledger.Services.Where(row => row.Lifecycle.State == LifecycleState.RemovedFromAwsSdk).ToArray();
         if (removed.Length > 0)
         {
             text.Append("\n## Removed from the AWS SDK\n\n");
@@ -66,8 +66,9 @@ internal static class Artifacts
         text.Append('\n');
         foreach (var row in rows)
         {
+            var lifecycle = CatalogFiles.WireNaming.ConvertName(row.Lifecycle.State.ToString());
             text.Append(System.Globalization.CultureInfo.InvariantCulture,
-                $"| {Cell(row.ServiceId)} | {row.Enum.Name} | {Cell(row.CliName)} | {row.Lifecycle.State} |");
+                $"| {Cell(row.ServiceId)} | {row.Enum.Name} | {Cell(row.CliName)} | {lifecycle} |");
             foreach (var vendor in vendors)
             {
                 var listing = row.Listings.GetValueOrDefault(vendor);

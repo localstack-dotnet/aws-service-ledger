@@ -43,8 +43,20 @@ internal sealed record Service(
 
 internal sealed record EnumMember(string Name, int Ordinal);
 
-internal sealed record Lifecycle(string State, Removal? RemovedAt = null, string? Note = null);
+internal enum LifecycleState
+{
+    Active,
+    RemovedFromAwsSdk,
+}
+
+internal sealed record Lifecycle(LifecycleState State, Removal? RemovedAt = null, string? Note = null);
 
 internal sealed record Removal(string AwsSdkNetTag, string LastPackageVersion);
 
-internal sealed record Listing(string[] Keys, string Via, string? AliasId, string[]? MinimumPlans, string? ConfigKey);
+internal enum ListingVia
+{
+    Rule,
+    Alias,
+}
+
+internal sealed record Listing(string[] Keys, ListingVia Via, string? AliasId, string[]? MinimumPlans, string? ConfigKey);

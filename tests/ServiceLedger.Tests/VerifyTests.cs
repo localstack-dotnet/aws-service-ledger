@@ -16,6 +16,32 @@ public sealed class VerifyTests
         Assert.Equal("Verified schemas, lock hashes and all 3 generated files.", output.ToString().TrimEnd());
     }
 
+    [Fact]
+    public void VendorTableMatchesBothInputSchemasAndSnapshotFixtures()
+    {
+        using var fixture = new Fixture();
+        string[] nonVendors = ["aws-sdk-net", "botocore", "floci-matrix"];
+        var vendors = Generator.VendorIds.Order(StringComparer.Ordinal).ToArray();
+        var lockSources = fixture.ReadJson("schema/sources-lock.schema.json")["properties"]!["sources"]!;
+        var snapshotSchema = fixture.ReadJson("schema/snapshot.schema.json");
+        var vendorCondition = Assert.Single(snapshotSchema["allOf"]!.AsArray(), clause =>
+            clause!["then"]?["required"]?.AsArray().Any(p => p!.GetValue<string>() == "vendor") == true);
+
+        Assert.Equal(vendors, Vendors(lockSources["properties"]!.AsObject().Select(property => property.Key)));
+        Assert.Equal(vendors, Vendors(Names(lockSources["required"]!)));
+        Assert.Equal(vendors, Vendors(Names(snapshotSchema["properties"]!["source"]!["enum"]!)));
+        Assert.Equal(vendors, Vendors(Names(vendorCondition!["if"]!["properties"]!["source"]!["enum"]!)));
+        var pins = fixture.ReadJson("sources/sources.lock.json")["sources"]!.AsObject();
+        Assert.Equal(vendors, Vendors(pins.Select(property => property.Key)));
+        Assert.Equal(vendors, Vendors(Directory.EnumerateFiles(Path.Combine(fixture.Root, "snapshots"), "*.json")
+            .Select(path => Path.GetFileNameWithoutExtension(path)!)));
+
+        static IEnumerable<string> Names(JsonNode array) => array.AsArray().Select(node => node!.GetValue<string>());
+
+        IEnumerable<string> Vendors(IEnumerable<string> ids) =>
+            ids.Where(id => !nonVendors.Contains(id, StringComparer.Ordinal)).Order(StringComparer.Ordinal);
+    }
+
     [Theory]
     [InlineData("aws-sdk-net")]
     [InlineData("botocore")]

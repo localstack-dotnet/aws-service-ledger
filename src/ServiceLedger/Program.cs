@@ -85,7 +85,7 @@ internal static class Program
 
     private static void WriteArtifacts(string directory, Dictionary<string, string> artifacts)
     {
-        Directory.CreateDirectory(Path.Combine(directory, "generated"));
+        Directory.CreateDirectory(Path.Combine(directory, CatalogFiles.GeneratedDirectory));
         foreach (var (path, contents) in artifacts)
         {
             File.WriteAllText(Path.Combine(directory, path), contents);

@@ -6,35 +6,54 @@ namespace ServiceLedger;
 
 internal sealed class Generator(CatalogFiles files)
 {
+    private const string AwsSdkNetSource = "aws-sdk-net";
+    private const string BotocoreSource = "botocore";
+    private const string FlociMatrixSource = "floci-matrix";
     private const string VersionTagPattern =
         """^(?:[A-Za-z0-9._/-]+(?::[0-9]+/[A-Za-z0-9._/-]+)?:)?v?[0-9]+\.[0-9]+\.[0-9]+(?:[-._][A-Za-z0-9][A-Za-z0-9_.-]*)?(?![\s\S])""";
 
+    private static readonly VendorDefinition[] VendorDefinitions =
+    [
+        new("floci", "registry-source", MembershipSource: true,
+            static (identity, pin) => identity.GitCommit == pin.Integrity && identity.GitTag == pin.Ref,
+            UsesRegistryJoin: true),
+        new("localstack-current", "coverage-index", MembershipSource: true,
+            static (identity, pin) => $"sha256:{identity.ContentSha256}" == pin.Integrity),
+        new("localstack-legacy", "health-snapshot", MembershipSource: false,
+            static (_, pin) => pin.Integrity is null, RequiresVersionTag: true),
+    ];
+
     private readonly SortedSet<string> unused = new(StringComparer.Ordinal);
+
+    internal static IEnumerable<string> VendorIds => VendorDefinitions.Select(vendor => vendor.Id);
 
     internal Ledger Generate(Ledger? previous)
     {
-        const string lockPath = "sources/sources.lock.json";
-        var lockedBytes = files.Read(lockPath);
-        var sourceLock = files.Parse<SourceLock>(lockedBytes, lockPath, "sources-lock.schema.json");
-        if (!Regex.IsMatch(sourceLock.Sources["localstack-legacy"].Ref, VersionTagPattern, RegexOptions.CultureInvariant))
+        var lockedBytes = files.Read(CatalogFiles.LockPath);
+        var sourceLock = files.Parse<SourceLock>(lockedBytes, CatalogFiles.LockPath, "sources-lock.schema.json");
+        var pins = sourceLock.Sources;
+        foreach (var vendor in VendorDefinitions)
         {
-            throw new InvalidDataException($"{lockPath} has an invalid version tag for 'localstack-legacy'.");
+            if (vendor.RequiresVersionTag
+                && !Regex.IsMatch(pins[vendor.Id].Ref, VersionTagPattern, RegexOptions.CultureInvariant))
+            {
+                throw new InvalidDataException($"{CatalogFiles.LockPath} has an invalid version tag for '{vendor.Id}'.");
+            }
         }
 
-        var aliases = files.Parse<Aliases>("aliases.json", "aliases.schema.json");
+        var aliases = files.Parse<Aliases>(CatalogFiles.AliasesPath, "aliases.schema.json");
         TrackAliases(aliases);
 
-        var pins = sourceLock.Sources;
         files.CheckSnapshotPins(pins);
-        var sdk = files.LoadSnapshot<Client>("aws-sdk-net", pins["aws-sdk-net"]);
-        var botocore = files.LoadSnapshot<Botocore>("botocore", pins["botocore"]).Entries;
-        files.LoadSnapshot<System.Text.Json.JsonElement>("floci-matrix", pins["floci-matrix"]);
+        var sdk = files.LoadSnapshot<Client>(AwsSdkNetSource, pins[AwsSdkNetSource]);
+        var botocore = files.LoadSnapshot<Botocore>(BotocoreSource, pins[BotocoreSource]).Entries;
+        files.LoadSnapshot<System.Text.Json.JsonElement>(FlociMatrixSource, pins[FlociMatrixSource]);
         var clients = new Dictionary<string, Client>(StringComparer.Ordinal);
         foreach (var client in sdk.Entries)
         {
             if (!clients.TryAdd(client.ServiceId, client))
             {
-                throw new InvalidDataException($"snapshots/aws-sdk-net.json contains duplicate serviceId '{client.ServiceId}'.");
+                throw new InvalidDataException($"{CatalogFiles.SnapshotPath(AwsSdkNetSource)} contains duplicate serviceId '{client.ServiceId}'.");
             }
         }
 
@@ -44,27 +63,20 @@ internal sealed class Generator(CatalogFiles files)
         var vendors = new SortedDictionary<string, VendorSnapshot>(StringComparer.Ordinal);
         var listings = new Dictionary<string, SortedDictionary<string, List<ResolvedKey>>>(StringComparer.Ordinal);
         var admitted = new HashSet<string>(rows.Keys, StringComparer.Ordinal);
-        foreach (var vendor in new[] { "floci", "localstack-current", "localstack-legacy" })
+        foreach (var vendor in VendorDefinitions)
         {
-            var pin = pins[vendor];
-            var snapshot = files.LoadSnapshot<VendorEntry>(vendor, pin);
+            var pin = pins[vendor.Id];
+            var snapshot = files.LoadSnapshot<VendorEntry>(vendor.Id, pin);
             var identity = snapshot.Vendor!;
-            var (kind, anchor) = vendor switch
-            {
-                "floci" => ("registry-source", identity.GitCommit),
-                "localstack-current" => ("coverage-index", $"sha256:{identity.ContentSha256}"),
-                _ => ("health-snapshot", null),
-            };
-            if (identity.CapturedAt != snapshot.CapturedAt || identity.MembershipSource != (vendor != "localstack-legacy")
-                || identity.SourceKind != kind || identity.Version != pin.Ref || anchor != pin.Integrity
-                || (vendor == "floci" && identity.GitTag != pin.Ref)
+            if (identity.CapturedAt != snapshot.CapturedAt || identity.MembershipSource != vendor.MembershipSource
+                || identity.SourceKind != vendor.SourceKind || identity.Version != pin.Ref || !vendor.MatchesIntegrity(identity, pin)
                 || identity.ImageReference != pin.ImageReference || identity.GeneratedAt != pin.GeneratedAt)
             {
-                throw new InvalidDataException($"snapshots/{vendor}.json has inconsistent vendor provenance.");
+                throw new InvalidDataException($"{CatalogFiles.SnapshotPath(vendor.Id)} has inconsistent vendor provenance.");
             }
 
-            vendors.Add(vendor, identity);
-            ResolveListings(vendor, snapshot.Entries, identity.MembershipSource, clients, botocore,
+            vendors.Add(vendor.Id, identity);
+            ResolveListings(vendor, snapshot.Entries, clients, botocore,
                 aliases, listings, admitted);
         }
 
@@ -99,7 +111,7 @@ internal sealed class Generator(CatalogFiles files)
             throw new InvalidDataException($"Unused aliases: {string.Join(", ", unused)}.");
         }
 
-        var ledger = new Ledger("1.0", CatalogFiles.Sha256(lockedBytes), vendors,
+        var ledger = new Ledger(CatalogFiles.SchemaVersion, CatalogFiles.Sha256(lockedBytes), vendors,
             services.OrderBy(row => row.Enum.Ordinal).ToArray());
         LedgerIdentity.Check(ledger);
         return ledger;
@@ -117,10 +129,11 @@ internal sealed class Generator(CatalogFiles files)
     }
 
     private void ResolveListings(
-        string vendor, VendorEntry[] entries, bool membershipSource, Dictionary<string, Client> clients,
+        VendorDefinition definition, VendorEntry[] entries, Dictionary<string, Client> clients,
         Botocore[] botocore, Aliases aliases,
         Dictionary<string, SortedDictionary<string, List<ResolvedKey>>> listings, HashSet<string> admitted)
     {
+        var vendor = definition.Id;
         foreach (var entry in entries.OrderBy(entry => entry.Key, StringComparer.Ordinal))
         {
             var ignored = $"ignoredVendorKeys/{vendor}/{entry.Key}";
@@ -131,7 +144,7 @@ internal sealed class Generator(CatalogFiles files)
 
             var decision = aliases.VendorKeys.GetValueOrDefault(vendor)?.GetValueOrDefault(entry.Key);
             var aliasId = decision is null ? null : $"vendorKeys/{vendor}/{entry.Key}";
-            var matches = decision?.ServiceIds ?? Join(vendor, entry, clients.Values, botocore);
+            var matches = decision?.ServiceIds ?? Join(definition.UsesRegistryJoin, entry, clients.Values, botocore);
             if (decision is null && matches.Length != 1)
             {
                 var detail = matches.Length == 0 ? "no match" : $"ambiguous ({string.Join(", ", matches)})";
@@ -154,9 +167,9 @@ internal sealed class Generator(CatalogFiles files)
                             + $"or ledger row. Decide ignoredVendorKeys/{vendor}/{entry.Key}.");
                     }
 
-                    if (!membershipSource || aliases.ExcludedServices.ContainsKey(id))
+                    if (!definition.MembershipSource || aliases.ExcludedServices.ContainsKey(id))
                     {
-                        if (membershipSource)
+                        if (definition.MembershipSource)
                         {
                             unused.Remove($"excludedServices/{id}");
                         }
@@ -183,9 +196,9 @@ internal sealed class Generator(CatalogFiles files)
         }
     }
 
-    private static string[] Join(string vendor, VendorEntry entry, IEnumerable<Client> clients, Botocore[] botocore)
+    private static string[] Join(bool usesRegistryJoin, VendorEntry entry, IEnumerable<Client> clients, Botocore[] botocore)
     {
-        if (vendor == "floci")
+        if (usesRegistryJoin)
         {
             if (entry.CborSdkServiceIds is { Length: > 0 })
             {
@@ -205,7 +218,7 @@ internal sealed class Generator(CatalogFiles files)
         }
 
         return Ordered(botocore.Where(item =>
-                item.Directory == entry.Key || (vendor == "floci" && item.EndpointPrefix == entry.Key))
+                item.Directory == entry.Key || (usesRegistryJoin && item.EndpointPrefix == entry.Key))
             .Select(item => item.ServiceId));
     }
 
@@ -240,18 +253,18 @@ internal sealed class Generator(CatalogFiles files)
         }
 
         return new Service(id, member, cli, botocoreName, client.SmithySlug, client.SdkPackage,
-            new Lifecycle("active"), listings, AliasIds(decisions), row?.AddedIn ?? release);
+             new Lifecycle(LifecycleState.Active), listings, AliasIds(decisions), row?.AddedIn ?? release);
     }
 
     private static Service Remove(
         Service row, Snapshot<Client> sdk, SortedDictionary<string, Listing> listings, SortedSet<string> decisions)
     {
         var lifecycle = row.Lifecycle;
-        if (lifecycle.State == "active")
+        if (lifecycle.State == LifecycleState.Active)
         {
             var lastVersion = sdk.Removed?.GetValueOrDefault(row.ServiceId)
                 ?? throw new InvalidDataException($"Missing last AWS SDK package version for '{row.ServiceId}'.");
-            lifecycle = new Lifecycle("removedFromAwsSdk", new Removal(sdk.Ref, lastVersion));
+            lifecycle = new Lifecycle(LifecycleState.RemovedFromAwsSdk, new Removal(sdk.Ref, lastVersion));
         }
 
         return row with { Lifecycle = lifecycle, Listings = listings, Aliases = AliasIds(decisions) };
@@ -283,7 +296,7 @@ internal sealed class Generator(CatalogFiles files)
             }
 
             listings.Add(vendor, new Listing(Ordered(keys.Select(match => match.Entry.Key)),
-                aliases.Length == 0 ? "rule" : "alias", aliases.Length == 1 ? aliases[0] : null,
+                aliases.Length == 0 ? ListingVia.Rule : ListingVia.Alias, aliases.Length == 1 ? aliases[0] : null,
                 plans.Length == 0 ? null : plans, config.SingleOrDefault()));
         }
 
@@ -304,6 +317,10 @@ internal sealed class Generator(CatalogFiles files)
 
         return name.ToString();
     }
+
+    private sealed record VendorDefinition(
+        string Id, string SourceKind, bool MembershipSource, Func<VendorSnapshot, SourcePin, bool> MatchesIntegrity,
+        bool UsesRegistryJoin = false, bool RequiresVersionTag = false);
 
     private sealed record ResolvedKey(VendorEntry Entry, string? AliasId);
 }

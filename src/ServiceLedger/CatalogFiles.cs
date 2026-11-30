@@ -8,15 +8,31 @@ namespace ServiceLedger;
 
 internal sealed class CatalogFiles(string root)
 {
-    internal const string LedgerSchema = "ledger.v1.schema.json";
+    private const string SchemaMajor = "1";
+    private const string SnapshotsDirectory = "snapshots";
+    private const string GeneratedCatalog = $"{GeneratedDirectory}/service-catalog";
+    internal const string SchemaVersion = $"{SchemaMajor}.0";
+    internal const string LedgerSchema = $"ledger.v{SchemaMajor}.schema.json";
     internal const string LedgerPath = "ledger.json";
+    internal const string LockPath = "sources/sources.lock.json";
+    internal const string AliasesPath = "aliases.json";
+    internal const string GeneratedDirectory = "generated";
+    internal const string CatalogMarkdownPath = $"{GeneratedCatalog}.md";
+    internal const string CatalogJsonPath = $"{GeneratedCatalog}.json";
+
+    internal static JsonNamingPolicy WireNaming { get; } = JsonNamingPolicy.CamelCase;
 
     private static readonly JsonSerializerOptions Serialization = new()
     {
-        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+        PropertyNamingPolicy = WireNaming,
         WriteIndented = true,
         NewLine = "\n",
         DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
+        Converters =
+        {
+            new JsonStringEnumConverter<LifecycleState>(WireNaming, allowIntegerValues: false),
+            new JsonStringEnumConverter<ListingVia>(WireNaming, allowIntegerValues: false),
+        },
     };
 
     private readonly Dictionary<string, JsonSchema> schemas = new(StringComparer.Ordinal);
@@ -24,6 +40,8 @@ internal sealed class CatalogFiles(string root)
     internal static string Sha256(byte[] bytes) => Convert.ToHexStringLower(SHA256.HashData(bytes));
 
     internal static string Serialize<T>(T value) => JsonSerializer.Serialize(value, Serialization) + "\n";
+
+    internal static string SnapshotPath(string source) => $"{SnapshotsDirectory}/{source}.json";
 
     internal byte[] Read(string file) => File.ReadAllBytes(Path.Combine(root, file));
 
@@ -66,9 +84,9 @@ internal sealed class CatalogFiles(string root)
 
     internal void CheckSnapshotPins(Dictionary<string, SourcePin> pins)
     {
-        var unlocked = Directory.EnumerateFiles(Path.Combine(root, "snapshots"), "*.json")
+        var unlocked = Directory.EnumerateFiles(Path.Combine(root, SnapshotsDirectory), "*.json")
             .Where(file => !pins.ContainsKey(Path.GetFileNameWithoutExtension(file)))
-            .Select(file => $"Snapshot missing from sources/sources.lock.json: snapshots/{Path.GetFileName(file)}.")
+            .Select(file => $"Snapshot missing from {LockPath}: {SnapshotsDirectory}/{Path.GetFileName(file)}.")
             .Order(StringComparer.Ordinal).ToArray();
         if (unlocked.Length > 0)
         {
@@ -78,17 +96,17 @@ internal sealed class CatalogFiles(string root)
 
     internal Snapshot<T> LoadSnapshot<T>(string source, SourcePin pin)
     {
-        var file = $"snapshots/{source}.json";
+        var file = SnapshotPath(source);
         var bytes = Read(file);
         if (Sha256(bytes) != pin.SnapshotSha256)
         {
-            throw new InvalidDataException($"{file} SHA-256 does not match sources/sources.lock.json.");
+            throw new InvalidDataException($"{file} SHA-256 does not match {LockPath}.");
         }
 
         var snapshot = Parse<Snapshot<T>>(bytes, file, "snapshot.schema.json");
         if (snapshot.Source != source || snapshot.Ref != pin.Ref || snapshot.Integrity != pin.Integrity)
         {
-            throw new InvalidDataException($"{file} identity does not match sources/sources.lock.json.");
+            throw new InvalidDataException($"{file} identity does not match {LockPath}.");
         }
 
         return snapshot;
