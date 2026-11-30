@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pinned ledger sources",
+  "type": "object",
+  "required": ["ledgerRelease", "sources"],
+  "additionalProperties": false,
+  "properties": {
+    "ledgerRelease": { "type": "string", "pattern": "^1\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-fixture)?$" },
+    "sources": {
+      "type": "object",
+      "required": ["aws-sdk-net", "botocore", "localstack-current", "localstack-legacy", "floci", "floci-matrix"],
+      "properties": {
+        "aws-sdk-net": { "$ref": "#/$defs/gitPin" },
+        "botocore": { "$ref": "#/$defs/gitPin" },
+        "localstack-current": { "$ref": "#/$defs/coveragePin" },
+        "localstack-legacy": { "$ref": "#/$defs/tagPin" },
+        "floci": { "$ref": "#/$defs/gitPin" },
+        "floci-matrix": { "$ref": "#/$defs/gitPin" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "gitPin": {
+      "$ref": "#/$defs/pin",
+      "required": ["integrity"],
+      "properties": { "integrity": { "pattern": "^[0-9a-f]{40}$" } }
+    },
+    "coveragePin": {
+      "$ref": "#/$defs/pin",
+      "required": ["integrity", "generatedAt", "sourceRevision"],
+      "properties": { "integrity": { "pattern": "^sha256:[0-9a-f]{64}$" } }
+    },
+    "tagPin": {
+      "$ref": "#/$defs/pin",
+      "properties": {
+        "ref": { "pattern": "^(?:[A-Za-z0-9._/-]+(?::[0-9]+/[A-Za-z0-9._/-]+)?:)?v?[0-9]+\\.[0-9]+\\.[0-9]+(?:[-._][A-Za-z0-9][A-Za-z0-9_.-]*)?(?![\\s\\S])" },
+        "integrity": false
+      }
+    },
+    "pin": {
+      "type": "object",
+      "required": ["ref", "snapshotSha256"],
+      "additionalProperties": false,
+      "properties": {
+        "ref": { "type": "string", "minLength": 1 },
+        "integrity": { "type": "string", "pattern": "^([0-9a-f]{40}|sha256:[0-9a-f]{64})$" },
+        "imageReference": { "type": "string", "pattern": "^[^@]+:[A-Za-z0-9_][A-Za-z0-9_.-]*$" },
+        "generatedAt": { "type": "string", "format": "date-time" },
+        "sourceRevision": { "type": "string", "minLength": 1 },
+        "snapshotSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "source": "botocore",
+  "ref": "fixture-botocore",
+  "integrity": "2222222222222222222222222222222222222222",
+  "capturedAt": "2000-01-01",
+  "entries": [
+    {
+      "directory": "zulu-service",
+      "serviceId": "Zulu Service",
+      "endpointPrefix": "zulu-fixture"
+    },
+    {
+      "directory": "beta-all",
+      "serviceId": "beta ALL",
+      "endpointPrefix": "beta-all"
+    },
+    {
+      "directory": "alpha-store",
+      "serviceId": "Alpha Store",
+      "endpointPrefix": "alpha-store"
+    },
+    {
+      "directory": "legacy-sample",
+      "serviceId": "Legacy Sample",
+      "endpointPrefix": "legacy-sample"
+    },
+    {
+      "directory": "excluded-sample",
+      "serviceId": "Excluded Sample",
+      "endpointPrefix": "excluded-sample"
+    }
+  ]
+}

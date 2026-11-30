@@ -1,0 +1,39 @@
+{
+  "ledgerRelease": "1.0.0-fixture",
+  "sources": {
+    "aws-sdk-net": {
+      "ref": "fixture-aws-sdk-net",
+      "integrity": "1111111111111111111111111111111111111111",
+      "snapshotSha256": "b2da0b622e9a484f9de5287fbf3a3b4081b2e354f5af79a7c120f633a7c72730"
+    },
+    "botocore": {
+      "ref": "fixture-botocore",
+      "integrity": "2222222222222222222222222222222222222222",
+      "snapshotSha256": "18cfaaa2a4bfad1f28945e0481c11207bdeb4035d849dbc17dd22b260d3564ee"
+    },
+    "localstack-current": {
+      "ref": "fixture-localstack-current",
+      "integrity": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+      "snapshotSha256": "5d12198ee9ede09551345b7602773e2c0a5d2572e241da38368a42e1e641322c",
+      "sourceRevision": "fixture-coverage-revision",
+      "imageReference": "fixture.invalid/localstack-current:fixture",
+      "generatedAt": "2000-01-01T00:00:00Z"
+    },
+    "localstack-legacy": {
+      "ref": "0.0.0-fixture",
+      "snapshotSha256": "f7759cddc4516944abf4d75901b43e55412ccb7c377e051501b9dd84e7f50357",
+      "imageReference": "fixture.invalid/localstack-legacy:0.0.0-fixture"
+    },
+    "floci": {
+      "ref": "fixture-floci",
+      "integrity": "5555555555555555555555555555555555555555",
+      "snapshotSha256": "b03bf6d31a359165f38ff80561cf6266d96f73ca8430d7996ad36e421f4eedb8",
+      "imageReference": "fixture.invalid/floci:fixture"
+    },
+    "floci-matrix": {
+      "ref": "fixture-floci",
+      "integrity": "5555555555555555555555555555555555555555",
+      "snapshotSha256": "1e8d26ae3ab0d30fda7501ed1bfc645b6cf1330c8d805da6b436aa91ba5ef926"
+    }
+  }
+}

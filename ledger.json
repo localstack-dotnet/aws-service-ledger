@@ -1,0 +1,131 @@
+{
+  "schemaVersion": "1.0",
+  "sourcesLockSha256": "9fe7f6821f111e31b5ec246821526ea257a19eb6be9ea3f81c935f2ab38ec83e",
+  "vendors": {
+    "floci": {
+      "product": "floci fixture",
+      "sourceKind": "registry-source",
+      "version": "fixture-floci",
+      "imageReference": "fixture.invalid/floci:fixture",
+      "gitTag": "fixture-floci",
+      "gitCommit": "5555555555555555555555555555555555555555",
+      "capturedAt": "2000-01-01",
+      "membershipSource": true
+    },
+    "localstack-current": {
+      "product": "localstack-current fixture",
+      "sourceKind": "coverage-index",
+      "version": "fixture-localstack-current",
+      "imageReference": "fixture.invalid/localstack-current:fixture",
+      "contentSha256": "3333333333333333333333333333333333333333333333333333333333333333",
+      "generatedAt": "2000-01-01T00:00:00Z",
+      "capturedAt": "2000-01-01",
+      "membershipSource": true
+    },
+    "localstack-legacy": {
+      "product": "localstack-legacy fixture",
+      "sourceKind": "health-snapshot",
+      "version": "0.0.0-fixture",
+      "imageReference": "fixture.invalid/localstack-legacy:0.0.0-fixture",
+      "capturedAt": "2000-01-01",
+      "membershipSource": false
+    }
+  },
+  "services": [
+    {
+      "serviceId": "Alpha Store",
+      "enum": {
+        "name": "AlphaStore",
+        "ordinal": 0
+      },
+      "cliName": "alpha-store",
+      "botocoreName": "alpha-store",
+      "smithySlug": "alpha",
+      "sdkPackage": "AWSSDK.Alpha",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {
+        "floci": {
+          "keys": [
+            "beta-all"
+          ],
+          "via": "rule",
+          "configKey": "fixture-config"
+        },
+        "localstack-current": {
+          "keys": [
+            "alpha-store"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "fixture-plan"
+          ]
+        },
+        "localstack-legacy": {
+          "keys": [
+            "alpha-store"
+          ],
+          "via": "rule"
+        }
+      },
+      "addedIn": "1.0.0-fixture"
+    },
+    {
+      "serviceId": "beta ALL",
+      "enum": {
+        "name": "BetaAll",
+        "ordinal": 1
+      },
+      "cliName": "beta-fixture",
+      "botocoreName": "beta-all",
+      "smithySlug": "beta",
+      "sdkPackage": "AWSSDK.Beta",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {
+        "floci": {
+          "keys": [
+            "shared-fixture"
+          ],
+          "via": "alias",
+          "aliasId": "vendorKeys/floci/shared-fixture"
+        }
+      },
+      "aliases": [
+        "cliName/beta ALL",
+        "vendorKeys/floci/shared-fixture"
+      ],
+      "addedIn": "1.0.0-fixture"
+    },
+    {
+      "serviceId": "Zulu Service",
+      "enum": {
+        "name": "FixtureZulu",
+        "ordinal": 2
+      },
+      "cliName": "zulu-service",
+      "botocoreName": "zulu-service",
+      "smithySlug": "zulu",
+      "sdkPackage": "AWSSDK.Zulu",
+      "lifecycle": {
+        "state": "active"
+      },
+      "listings": {
+        "floci": {
+          "keys": [
+            "shared-fixture"
+          ],
+          "via": "alias",
+          "aliasId": "vendorKeys/floci/shared-fixture"
+        }
+      },
+      "aliases": [
+        "enumName/Zulu Service",
+        "vendorKeys/floci/shared-fixture"
+      ],
+      "addedIn": "1.0.0-fixture"
+    }
+  ]
+}
