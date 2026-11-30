@@ -1,0 +1,740 @@
+{
+  "source": "localstack-current",
+  "ref": "b80c165f1e991aed008b06b59ab83eb409f46f9f",
+  "integrity": "sha256:3a14224523911e752f75f462ede9c2ad5a9e44ffbdaf18a97740c0e95fd3a65d",
+  "capturedAt": "2026-11-30",
+  "vendor": {
+    "product": "LocalStack for AWS",
+    "sourceKind": "coverage-index",
+    "version": "b80c165f1e991aed008b06b59ab83eb409f46f9f",
+    "sourceUrl": "https://docs.localstack.cloud/api-coverage/v1/index.json",
+    "contentSha256": "3a14224523911e752f75f462ede9c2ad5a9e44ffbdaf18a97740c0e95fd3a65d",
+    "generatedAt": "2026-11-30T11:38:28.201Z",
+    "capturedAt": "2026-11-30",
+    "membershipSource": true
+  },
+  "entries": [
+    {
+      "key": "account",
+      "minimumPlans": [
+        "Ultimate"
+      ]
+    },
+    {
+      "key": "acm",
+      "minimumPlans": [
+        "Hobby"
+      ]
+    },
+    {
+      "key": "acm-pca",
+      "minimumPlans": [
+        "Ultimate"
+      ]
+    },
+    {
+      "key": "amplify",
+      "minimumPlans": [
+        "Ultimate"
+      ]
+    },
+    {
+      "key": "apigateway",
+      "minimumPlans": [
+        "Hobby",
+        "Base"
+      ]
+    },
+    {
+      "key": "apigatewaymanagementapi",
+      "minimumPlans": [
+        "Hobby",
+        "Base"
+      ]
+    },
+    {
+      "key": "apigatewayv2",
+      "minimumPlans": [
+        "Hobby",
+        "Base"
+      ]
+    },
+    {
+      "key": "appconfig",
+      "minimumPlans": [
+        "Base"
+      ]
+    },
+    {
+      "key": "appconfigdata",
+      "minimumPlans": [
+        "Base"
+      ]
+    },
+    {
+      "key": "application-autoscaling",
+      "minimumPlans": [
+        "Base"
+      ]
+    },
+    {
+      "key": "appsync",
+      "minimumPlans": [
+        "Ultimate"
+      ]
+    },
+    {
+      "key": "athena",
+      "minimumPlans": [
+        "Ultimate"
+      ]
+    },
+    {
+      "key": "autoscaling",
+      "minimumPlans": [
+        "Base"
+      ]
+    },
+    {
+      "key": "backup",
+      "minimumPlans": [
+        "Ultimate"
+      ]
+    },
+    {
+      "key": "batch",
+      "minimumPlans": [
+        "Ultimate"
+      ]
+    },
+    {
+      "key": "bedrock",
+      "minimumPlans": [
+        "Ultimate"
+      ]
+    },
+    {
+      "key": "bedrock-agentcore"
+    },
+    {
+      "key": "bedrock-agentcore-control"
+    },
+    {
+      "key": "bedrock-runtime",
+      "minimumPlans": [
+        "Ultimate"
+      ]
+    },
+    {
+      "key": "ce",
+      "minimumPlans": [
+        "Ultimate"
+      ]
+    },
+    {
+      "key": "cloudcontrol",
+      "minimumPlans": [
+        "Hobby"
+      ]
+    },
+    {
+      "key": "cloudformation",
+      "minimumPlans": [
+        "Hobby"
+      ]
+    },
+    {
+      "key": "cloudfront",
+      "minimumPlans": [
+        "Base",
+        "Ultimate"
+      ]
+    },
+    {
+      "key": "cloudfront-keyvaluestore"
+    },
+    {
+      "key": "cloudtrail",
+      "minimumPlans": [
+        "Ultimate"
+      ]
+    },
+    {
+      "key": "cloudwatch",
+      "minimumPlans": [
+        "Hobby"
+      ]
+    },
+    {
+      "key": "codeartifact",
+      "minimumPlans": [
+        "Base"
+      ]
+    },
+    {
+      "key": "codebuild",
+      "minimumPlans": [
+        "Base"
+      ]
+    },
+    {
+      "key": "codecommit",
+      "minimumPlans": [
+        "Base"
+      ]
+    },
+    {
+      "key": "codeconnections",
+      "minimumPlans": [
+        "Base"
+      ]
+    },
+    {
+      "key": "codedeploy",
+      "minimumPlans": [
+        "Ultimate"
+      ]
+    },
+    {
+      "key": "codepipeline",
+      "minimumPlans": [
+        "Ultimate"
+      ]
+    },
+    {
+      "key": "codestar-connections"
+    },
+    {
+      "key": "cognito-identity",
+      "minimumPlans": [
+        "Base"
+      ]
+    },
+    {
+      "key": "cognito-idp",
+      "minimumPlans": [
+        "Base"
+      ]
+    },
+    {
+      "key": "config",
+      "minimumPlans": [
+        "Hobby"
+      ]
+    },
+    {
+      "key": "dms",
+      "minimumPlans": [
+        "Ultimate"
+      ]
+    },
+    {
+      "key": "docdb",
+      "minimumPlans": [
+        "Ultimate"
+      ]
+    },
+    {
+      "key": "dsql"
+    },
+    {
+      "key": "dynamodb",
+      "minimumPlans": [
+        "Hobby"
+      ]
+    },
+    {
+      "key": "dynamodbstreams",
+      "minimumPlans": [
+        "Hobby"
+      ]
+    },
+    {
+      "key": "ec2",
+      "minimumPlans": [
+        "Hobby"
+      ]
+    },
+    {
+      "key": "ecr",
+      "minimumPlans": [
+        "Base"
+      ]
+    },
+    {
+      "key": "ecs",
+      "minimumPlans": [
+        "Base"
+      ]
+    },
+    {
+      "key": "efs",
+      "minimumPlans": [
+        "Ultimate"
+      ]
+    },
+    {
+      "key": "eks",
+      "minimumPlans": [
+        "Ultimate"
+      ]
+    },
+    {
+      "key": "eks-auth"
+    },
+    {
+      "key": "elasticache",
+      "minimumPlans": [
+        "Base"
+      ]
+    },
+    {
+      "key": "elasticbeanstalk",
+      "minimumPlans": [
+        "Ultimate"
+      ]
+    },
+    {
+      "key": "elastictranscoder"
+    },
+    {
+      "key": "elb",
+      "minimumPlans": [
+        "Base"
+      ]
+    },
+    {
+      "key": "elbv2",
+      "minimumPlans": [
+        "Base"
+      ]
+    },
+    {
+      "key": "emr",
+      "minimumPlans": [
+        "Ultimate"
+      ]
+    },
+    {
+      "key": "emr-serverless",
+      "minimumPlans": [
+        "Ultimate"
+      ]
+    },
+    {
+      "key": "es",
+      "minimumPlans": [
+        "Hobby"
+      ]
+    },
+    {
+      "key": "eventbridgev2",
+      "minimumPlans": [
+        "Ultimate"
+      ]
+    },
+    {
+      "key": "events",
+      "minimumPlans": [
+        "Hobby"
+      ]
+    },
+    {
+      "key": "firehose",
+      "minimumPlans": [
+        "Hobby"
+      ]
+    },
+    {
+      "key": "fis",
+      "minimumPlans": [
+        "Ultimate"
+      ]
+    },
+    {
+      "key": "glacier",
+      "minimumPlans": [
+        "Ultimate"
+      ]
+    },
+    {
+      "key": "glue",
+      "minimumPlans": [
+        "Ultimate"
+      ]
+    },
+    {
+      "key": "iam",
+      "minimumPlans": [
+        "Hobby"
+      ]
+    },
+    {
+      "key": "identitystore",
+      "minimumPlans": [
+        "Ultimate"
+      ]
+    },
+    {
+      "key": "iot",
+      "minimumPlans": [
+        "Base"
+      ]
+    },
+    {
+      "key": "iot-data",
+      "minimumPlans": [
+        "Ultimate"
+      ]
+    },
+    {
+      "key": "iotwireless",
+      "minimumPlans": [
+        "Ultimate"
+      ]
+    },
+    {
+      "key": "kafka",
+      "minimumPlans": [
+        "Ultimate"
+      ]
+    },
+    {
+      "key": "kinesis",
+      "minimumPlans": [
+        "Hobby"
+      ]
+    },
+    {
+      "key": "kinesisanalytics"
+    },
+    {
+      "key": "kinesisanalyticsv2",
+      "minimumPlans": [
+        "Ultimate"
+      ]
+    },
+    {
+      "key": "kms",
+      "minimumPlans": [
+        "Hobby"
+      ]
+    },
+    {
+      "key": "lakeformation",
+      "minimumPlans": [
+        "Ultimate"
+      ]
+    },
+    {
+      "key": "lambda",
+      "minimumPlans": [
+        "Hobby"
+      ]
+    },
+    {
+      "key": "lambda-core",
+      "minimumPlans": [
+        "Hobby"
+      ]
+    },
+    {
+      "key": "lambda-microvms",
+      "minimumPlans": [
+        "Base"
+      ]
+    },
+    {
+      "key": "lambda-web",
+      "minimumPlans": [
+        "Hobby"
+      ]
+    },
+    {
+      "key": "logs",
+      "minimumPlans": [
+        "Hobby"
+      ]
+    },
+    {
+      "key": "managedblockchain",
+      "minimumPlans": [
+        "Ultimate"
+      ]
+    },
+    {
+      "key": "mediaconvert",
+      "minimumPlans": [
+        "Ultimate"
+      ]
+    },
+    {
+      "key": "memorydb",
+      "minimumPlans": [
+        "Ultimate"
+      ]
+    },
+    {
+      "key": "mq",
+      "minimumPlans": [
+        "Base"
+      ]
+    },
+    {
+      "key": "mwaa",
+      "minimumPlans": [
+        "Ultimate"
+      ]
+    },
+    {
+      "key": "neptune",
+      "minimumPlans": [
+        "Ultimate"
+      ]
+    },
+    {
+      "key": "opensearch",
+      "minimumPlans": [
+        "Hobby"
+      ]
+    },
+    {
+      "key": "organizations",
+      "minimumPlans": [
+        "Ultimate"
+      ]
+    },
+    {
+      "key": "pipes",
+      "minimumPlans": [
+        "Ultimate"
+      ]
+    },
+    {
+      "key": "ram",
+      "minimumPlans": [
+        "Ultimate"
+      ]
+    },
+    {
+      "key": "rds",
+      "minimumPlans": [
+        "Base"
+      ]
+    },
+    {
+      "key": "rds-data",
+      "minimumPlans": [
+        "Base"
+      ]
+    },
+    {
+      "key": "redshift",
+      "minimumPlans": [
+        "Hobby",
+        "Ultimate"
+      ]
+    },
+    {
+      "key": "redshift-data",
+      "minimumPlans": [
+        "Hobby",
+        "Ultimate"
+      ]
+    },
+    {
+      "key": "resource-groups",
+      "minimumPlans": [
+        "Hobby"
+      ]
+    },
+    {
+      "key": "resourcegroupstaggingapi"
+    },
+    {
+      "key": "route53",
+      "minimumPlans": [
+        "Hobby"
+      ]
+    },
+    {
+      "key": "route53resolver",
+      "minimumPlans": [
+        "Hobby"
+      ]
+    },
+    {
+      "key": "s3",
+      "minimumPlans": [
+        "Hobby"
+      ]
+    },
+    {
+      "key": "s3control",
+      "minimumPlans": [
+        "Hobby"
+      ]
+    },
+    {
+      "key": "s3files",
+      "minimumPlans": [
+        "Ultimate"
+      ]
+    },
+    {
+      "key": "s3tables"
+    },
+    {
+      "key": "sagemaker",
+      "minimumPlans": [
+        "Ultimate"
+      ]
+    },
+    {
+      "key": "sagemaker-runtime",
+      "minimumPlans": [
+        "Ultimate"
+      ]
+    },
+    {
+      "key": "scheduler",
+      "minimumPlans": [
+        "Hobby"
+      ]
+    },
+    {
+      "key": "secretsmanager",
+      "minimumPlans": [
+        "Hobby"
+      ]
+    },
+    {
+      "key": "serverlessrepo",
+      "minimumPlans": [
+        "Ultimate"
+      ]
+    },
+    {
+      "key": "servicediscovery",
+      "minimumPlans": [
+        "Ultimate"
+      ]
+    },
+    {
+      "key": "ses",
+      "minimumPlans": [
+        "Hobby",
+        "Base"
+      ]
+    },
+    {
+      "key": "sesv2",
+      "minimumPlans": [
+        "Hobby",
+        "Base"
+      ]
+    },
+    {
+      "key": "shield",
+      "minimumPlans": [
+        "Ultimate"
+      ]
+    },
+    {
+      "key": "sns",
+      "minimumPlans": [
+        "Hobby"
+      ]
+    },
+    {
+      "key": "sqs",
+      "minimumPlans": [
+        "Hobby"
+      ]
+    },
+    {
+      "key": "ssm",
+      "minimumPlans": [
+        "Hobby"
+      ]
+    },
+    {
+      "key": "sso-admin",
+      "minimumPlans": [
+        "Ultimate"
+      ]
+    },
+    {
+      "key": "stepfunctions",
+      "minimumPlans": [
+        "Hobby"
+      ]
+    },
+    {
+      "key": "sts",
+      "minimumPlans": [
+        "Hobby"
+      ]
+    },
+    {
+      "key": "support",
+      "minimumPlans": [
+        "Hobby"
+      ]
+    },
+    {
+      "key": "swf",
+      "minimumPlans": [
+        "Hobby"
+      ]
+    },
+    {
+      "key": "textract",
+      "minimumPlans": [
+        "Ultimate"
+      ]
+    },
+    {
+      "key": "timestream-query",
+      "minimumPlans": [
+        "Ultimate"
+      ]
+    },
+    {
+      "key": "timestream-write",
+      "minimumPlans": [
+        "Ultimate"
+      ]
+    },
+    {
+      "key": "transcribe",
+      "minimumPlans": [
+        "Hobby"
+      ]
+    },
+    {
+      "key": "transfer",
+      "minimumPlans": [
+        "Ultimate"
+      ]
+    },
+    {
+      "key": "verifiedpermissions",
+      "minimumPlans": [
+        "Ultimate"
+      ]
+    },
+    {
+      "key": "wafv2",
+      "minimumPlans": [
+        "Ultimate"
+      ]
+    },
+    {
+      "key": "xray",
+      "minimumPlans": [
+        "Ultimate"
+      ]
+    }
+  ]
+}

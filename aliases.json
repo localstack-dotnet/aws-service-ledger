@@ -125,10 +125,11 @@
       "lambda": {
         "serviceIds": [
           "Lambda",
+          "Lambda Core",
           "Lambda Microvms",
           "Lambda Web"
         ],
-        "reason": "The Lambda descriptor groups Lambda, Lambda Web and Lambda MicroVMs, not every SDK model with a lambda prefix.",
+        "reason": "The Lambda descriptor groups Lambda and Lambda Web with Lambda MicroVMs and the Lambda Core network-connector model. See https://github.com/floci-io/floci/blob/53ebf2a18cc384337d4c7762c3bf1fc0faa3e5fd/docs/services/lambda-microvms.md#L4-L6.",
         "pr": "aws-service-ledger#S1b"
       },
       "marketplace": {
@@ -171,6 +172,14 @@
           "SageMaker Runtime"
         ],
         "reason": "The vendor matrix and registry group SageMaker endpoint invocation with the SageMaker control plane.",
+        "pr": "aws-service-ledger#S1b"
+      },
+      "sso": {
+        "serviceIds": [
+          "SSO",
+          "SSO Admin"
+        ],
+        "reason": "The sso descriptor groups SSO Admin and the distinct SSO access-portal SDK client under the same namespace and enablement flag. See https://github.com/floci-io/floci/blob/53ebf2a18cc384337d4c7762c3bf1fc0faa3e5fd/docs/services/ssoportal.md#L39-L45.",
         "pr": "aws-service-ledger#S1b"
       },
       "states": {

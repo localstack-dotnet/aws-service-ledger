@@ -1,0 +1,2726 @@
+{
+  "source": "aws-sdk-net",
+  "ref": "4.1.14.0",
+  "integrity": "b8454e9660c8509689c08b72b2e565af0b56cb7f",
+  "capturedAt": "2026-11-30",
+  "entries": [
+    {
+      "serviceId": "ACM",
+      "sdkPackage": "AWSSDK.CertificateManager",
+      "smithySlug": "acm",
+      "smithyServiceShape": "CertificateManager"
+    },
+    {
+      "serviceId": "ACM PCA",
+      "sdkPackage": "AWSSDK.ACMPCA",
+      "smithySlug": "acm-pca",
+      "smithyServiceShape": "ACMPrivateCA"
+    },
+    {
+      "serviceId": "AIOps",
+      "sdkPackage": "AWSSDK.AIOps",
+      "smithySlug": "aiops",
+      "smithyServiceShape": "AIOps"
+    },
+    {
+      "serviceId": "API Gateway",
+      "sdkPackage": "AWSSDK.APIGateway",
+      "smithySlug": "apigateway",
+      "smithyServiceShape": "BackplaneControlService"
+    },
+    {
+      "serviceId": "APIPortal",
+      "sdkPackage": "AWSSDK.APIPortal",
+      "smithySlug": "apiportal",
+      "smithyServiceShape": "APIPortalControlService"
+    },
+    {
+      "serviceId": "ARC Region switch",
+      "sdkPackage": "AWSSDK.ARCRegionswitch",
+      "smithySlug": "arc-region-switch",
+      "smithyServiceShape": "ArcRegionSwitch"
+    },
+    {
+      "serviceId": "ARC Zonal Shift",
+      "sdkPackage": "AWSSDK.ARCZonalShift",
+      "smithySlug": "arc-zonal-shift",
+      "smithyServiceShape": "PercDataPlane"
+    },
+    {
+      "serviceId": "Abuse Signal",
+      "sdkPackage": "AWSSDK.AbuseSignal",
+      "smithySlug": "abuse-signal",
+      "smithyServiceShape": "AbuseReportApi"
+    },
+    {
+      "serviceId": "AccessAnalyzer",
+      "sdkPackage": "AWSSDK.AccessAnalyzer",
+      "smithySlug": "accessanalyzer",
+      "smithyServiceShape": "AccessAnalyzer"
+    },
+    {
+      "serviceId": "Account",
+      "sdkPackage": "AWSSDK.Account",
+      "smithySlug": "account",
+      "smithyServiceShape": "Account"
+    },
+    {
+      "serviceId": "Account Access",
+      "sdkPackage": "AWSSDK.AccountAccess",
+      "smithySlug": "account-access",
+      "smithyServiceShape": "AWSAccountAccess"
+    },
+    {
+      "serviceId": "Account Access Runtime",
+      "sdkPackage": "AWSSDK.AccountAccessRuntime",
+      "smithySlug": "account-access-runtime",
+      "smithyServiceShape": "AWSAccountAccessRuntime"
+    },
+    {
+      "serviceId": "Agent Discovery",
+      "sdkPackage": "AWSSDK.AgentDiscovery",
+      "smithySlug": "agent-discovery",
+      "smithyServiceShape": "BelfryGlobalDP"
+    },
+    {
+      "serviceId": "Agent Registry",
+      "sdkPackage": "AWSSDK.AgentRegistry",
+      "smithySlug": "agent-registry",
+      "smithyServiceShape": "AgentRegistry"
+    },
+    {
+      "serviceId": "Agent Registry Control",
+      "sdkPackage": "AWSSDK.AgentRegistryControl",
+      "smithySlug": "agent-registry-control",
+      "smithyServiceShape": "AgentRegistryControl"
+    },
+    {
+      "serviceId": "Amplify",
+      "sdkPackage": "AWSSDK.Amplify",
+      "smithySlug": "amplify",
+      "smithyServiceShape": "Amplify"
+    },
+    {
+      "serviceId": "AmplifyBackend",
+      "sdkPackage": "AWSSDK.AmplifyBackend",
+      "smithySlug": "amplifybackend",
+      "smithyServiceShape": "AmplifyBackend"
+    },
+    {
+      "serviceId": "AmplifyUIBuilder",
+      "sdkPackage": "AWSSDK.AmplifyUIBuilder",
+      "smithySlug": "amplifyuibuilder",
+      "smithyServiceShape": "AmplifyUIBuilder"
+    },
+    {
+      "serviceId": "ApiGatewayManagementApi",
+      "sdkPackage": "AWSSDK.ApiGatewayManagementApi",
+      "smithySlug": "apigatewaymanagementapi",
+      "smithyServiceShape": "ApiGatewayManagementApi"
+    },
+    {
+      "serviceId": "ApiGatewayV2",
+      "sdkPackage": "AWSSDK.ApiGatewayV2",
+      "smithySlug": "apigatewayv2",
+      "smithyServiceShape": "ApiGatewayV2"
+    },
+    {
+      "serviceId": "App Mesh",
+      "sdkPackage": "AWSSDK.AppMesh",
+      "smithySlug": "appmesh",
+      "smithyServiceShape": "AppMesh"
+    },
+    {
+      "serviceId": "AppConfig",
+      "sdkPackage": "AWSSDK.AppConfig",
+      "smithySlug": "appconfig",
+      "smithyServiceShape": "AmazonAppConfig"
+    },
+    {
+      "serviceId": "AppConfigCloudExtension",
+      "sdkPackage": "AWSSDK.AppConfigCloudExtension",
+      "smithySlug": "appconfigcloudextension",
+      "smithyServiceShape": "AppConfig"
+    },
+    {
+      "serviceId": "AppConfigData",
+      "sdkPackage": "AWSSDK.AppConfigData",
+      "smithySlug": "appconfigdata",
+      "smithyServiceShape": "AppConfigData"
+    },
+    {
+      "serviceId": "AppFabric",
+      "sdkPackage": "AWSSDK.AppFabric",
+      "smithySlug": "appfabric",
+      "smithyServiceShape": "FabricFrontEndService"
+    },
+    {
+      "serviceId": "AppIntegrations",
+      "sdkPackage": "AWSSDK.AppIntegrationsService",
+      "smithySlug": "appintegrations",
+      "smithyServiceShape": "AmazonAppIntegrationService"
+    },
+    {
+      "serviceId": "AppMonetization",
+      "sdkPackage": "AWSSDK.AppMonetization",
+      "smithySlug": "appmonetization",
+      "smithyServiceShape": "AWSMonetizationAIFrontEnd"
+    },
+    {
+      "serviceId": "AppRunner",
+      "sdkPackage": "AWSSDK.AppRunner",
+      "smithySlug": "apprunner",
+      "smithyServiceShape": "AppRunner"
+    },
+    {
+      "serviceId": "AppStream",
+      "sdkPackage": "AWSSDK.AppStream",
+      "smithySlug": "appstream",
+      "smithyServiceShape": "PhotonAdminProxyService"
+    },
+    {
+      "serviceId": "AppSync",
+      "sdkPackage": "AWSSDK.AppSync",
+      "smithySlug": "appsync",
+      "smithyServiceShape": "AWSDeepdishControlPlaneService"
+    },
+    {
+      "serviceId": "Appflow",
+      "sdkPackage": "AWSSDK.Appflow",
+      "smithySlug": "appflow",
+      "smithyServiceShape": "SandstoneConfigurationServiceLambda"
+    },
+    {
+      "serviceId": "Application Auto Scaling",
+      "sdkPackage": "AWSSDK.ApplicationAutoScaling",
+      "smithySlug": "application-autoscaling",
+      "smithyServiceShape": "AnyScaleFrontendService"
+    },
+    {
+      "serviceId": "Application Discovery Service",
+      "sdkPackage": "AWSSDK.ApplicationDiscoveryService",
+      "smithySlug": "discovery",
+      "smithyServiceShape": "AWSPoseidonService_V2015_11_01"
+    },
+    {
+      "serviceId": "Application Insights",
+      "sdkPackage": "AWSSDK.ApplicationInsights",
+      "smithySlug": "application-insights",
+      "smithyServiceShape": "EC2WindowsBarleyService"
+    },
+    {
+      "serviceId": "Application Signals",
+      "sdkPackage": "AWSSDK.ApplicationSignals",
+      "smithySlug": "application-signals",
+      "smithyServiceShape": "ApplicationSignals"
+    },
+    {
+      "serviceId": "ApplicationCostProfiler",
+      "sdkPackage": "AWSSDK.ApplicationCostProfiler",
+      "smithySlug": "applicationcostprofiler",
+      "smithyServiceShape": "AWSApplicationCostProfiler"
+    },
+    {
+      "serviceId": "Artifact",
+      "sdkPackage": "AWSSDK.Artifact",
+      "smithySlug": "artifact",
+      "smithyServiceShape": "Artifact"
+    },
+    {
+      "serviceId": "Athena",
+      "sdkPackage": "AWSSDK.Athena",
+      "smithySlug": "athena",
+      "smithyServiceShape": "AmazonAthena"
+    },
+    {
+      "serviceId": "AuditManager",
+      "sdkPackage": "AWSSDK.AuditManager",
+      "smithySlug": "auditmanager",
+      "smithyServiceShape": "BedrockAssessmentManagerLambda"
+    },
+    {
+      "serviceId": "Auto Scaling",
+      "sdkPackage": "AWSSDK.AutoScaling",
+      "smithySlug": "autoscaling",
+      "smithyServiceShape": "AutoScaling_2011_01_01"
+    },
+    {
+      "serviceId": "Auto Scaling Plans",
+      "sdkPackage": "AWSSDK.AutoScalingPlans",
+      "smithySlug": "autoscaling-plans",
+      "smithyServiceShape": "AnyScaleScalingPlannerFrontendService"
+    },
+    {
+      "serviceId": "BCM Dashboards",
+      "sdkPackage": "AWSSDK.BCMDashboards",
+      "smithySlug": "bcm-dashboards",
+      "smithyServiceShape": "AWSBCMDashboardsService"
+    },
+    {
+      "serviceId": "BCM Data Exports",
+      "sdkPackage": "AWSSDK.BCMDataExports",
+      "smithySlug": "bcm-data-exports",
+      "smithyServiceShape": "AWSBillingAndCostManagementDataExports"
+    },
+    {
+      "serviceId": "BCM Pricing Calculator",
+      "sdkPackage": "AWSSDK.BCMPricingCalculator",
+      "smithySlug": "bcm-pricing-calculator",
+      "smithyServiceShape": "AWSBCMPricingCalculator"
+    },
+    {
+      "serviceId": "BCM Recommended Actions",
+      "sdkPackage": "AWSSDK.BCMRecommendedActions",
+      "smithySlug": "bcm-recommended-actions",
+      "smithyServiceShape": "AWSBillingAndCostManagementRecommendedActions"
+    },
+    {
+      "serviceId": "Backup",
+      "sdkPackage": "AWSSDK.Backup",
+      "smithySlug": "backup",
+      "smithyServiceShape": "CryoControllerUserManager"
+    },
+    {
+      "serviceId": "Backup External",
+      "sdkPackage": "AWSSDK.BackupExternal",
+      "smithySlug": "backup-external",
+      "smithyServiceShape": "BackupExternal"
+    },
+    {
+      "serviceId": "Backup Gateway",
+      "sdkPackage": "AWSSDK.BackupGateway",
+      "smithySlug": "backup-gateway",
+      "smithyServiceShape": "BackupOnPremises_v20210101"
+    },
+    {
+      "serviceId": "BackupSearch",
+      "sdkPackage": "AWSSDK.BackupSearch",
+      "smithySlug": "backupsearch",
+      "smithyServiceShape": "CryoBackupSearchService"
+    },
+    {
+      "serviceId": "Batch",
+      "sdkPackage": "AWSSDK.Batch",
+      "smithySlug": "batch",
+      "smithyServiceShape": "AWSBatchV20160810"
+    },
+    {
+      "serviceId": "Bedrock",
+      "sdkPackage": "AWSSDK.Bedrock",
+      "smithySlug": "bedrock",
+      "smithyServiceShape": "AmazonBedrockControlPlaneService"
+    },
+    {
+      "serviceId": "Bedrock Agent",
+      "sdkPackage": "AWSSDK.BedrockAgent",
+      "smithySlug": "bedrock-agent",
+      "smithyServiceShape": "AmazonBedrockAgentBuildTimeLambda"
+    },
+    {
+      "serviceId": "Bedrock Agent Runtime",
+      "sdkPackage": "AWSSDK.BedrockAgentRuntime",
+      "smithySlug": "bedrock-agent-runtime",
+      "smithyServiceShape": "AmazonBedrockAgentRunTimeService"
+    },
+    {
+      "serviceId": "Bedrock AgentCore",
+      "sdkPackage": "AWSSDK.BedrockAgentCore",
+      "smithySlug": "bedrock-agentcore",
+      "smithyServiceShape": "AmazonBedrockAgentCore"
+    },
+    {
+      "serviceId": "Bedrock AgentCore Control",
+      "sdkPackage": "AWSSDK.BedrockAgentCoreControl",
+      "smithySlug": "bedrock-agentcore-control",
+      "smithyServiceShape": "AmazonBedrockAgentCoreControl"
+    },
+    {
+      "serviceId": "Bedrock Data Automation",
+      "sdkPackage": "AWSSDK.BedrockDataAutomation",
+      "smithySlug": "bedrock-data-automation",
+      "smithyServiceShape": "AmazonBedrockKeystoneBuildTimeService"
+    },
+    {
+      "serviceId": "Bedrock Data Automation Runtime",
+      "sdkPackage": "AWSSDK.BedrockDataAutomationRuntime",
+      "smithySlug": "bedrock-data-automation-runtime",
+      "smithyServiceShape": "AmazonBedrockKeystoneRuntimeService"
+    },
+    {
+      "serviceId": "Bedrock Runtime",
+      "sdkPackage": "AWSSDK.BedrockRuntime",
+      "smithySlug": "bedrock-runtime",
+      "smithyServiceShape": "AmazonBedrockFrontendService"
+    },
+    {
+      "serviceId": "Billing",
+      "sdkPackage": "AWSSDK.Billing",
+      "smithySlug": "billing",
+      "smithyServiceShape": "AWSBilling"
+    },
+    {
+      "serviceId": "Braket",
+      "sdkPackage": "AWSSDK.Braket",
+      "smithySlug": "braket",
+      "smithyServiceShape": "Braket"
+    },
+    {
+      "serviceId": "Budgets",
+      "sdkPackage": "AWSSDK.Budgets",
+      "smithySlug": "budgets",
+      "smithyServiceShape": "AWSBudgetServiceGateway"
+    },
+    {
+      "serviceId": "Chime",
+      "sdkPackage": "AWSSDK.Chime",
+      "smithySlug": "chime",
+      "smithyServiceShape": "UCBuzzConsoleService"
+    },
+    {
+      "serviceId": "Chime SDK Identity",
+      "sdkPackage": "AWSSDK.ChimeSDKIdentity",
+      "smithySlug": "chime-sdk-identity",
+      "smithyServiceShape": "ChimeIdentityService"
+    },
+    {
+      "serviceId": "Chime SDK Media Pipelines",
+      "sdkPackage": "AWSSDK.ChimeSDKMediaPipelines",
+      "smithySlug": "chime-sdk-media-pipelines",
+      "smithyServiceShape": "ChimeSDKMediaPipelinesService"
+    },
+    {
+      "serviceId": "Chime SDK Meetings",
+      "sdkPackage": "AWSSDK.ChimeSDKMeetings",
+      "smithySlug": "chime-sdk-meetings",
+      "smithyServiceShape": "ChimeMeetingsSDKService"
+    },
+    {
+      "serviceId": "Chime SDK Messaging",
+      "sdkPackage": "AWSSDK.ChimeSDKMessaging",
+      "smithySlug": "chime-sdk-messaging",
+      "smithyServiceShape": "ChimeMessagingService"
+    },
+    {
+      "serviceId": "Chime SDK Voice",
+      "sdkPackage": "AWSSDK.ChimeSDKVoice",
+      "smithySlug": "chime-sdk-voice",
+      "smithyServiceShape": "ChimeSDKTelephonyService"
+    },
+    {
+      "serviceId": "CleanRooms",
+      "sdkPackage": "AWSSDK.CleanRooms",
+      "smithySlug": "cleanrooms",
+      "smithyServiceShape": "AWSBastionControlPlaneServiceLambda"
+    },
+    {
+      "serviceId": "CleanRoomsML",
+      "sdkPackage": "AWSSDK.CleanRoomsML",
+      "smithySlug": "cleanroomsml",
+      "smithyServiceShape": "AWSStarkControlService"
+    },
+    {
+      "serviceId": "Cloud9",
+      "sdkPackage": "AWSSDK.Cloud9",
+      "smithySlug": "cloud9",
+      "smithyServiceShape": "AWSCloud9WorkspaceManagementService"
+    },
+    {
+      "serviceId": "CloudControl",
+      "sdkPackage": "AWSSDK.CloudControlApi",
+      "smithySlug": "cloudcontrol",
+      "smithyServiceShape": "CloudApiService"
+    },
+    {
+      "serviceId": "CloudDirectory",
+      "sdkPackage": "AWSSDK.CloudDirectory",
+      "smithySlug": "clouddirectory",
+      "smithyServiceShape": "AmazonCloudDirectory_20170111"
+    },
+    {
+      "serviceId": "CloudExtensions",
+      "sdkPackage": "AWSSDK.CloudExtensions",
+      "smithySlug": "cloudextensions",
+      "smithyServiceShape": "ControlPlane"
+    },
+    {
+      "serviceId": "CloudFormation",
+      "sdkPackage": "AWSSDK.CloudFormation",
+      "smithySlug": "cloudformation",
+      "smithyServiceShape": "CloudFormation"
+    },
+    {
+      "serviceId": "CloudFront",
+      "sdkPackage": "AWSSDK.CloudFront",
+      "smithySlug": "cloudfront",
+      "smithyServiceShape": "Cloudfront2020_05_31"
+    },
+    {
+      "serviceId": "CloudFront KeyValueStore",
+      "sdkPackage": "AWSSDK.CloudFrontKeyValueStore",
+      "smithySlug": "cloudfront-keyvaluestore",
+      "smithyServiceShape": "CloudFrontKeyValueStore"
+    },
+    {
+      "serviceId": "CloudHSM",
+      "sdkPackage": "AWSSDK.CloudHSM",
+      "smithySlug": "cloudhsm",
+      "smithyServiceShape": "CloudHsmFrontendService"
+    },
+    {
+      "serviceId": "CloudHSM V2",
+      "sdkPackage": "AWSSDK.CloudHSMV2",
+      "smithySlug": "cloudhsmv2",
+      "smithyServiceShape": "BaldrApiService"
+    },
+    {
+      "serviceId": "CloudSearch",
+      "sdkPackage": "AWSSDK.CloudSearch",
+      "smithySlug": "cloudsearch",
+      "smithyServiceShape": "A9SearchCloudConfigService2013"
+    },
+    {
+      "serviceId": "CloudSearch Domain",
+      "sdkPackage": "AWSSDK.CloudSearchDomain",
+      "smithySlug": "cloudsearchdomain",
+      "smithyServiceShape": "AmazonCloudSearch2013"
+    },
+    {
+      "serviceId": "CloudTrail",
+      "sdkPackage": "AWSSDK.CloudTrail",
+      "smithySlug": "cloudtrail",
+      "smithyServiceShape": "CloudTrail_20131101"
+    },
+    {
+      "serviceId": "CloudTrail Data",
+      "sdkPackage": "AWSSDK.CloudTrailData",
+      "smithySlug": "cloudtrail-data",
+      "smithyServiceShape": "CloudTrailDataService"
+    },
+    {
+      "serviceId": "CloudWatch",
+      "sdkPackage": "AWSSDK.CloudWatch",
+      "smithySlug": "monitoring",
+      "smithyServiceShape": "GraniteServiceVersion20100801"
+    },
+    {
+      "serviceId": "CloudWatch Events",
+      "sdkPackage": "AWSSDK.CloudWatchEvents",
+      "smithySlug": "events",
+      "smithyServiceShape": "AWSEvents"
+    },
+    {
+      "serviceId": "CloudWatch Logs",
+      "sdkPackage": "AWSSDK.CloudWatchLogs",
+      "smithySlug": "logs",
+      "smithyServiceShape": "Logs_20140328"
+    },
+    {
+      "serviceId": "CloudWatchOmni",
+      "sdkPackage": "AWSSDK.CloudWatchOmni",
+      "smithySlug": "cloudwatchomni",
+      "smithyServiceShape": "CloudWatchOmniFrontend"
+    },
+    {
+      "serviceId": "CodeBuild",
+      "sdkPackage": "AWSSDK.CodeBuild",
+      "smithySlug": "codebuild",
+      "smithyServiceShape": "CodeBuild_20161006"
+    },
+    {
+      "serviceId": "CodeCatalyst",
+      "sdkPackage": "AWSSDK.CodeCatalyst",
+      "smithySlug": "codecatalyst",
+      "smithyServiceShape": "CodeCatalyst"
+    },
+    {
+      "serviceId": "CodeCommit",
+      "sdkPackage": "AWSSDK.CodeCommit",
+      "smithySlug": "codecommit",
+      "smithyServiceShape": "CodeCommit_20150413"
+    },
+    {
+      "serviceId": "CodeConnections",
+      "sdkPackage": "AWSSDK.CodeConnections",
+      "smithySlug": "codeconnections",
+      "smithyServiceShape": "CodeConnections_20231201"
+    },
+    {
+      "serviceId": "CodeDeploy",
+      "sdkPackage": "AWSSDK.CodeDeploy",
+      "smithySlug": "codedeploy",
+      "smithyServiceShape": "CodeDeploy_20141006"
+    },
+    {
+      "serviceId": "CodeGuru Reviewer",
+      "sdkPackage": "AWSSDK.CodeGuruReviewer",
+      "smithySlug": "codeguru-reviewer",
+      "smithyServiceShape": "AWSGuruFrontendService"
+    },
+    {
+      "serviceId": "CodeGuru Security",
+      "sdkPackage": "AWSSDK.CodeGuruSecurity",
+      "smithySlug": "codeguru-security",
+      "smithyServiceShape": "AwsCodeGuruSecurity"
+    },
+    {
+      "serviceId": "CodeGuruProfiler",
+      "sdkPackage": "AWSSDK.CodeGuruProfiler",
+      "smithySlug": "codeguruprofiler",
+      "smithyServiceShape": "CodeGuruProfiler"
+    },
+    {
+      "serviceId": "CodePipeline",
+      "sdkPackage": "AWSSDK.CodePipeline",
+      "smithySlug": "codepipeline",
+      "smithyServiceShape": "CodePipeline_20150709"
+    },
+    {
+      "serviceId": "CodeStar connections",
+      "sdkPackage": "AWSSDK.CodeStarconnections",
+      "smithySlug": "codestar-connections",
+      "smithyServiceShape": "CodeStar_connections_20191201"
+    },
+    {
+      "serviceId": "Cognito Identity",
+      "sdkPackage": "AWSSDK.CognitoIdentity",
+      "smithySlug": "cognito-identity",
+      "smithyServiceShape": "AWSCognitoIdentityService"
+    },
+    {
+      "serviceId": "Cognito Identity Provider",
+      "sdkPackage": "AWSSDK.CognitoIdentityProvider",
+      "smithySlug": "cognito-idp",
+      "smithyServiceShape": "AWSCognitoIdentityProviderService"
+    },
+    {
+      "serviceId": "Cognito Sync",
+      "sdkPackage": "AWSSDK.CognitoSync",
+      "smithySlug": "cognito-sync",
+      "smithyServiceShape": "AWSCognitoSyncService"
+    },
+    {
+      "serviceId": "Comprehend",
+      "sdkPackage": "AWSSDK.Comprehend",
+      "smithySlug": "comprehend",
+      "smithyServiceShape": "Comprehend_20171127"
+    },
+    {
+      "serviceId": "ComprehendMedical",
+      "sdkPackage": "AWSSDK.ComprehendMedical",
+      "smithySlug": "comprehendmedical",
+      "smithyServiceShape": "ComprehendMedical_20181030"
+    },
+    {
+      "serviceId": "Compute Optimizer",
+      "sdkPackage": "AWSSDK.ComputeOptimizer",
+      "smithySlug": "compute-optimizer",
+      "smithyServiceShape": "ComputeOptimizerService"
+    },
+    {
+      "serviceId": "Compute Optimizer Automation",
+      "sdkPackage": "AWSSDK.ComputeOptimizerAutomation",
+      "smithySlug": "compute-optimizer-automation",
+      "smithyServiceShape": "ComputeOptimizerAutomationService"
+    },
+    {
+      "serviceId": "Config Service",
+      "sdkPackage": "AWSSDK.ConfigService",
+      "smithySlug": "config",
+      "smithyServiceShape": "StarlingDoveService"
+    },
+    {
+      "serviceId": "Connect",
+      "sdkPackage": "AWSSDK.Connect",
+      "smithySlug": "connect",
+      "smithyServiceShape": "AmazonConnectService"
+    },
+    {
+      "serviceId": "Connect Contact Lens",
+      "sdkPackage": "AWSSDK.ConnectContactLens",
+      "smithySlug": "connect-contact-lens",
+      "smithyServiceShape": "AmazonConnectContactLens"
+    },
+    {
+      "serviceId": "ConnectCampaigns",
+      "sdkPackage": "AWSSDK.ConnectCampaignService",
+      "smithySlug": "connectcampaigns",
+      "smithyServiceShape": "AmazonConnectCampaignService"
+    },
+    {
+      "serviceId": "ConnectCampaignsV2",
+      "sdkPackage": "AWSSDK.ConnectCampaignsV2",
+      "smithySlug": "connectcampaignsv2",
+      "smithyServiceShape": "AmazonConnectCampaignServiceV2"
+    },
+    {
+      "serviceId": "ConnectCases",
+      "sdkPackage": "AWSSDK.ConnectCases",
+      "smithySlug": "connectcases",
+      "smithyServiceShape": "AmazonConnectCases"
+    },
+    {
+      "serviceId": "ConnectHealth",
+      "sdkPackage": "AWSSDK.ConnectHealth",
+      "smithySlug": "connecthealth",
+      "smithyServiceShape": "ConnectHealth"
+    },
+    {
+      "serviceId": "ConnectParticipant",
+      "sdkPackage": "AWSSDK.ConnectParticipant",
+      "smithySlug": "connectparticipant",
+      "smithyServiceShape": "AmazonConnectParticipantServiceLambda"
+    },
+    {
+      "serviceId": "ConnectScheduling",
+      "sdkPackage": "AWSSDK.ConnectScheduling",
+      "smithySlug": "connectscheduling",
+      "smithyServiceShape": "AmazonConnectScheduling"
+    },
+    {
+      "serviceId": "Continuum",
+      "sdkPackage": "AWSSDK.Continuum",
+      "smithySlug": "continuum",
+      "smithyServiceShape": "ContinuumControlPlane"
+    },
+    {
+      "serviceId": "ControlCatalog",
+      "sdkPackage": "AWSSDK.ControlCatalog",
+      "smithySlug": "controlcatalog",
+      "smithyServiceShape": "ControlCatalog"
+    },
+    {
+      "serviceId": "ControlTower",
+      "sdkPackage": "AWSSDK.ControlTower",
+      "smithySlug": "controltower",
+      "smithyServiceShape": "AWSControlTowerApis"
+    },
+    {
+      "serviceId": "Cost Explorer",
+      "sdkPackage": "AWSSDK.CostExplorer",
+      "smithySlug": "ce",
+      "smithyServiceShape": "AWSInsightsIndexService"
+    },
+    {
+      "serviceId": "Cost Optimization Hub",
+      "sdkPackage": "AWSSDK.CostOptimizationHub",
+      "smithySlug": "cost-optimization-hub",
+      "smithyServiceShape": "CostOptimizationHubService"
+    },
+    {
+      "serviceId": "Cost and Usage Report Service",
+      "sdkPackage": "AWSSDK.CostAndUsageReport",
+      "smithySlug": "cur",
+      "smithyServiceShape": "AWSOrigamiServiceGatewayService"
+    },
+    {
+      "serviceId": "CredentialBroker",
+      "sdkPackage": "AWSSDK.CredentialBroker",
+      "smithySlug": "credentialbroker",
+      "smithyServiceShape": "AWSTesseraDataPlane"
+    },
+    {
+      "serviceId": "CredentialBroker Control",
+      "sdkPackage": "AWSSDK.CredentialBrokerControl",
+      "smithySlug": "credentialbroker-control",
+      "smithyServiceShape": "AWSTesseraControlPlane"
+    },
+    {
+      "serviceId": "Customer Profiles",
+      "sdkPackage": "AWSSDK.CustomerProfiles",
+      "smithySlug": "customer-profiles",
+      "smithyServiceShape": "CustomerProfiles_20200815"
+    },
+    {
+      "serviceId": "DAX",
+      "sdkPackage": "AWSSDK.DAX",
+      "smithySlug": "dax",
+      "smithyServiceShape": "AmazonDAXV3"
+    },
+    {
+      "serviceId": "DLM",
+      "sdkPackage": "AWSSDK.DLM",
+      "smithySlug": "dlm",
+      "smithyServiceShape": "dlm_20180112"
+    },
+    {
+      "serviceId": "DSQL",
+      "sdkPackage": "AWSSDK.DSQL",
+      "smithySlug": "dsql",
+      "smithyServiceShape": "DSQL"
+    },
+    {
+      "serviceId": "Data Pipeline",
+      "sdkPackage": "AWSSDK.DataPipeline",
+      "smithySlug": "datapipeline",
+      "smithyServiceShape": "DataPipeline"
+    },
+    {
+      "serviceId": "DataBrew",
+      "sdkPackage": "AWSSDK.GlueDataBrew",
+      "smithySlug": "databrew",
+      "smithyServiceShape": "AWSGlueDataBrew"
+    },
+    {
+      "serviceId": "DataExchange",
+      "sdkPackage": "AWSSDK.DataExchange",
+      "smithySlug": "dataexchange",
+      "smithyServiceShape": "DataExchange"
+    },
+    {
+      "serviceId": "DataSync",
+      "sdkPackage": "AWSSDK.DataSync",
+      "smithySlug": "datasync",
+      "smithyServiceShape": "FmrsService"
+    },
+    {
+      "serviceId": "DataZone",
+      "sdkPackage": "AWSSDK.DataZone",
+      "smithySlug": "datazone",
+      "smithyServiceShape": "DataZone"
+    },
+    {
+      "serviceId": "Database Migration Service",
+      "sdkPackage": "AWSSDK.DatabaseMigrationService",
+      "smithySlug": "dms",
+      "smithyServiceShape": "AmazonDMSv20160101"
+    },
+    {
+      "serviceId": "Detective",
+      "sdkPackage": "AWSSDK.Detective",
+      "smithySlug": "detective",
+      "smithyServiceShape": "AmazonDetective"
+    },
+    {
+      "serviceId": "DevOps Agent",
+      "sdkPackage": "AWSSDK.DevOpsAgent",
+      "smithySlug": "devops-agent",
+      "smithyServiceShape": "DevOpsAgent"
+    },
+    {
+      "serviceId": "DevOps Guru",
+      "sdkPackage": "AWSSDK.DevOpsGuru",
+      "smithySlug": "devops-guru",
+      "smithyServiceShape": "CapstoneControlPlaneService"
+    },
+    {
+      "serviceId": "Device Farm",
+      "sdkPackage": "AWSSDK.DeviceFarm",
+      "smithySlug": "devicefarm",
+      "smithyServiceShape": "DeviceFarm_20150623"
+    },
+    {
+      "serviceId": "Direct Connect",
+      "sdkPackage": "AWSSDK.DirectConnect",
+      "smithySlug": "directconnect",
+      "smithyServiceShape": "OvertureService"
+    },
+    {
+      "serviceId": "Directory Service",
+      "sdkPackage": "AWSSDK.DirectoryService",
+      "smithySlug": "ds",
+      "smithyServiceShape": "DirectoryService_20150416"
+    },
+    {
+      "serviceId": "Directory Service Data",
+      "sdkPackage": "AWSSDK.DirectoryServiceData",
+      "smithySlug": "directory-service-data",
+      "smithyServiceShape": "DirectoryServiceData"
+    },
+    {
+      "serviceId": "DocDB",
+      "sdkPackage": "AWSSDK.DocDB",
+      "smithySlug": "docdb",
+      "smithyServiceShape": "AmazonRDSv19"
+    },
+    {
+      "serviceId": "DocDB Elastic",
+      "sdkPackage": "AWSSDK.DocDBElastic",
+      "smithySlug": "docdb-elastic",
+      "smithyServiceShape": "ChimeraDbLionfishServiceLambda"
+    },
+    {
+      "serviceId": "DynamoDB",
+      "sdkPackage": "AWSSDK.DynamoDBv2",
+      "smithySlug": "dynamodb",
+      "smithyServiceShape": "DynamoDB_20120810"
+    },
+    {
+      "serviceId": "DynamoDB Streams",
+      "sdkPackage": "AWSSDK.DynamoDBStreams",
+      "smithySlug": "streams.dynamodb",
+      "smithyServiceShape": "DynamoDBStreams_20120810"
+    },
+    {
+      "serviceId": "EBS",
+      "sdkPackage": "AWSSDK.EBS",
+      "smithySlug": "ebs",
+      "smithyServiceShape": "Ebs"
+    },
+    {
+      "serviceId": "EC2",
+      "sdkPackage": "AWSSDK.EC2",
+      "smithySlug": "ec2",
+      "smithyServiceShape": "AmazonEC2"
+    },
+    {
+      "serviceId": "EC2 Instance Connect",
+      "sdkPackage": "AWSSDK.EC2InstanceConnect",
+      "smithySlug": "ec2-instance-connect",
+      "smithyServiceShape": "AWSEC2InstanceConnectService"
+    },
+    {
+      "serviceId": "ECR",
+      "sdkPackage": "AWSSDK.ECR",
+      "smithySlug": "ecr",
+      "smithyServiceShape": "AmazonEC2ContainerRegistry_V20150921"
+    },
+    {
+      "serviceId": "ECR PUBLIC",
+      "sdkPackage": "AWSSDK.ECRPublic",
+      "smithySlug": "ecr-public",
+      "smithyServiceShape": "SpencerFrontendService"
+    },
+    {
+      "serviceId": "ECS",
+      "sdkPackage": "AWSSDK.ECS",
+      "smithySlug": "ecs",
+      "smithyServiceShape": "AmazonEC2ContainerServiceV20141113"
+    },
+    {
+      "serviceId": "EFS",
+      "sdkPackage": "AWSSDK.ElasticFileSystem",
+      "smithySlug": "elasticfilesystem",
+      "smithyServiceShape": "MagnolioAPIService_v20150201"
+    },
+    {
+      "serviceId": "EKS",
+      "sdkPackage": "AWSSDK.EKS",
+      "smithySlug": "eks",
+      "smithyServiceShape": "AWSWesleyFrontend"
+    },
+    {
+      "serviceId": "EKS Auth",
+      "sdkPackage": "AWSSDK.EKSAuth",
+      "smithySlug": "eks-auth",
+      "smithyServiceShape": "EKSAuthFrontend"
+    },
+    {
+      "serviceId": "ELB Proxy",
+      "sdkPackage": "AWSSDK.ELBProxy",
+      "smithySlug": "elb-proxy",
+      "smithyServiceShape": "ELBProxy"
+    },
+    {
+      "serviceId": "EMR",
+      "sdkPackage": "AWSSDK.ElasticMapReduce",
+      "smithySlug": "elasticmapreduce",
+      "smithyServiceShape": "ElasticMapReduce"
+    },
+    {
+      "serviceId": "EMR Serverless",
+      "sdkPackage": "AWSSDK.EMRServerless",
+      "smithySlug": "emr-serverless",
+      "smithyServiceShape": "AwsToledoWebService"
+    },
+    {
+      "serviceId": "EMR containers",
+      "sdkPackage": "AWSSDK.EMRContainers",
+      "smithySlug": "emr-containers",
+      "smithyServiceShape": "AwsChicagoWebService"
+    },
+    {
+      "serviceId": "ElastiCache",
+      "sdkPackage": "AWSSDK.ElastiCache",
+      "smithySlug": "elasticache",
+      "smithyServiceShape": "AmazonElastiCacheV9"
+    },
+    {
+      "serviceId": "Elastic Beanstalk",
+      "sdkPackage": "AWSSDK.ElasticBeanstalk",
+      "smithySlug": "elasticbeanstalk",
+      "smithyServiceShape": "AWSElasticBeanstalkService"
+    },
+    {
+      "serviceId": "Elastic Load Balancing",
+      "sdkPackage": "AWSSDK.ElasticLoadBalancing",
+      "smithySlug": "elasticloadbalancing",
+      "smithyServiceShape": "ElasticLoadBalancing_v7"
+    },
+    {
+      "serviceId": "Elastic Load Balancing v2",
+      "sdkPackage": "AWSSDK.ElasticLoadBalancingV2",
+      "smithySlug": "elasticloadbalancingv2",
+      "smithyServiceShape": "ElasticLoadBalancing_v10"
+    },
+    {
+      "serviceId": "Elasticsearch Service",
+      "sdkPackage": "AWSSDK.Elasticsearch",
+      "smithySlug": "es",
+      "smithyServiceShape": "AmazonElasticsearchService2015"
+    },
+    {
+      "serviceId": "ElementalInference",
+      "sdkPackage": "AWSSDK.ElementalInference",
+      "smithySlug": "elementalinference",
+      "smithyServiceShape": "ElementalInference"
+    },
+    {
+      "serviceId": "EndUserMessaging",
+      "sdkPackage": "AWSSDK.EndUserMessaging",
+      "smithySlug": "endusermessaging",
+      "smithyServiceShape": "EndUserMessaging"
+    },
+    {
+      "serviceId": "EntityResolution",
+      "sdkPackage": "AWSSDK.EntityResolution",
+      "smithySlug": "entityresolution",
+      "smithyServiceShape": "AWSVeniceService"
+    },
+    {
+      "serviceId": "EventBridge",
+      "sdkPackage": "AWSSDK.EventBridge",
+      "smithySlug": "eventbridge",
+      "smithyServiceShape": "AWSEvents"
+    },
+    {
+      "serviceId": "EventBridgeV2",
+      "sdkPackage": "AWSSDK.EventBridgeV2",
+      "smithySlug": "eventbridgev2",
+      "smithyServiceShape": "AWSEventsV2"
+    },
+    {
+      "serviceId": "FMS",
+      "sdkPackage": "AWSSDK.FMS",
+      "smithySlug": "fms",
+      "smithyServiceShape": "AWSFMS_20180101"
+    },
+    {
+      "serviceId": "FSx",
+      "sdkPackage": "AWSSDK.FSx",
+      "smithySlug": "fsx",
+      "smithyServiceShape": "AWSSimbaAPIService_v20180301"
+    },
+    {
+      "serviceId": "Firehose",
+      "sdkPackage": "AWSSDK.KinesisFirehose",
+      "smithySlug": "firehose",
+      "smithyServiceShape": "Firehose_20150804"
+    },
+    {
+      "serviceId": "FraudDetector",
+      "sdkPackage": "AWSSDK.FraudDetector",
+      "smithySlug": "frauddetector",
+      "smithyServiceShape": "AWSHawksNestServiceFacade"
+    },
+    {
+      "serviceId": "FreeTier",
+      "sdkPackage": "AWSSDK.FreeTier",
+      "smithySlug": "freetier",
+      "smithyServiceShape": "AWSFreeTierService"
+    },
+    {
+      "serviceId": "GameLift",
+      "sdkPackage": "AWSSDK.GameLift",
+      "smithySlug": "gamelift",
+      "smithyServiceShape": "GameLift"
+    },
+    {
+      "serviceId": "GameLiftStreams",
+      "sdkPackage": "AWSSDK.GameLiftStreams",
+      "smithySlug": "gameliftstreams",
+      "smithyServiceShape": "GameLiftStreams"
+    },
+    {
+      "serviceId": "Geo Maps",
+      "sdkPackage": "AWSSDK.GeoMaps",
+      "smithySlug": "geo-maps",
+      "smithyServiceShape": "MapsService"
+    },
+    {
+      "serviceId": "Geo Places",
+      "sdkPackage": "AWSSDK.GeoPlaces",
+      "smithySlug": "geo-places",
+      "smithyServiceShape": "PlacesService"
+    },
+    {
+      "serviceId": "Geo Routes",
+      "sdkPackage": "AWSSDK.GeoRoutes",
+      "smithySlug": "geo-routes",
+      "smithyServiceShape": "RoutesService"
+    },
+    {
+      "serviceId": "Glacier",
+      "sdkPackage": "AWSSDK.Glacier",
+      "smithySlug": "glacier",
+      "smithyServiceShape": "Glacier"
+    },
+    {
+      "serviceId": "Global Accelerator",
+      "sdkPackage": "AWSSDK.GlobalAccelerator",
+      "smithySlug": "globalaccelerator",
+      "smithyServiceShape": "GlobalAccelerator_V20180706"
+    },
+    {
+      "serviceId": "Glue",
+      "sdkPackage": "AWSSDK.Glue",
+      "smithySlug": "glue",
+      "smithyServiceShape": "AWSGlue"
+    },
+    {
+      "serviceId": "Greengrass",
+      "sdkPackage": "AWSSDK.Greengrass",
+      "smithySlug": "greengrass",
+      "smithyServiceShape": "Greengrass"
+    },
+    {
+      "serviceId": "GreengrassV2",
+      "sdkPackage": "AWSSDK.GreengrassV2",
+      "smithySlug": "greengrassv2",
+      "smithyServiceShape": "GreengrassV2"
+    },
+    {
+      "serviceId": "GroundStation",
+      "sdkPackage": "AWSSDK.GroundStation",
+      "smithySlug": "groundstation",
+      "smithyServiceShape": "GroundStation"
+    },
+    {
+      "serviceId": "GuardDuty",
+      "sdkPackage": "AWSSDK.GuardDuty",
+      "smithySlug": "guardduty",
+      "smithyServiceShape": "GuardDutyAPIService"
+    },
+    {
+      "serviceId": "Health",
+      "sdkPackage": "AWSSDK.AWSHealth",
+      "smithySlug": "health",
+      "smithyServiceShape": "AWSHealth_20160804"
+    },
+    {
+      "serviceId": "HealthLake",
+      "sdkPackage": "AWSSDK.HealthLake",
+      "smithySlug": "healthlake",
+      "smithyServiceShape": "HealthLake"
+    },
+    {
+      "serviceId": "IAM",
+      "sdkPackage": "AWSSDK.IdentityManagement",
+      "smithySlug": "iam",
+      "smithyServiceShape": "AWSIdentityManagementV20100508"
+    },
+    {
+      "serviceId": "IAM Toolbox",
+      "sdkPackage": "AWSSDK.IAMToolbox",
+      "smithySlug": "iam-toolbox",
+      "smithyServiceShape": "AuthRequestService"
+    },
+    {
+      "serviceId": "IVS RealTime",
+      "sdkPackage": "AWSSDK.IVSRealTime",
+      "smithySlug": "ivs-realtime",
+      "smithyServiceShape": "AmazonInteractiveVideoServiceRealTime"
+    },
+    {
+      "serviceId": "Inspector",
+      "sdkPackage": "AWSSDK.Inspector",
+      "smithySlug": "inspector",
+      "smithyServiceShape": "InspectorService"
+    },
+    {
+      "serviceId": "Inspector Scan",
+      "sdkPackage": "AWSSDK.InspectorScan",
+      "smithySlug": "inspector-scan",
+      "smithyServiceShape": "InspectorScan"
+    },
+    {
+      "serviceId": "Inspector2",
+      "sdkPackage": "AWSSDK.Inspector2",
+      "smithySlug": "inspector2",
+      "smithyServiceShape": "Inspector2"
+    },
+    {
+      "serviceId": "Interconnect",
+      "sdkPackage": "AWSSDK.Interconnect",
+      "smithySlug": "interconnect",
+      "smithyServiceShape": "Interconnect"
+    },
+    {
+      "serviceId": "InternetMonitor",
+      "sdkPackage": "AWSSDK.InternetMonitor",
+      "smithySlug": "internetmonitor",
+      "smithyServiceShape": "InternetMonitor20210603"
+    },
+    {
+      "serviceId": "Invoicing",
+      "sdkPackage": "AWSSDK.Invoicing",
+      "smithySlug": "invoicing",
+      "smithyServiceShape": "Invoicing"
+    },
+    {
+      "serviceId": "IoT",
+      "sdkPackage": "AWSSDK.IoT",
+      "smithySlug": "iot",
+      "smithyServiceShape": "AWSIotService"
+    },
+    {
+      "serviceId": "IoT Data Plane",
+      "sdkPackage": "AWSSDK.IotData",
+      "smithySlug": "iot-data",
+      "smithyServiceShape": "IotMoonrakerService"
+    },
+    {
+      "serviceId": "IoT Jobs Data Plane",
+      "sdkPackage": "AWSSDK.IoTJobsDataPlane",
+      "smithySlug": "iot-jobs-data",
+      "smithyServiceShape": "IotLaserThingJobManagerExternalService"
+    },
+    {
+      "serviceId": "IoT Managed Integrations",
+      "sdkPackage": "AWSSDK.IoTManagedIntegrations",
+      "smithySlug": "iot-managed-integrations",
+      "smithyServiceShape": "IotManagedIntegrations"
+    },
+    {
+      "serviceId": "IoT Wireless",
+      "sdkPackage": "AWSSDK.IoTWireless",
+      "smithySlug": "iotwireless",
+      "smithyServiceShape": "iotwireless"
+    },
+    {
+      "serviceId": "IoTFleetWise",
+      "sdkPackage": "AWSSDK.IoTFleetWise",
+      "smithySlug": "iotfleetwise",
+      "smithyServiceShape": "IoTAutobahnControlPlane"
+    },
+    {
+      "serviceId": "IoTSecureTunneling",
+      "sdkPackage": "AWSSDK.IoTSecureTunneling",
+      "smithySlug": "iotsecuretunneling",
+      "smithyServiceShape": "IoTSecuredTunneling"
+    },
+    {
+      "serviceId": "IoTSiteWise",
+      "sdkPackage": "AWSSDK.IoTSiteWise",
+      "smithySlug": "iotsitewise",
+      "smithyServiceShape": "AWSIoTSiteWise"
+    },
+    {
+      "serviceId": "IoTThingsGraph",
+      "sdkPackage": "AWSSDK.IoTThingsGraph",
+      "smithySlug": "iotthingsgraph",
+      "smithyServiceShape": "IotThingsGraphFrontEndService"
+    },
+    {
+      "serviceId": "IoTTwinMaker",
+      "sdkPackage": "AWSSDK.IoTTwinMaker",
+      "smithySlug": "iottwinmaker",
+      "smithyServiceShape": "AWSIoTTwinMaker"
+    },
+    {
+      "serviceId": "IotDeviceAdvisor",
+      "sdkPackage": "AWSSDK.IoTDeviceAdvisor",
+      "smithySlug": "iotdeviceadvisor",
+      "smithyServiceShape": "IotSenateService"
+    },
+    {
+      "serviceId": "KMS",
+      "sdkPackage": "AWSSDK.KeyManagementService",
+      "smithySlug": "kms",
+      "smithyServiceShape": "TrentService"
+    },
+    {
+      "serviceId": "Kafka",
+      "sdkPackage": "AWSSDK.Kafka",
+      "smithySlug": "kafka",
+      "smithyServiceShape": "Kafka"
+    },
+    {
+      "serviceId": "KafkaConnect",
+      "sdkPackage": "AWSSDK.KafkaConnect",
+      "smithySlug": "kafkaconnect",
+      "smithyServiceShape": "KafkaConnect"
+    },
+    {
+      "serviceId": "Kendra Ranking",
+      "sdkPackage": "AWSSDK.KendraRanking",
+      "smithySlug": "kendra-ranking",
+      "smithyServiceShape": "AWSKendraRerankingFrontendService"
+    },
+    {
+      "serviceId": "Keyspaces",
+      "sdkPackage": "AWSSDK.Keyspaces",
+      "smithySlug": "keyspaces",
+      "smithyServiceShape": "KeyspacesService"
+    },
+    {
+      "serviceId": "KeyspacesStreams",
+      "sdkPackage": "AWSSDK.KeyspacesStreams",
+      "smithySlug": "keyspacesstreams",
+      "smithyServiceShape": "KeyspacesStreams"
+    },
+    {
+      "serviceId": "Kinesis",
+      "sdkPackage": "AWSSDK.Kinesis",
+      "smithySlug": "kinesis",
+      "smithyServiceShape": "Kinesis_20131202"
+    },
+    {
+      "serviceId": "Kinesis Analytics",
+      "sdkPackage": "AWSSDK.KinesisAnalytics",
+      "smithySlug": "kinesisanalytics",
+      "smithyServiceShape": "KinesisAnalytics_20150814"
+    },
+    {
+      "serviceId": "Kinesis Analytics V2",
+      "sdkPackage": "AWSSDK.KinesisAnalyticsV2",
+      "smithySlug": "kinesisanalyticsv2",
+      "smithyServiceShape": "KinesisAnalytics_20180523"
+    },
+    {
+      "serviceId": "Kinesis Video",
+      "sdkPackage": "AWSSDK.KinesisVideo",
+      "smithySlug": "kinesisvideo",
+      "smithyServiceShape": "KinesisVideo_20170930"
+    },
+    {
+      "serviceId": "Kinesis Video Archived Media",
+      "sdkPackage": "AWSSDK.KinesisVideoArchivedMedia",
+      "smithySlug": "kinesis-video-archived-media",
+      "smithyServiceShape": "AWSAcuityReader"
+    },
+    {
+      "serviceId": "Kinesis Video Media",
+      "sdkPackage": "AWSSDK.KinesisVideoMedia",
+      "smithySlug": "kinesis-video-media",
+      "smithyServiceShape": "AWSAcuityInletService"
+    },
+    {
+      "serviceId": "Kinesis Video Signaling",
+      "sdkPackage": "AWSSDK.KinesisVideoSignalingChannels",
+      "smithySlug": "kinesis-video-signaling",
+      "smithyServiceShape": "AWSAcuitySignalingService"
+    },
+    {
+      "serviceId": "Kinesis Video WebRTC Storage",
+      "sdkPackage": "AWSSDK.KinesisVideoWebRTCStorage",
+      "smithySlug": "kinesis-video-webrtc-storage",
+      "smithyServiceShape": "AWSAcuityRoutingServiceLambda"
+    },
+    {
+      "serviceId": "LakeFormation",
+      "sdkPackage": "AWSSDK.LakeFormation",
+      "smithySlug": "lakeformation",
+      "smithyServiceShape": "AWSLakeFormation"
+    },
+    {
+      "serviceId": "Lambda",
+      "sdkPackage": "AWSSDK.Lambda",
+      "smithySlug": "lambda",
+      "smithyServiceShape": "AWSGirApiService"
+    },
+    {
+      "serviceId": "Lambda Core",
+      "sdkPackage": "AWSSDK.LambdaCore",
+      "smithySlug": "lambda-core",
+      "smithyServiceShape": "LambdaCoreApiService"
+    },
+    {
+      "serviceId": "Lambda Microvms",
+      "sdkPackage": "AWSSDK.LambdaMicrovms",
+      "smithySlug": "lambda-microvms",
+      "smithyServiceShape": "LambdaMicrovms"
+    },
+    {
+      "serviceId": "Lambda Web",
+      "sdkPackage": "AWSSDK.LambdaWeb",
+      "smithySlug": "lambda-web",
+      "smithyServiceShape": "LambdaWeb"
+    },
+    {
+      "serviceId": "Launch Wizard",
+      "sdkPackage": "AWSSDK.LaunchWizard",
+      "smithySlug": "launch-wizard",
+      "smithyServiceShape": "LaunchWizard"
+    },
+    {
+      "serviceId": "Lex Model Building Service",
+      "sdkPackage": "AWSSDK.LexModelBuildingService",
+      "smithySlug": "lex-models",
+      "smithyServiceShape": "AWSDeepSenseModelBuildingService"
+    },
+    {
+      "serviceId": "Lex Models V2",
+      "sdkPackage": "AWSSDK.LexModelsV2",
+      "smithySlug": "models.lex.v2",
+      "smithyServiceShape": "LexModelBuildingServiceV2"
+    },
+    {
+      "serviceId": "Lex Runtime Service",
+      "sdkPackage": "AWSSDK.Lex",
+      "smithySlug": "runtime.lex",
+      "smithyServiceShape": "AWSDeepSenseRunTimeService"
+    },
+    {
+      "serviceId": "Lex Runtime V2",
+      "sdkPackage": "AWSSDK.LexRuntimeV2",
+      "smithySlug": "runtime.lex.v2",
+      "smithyServiceShape": "AWSDeepSenseRunTimeServiceApi2_0"
+    },
+    {
+      "serviceId": "License Manager",
+      "sdkPackage": "AWSSDK.LicenseManager",
+      "smithySlug": "license-manager",
+      "smithyServiceShape": "AWSLicenseManager"
+    },
+    {
+      "serviceId": "License Manager Linux Subscriptions",
+      "sdkPackage": "AWSSDK.LicenseManagerLinuxSubscriptions",
+      "smithySlug": "license-manager-linux-subscriptions",
+      "smithyServiceShape": "LicenseManagerLinuxSubscriptions"
+    },
+    {
+      "serviceId": "License Manager User Subscriptions",
+      "sdkPackage": "AWSSDK.LicenseManagerUserSubscriptions",
+      "smithySlug": "license-manager-user-subscriptions",
+      "smithyServiceShape": "LicenseManagerUserSubscriptions"
+    },
+    {
+      "serviceId": "Lightsail",
+      "sdkPackage": "AWSSDK.Lightsail",
+      "smithySlug": "lightsail",
+      "smithyServiceShape": "Lightsail_20161128"
+    },
+    {
+      "serviceId": "Location",
+      "sdkPackage": "AWSSDK.LocationService",
+      "smithySlug": "location",
+      "smithyServiceShape": "LocationService"
+    },
+    {
+      "serviceId": "LookoutEquipment",
+      "sdkPackage": "AWSSDK.LookoutEquipment",
+      "smithySlug": "lookoutequipment",
+      "smithyServiceShape": "AWSLookoutEquipmentFrontendService"
+    },
+    {
+      "serviceId": "MPA",
+      "sdkPackage": "AWSSDK.MPA",
+      "smithySlug": "mpa",
+      "smithyServiceShape": "AWSFluffyCoreService"
+    },
+    {
+      "serviceId": "MTurk",
+      "sdkPackage": "AWSSDK.MTurk",
+      "smithySlug": "mturk-requester",
+      "smithyServiceShape": "MTurkRequesterServiceV20170117"
+    },
+    {
+      "serviceId": "MWAA",
+      "sdkPackage": "AWSSDK.MWAA",
+      "smithySlug": "mwaa",
+      "smithyServiceShape": "AmazonMWAA"
+    },
+    {
+      "serviceId": "MWAA Serverless",
+      "sdkPackage": "AWSSDK.MWAAServerless",
+      "smithySlug": "mwaa-serverless",
+      "smithyServiceShape": "AmazonMWAAServerless"
+    },
+    {
+      "serviceId": "Machine Learning",
+      "sdkPackage": "AWSSDK.MachineLearning",
+      "smithySlug": "machinelearning",
+      "smithyServiceShape": "AmazonML_20141212"
+    },
+    {
+      "serviceId": "Macie2",
+      "sdkPackage": "AWSSDK.Macie2",
+      "smithySlug": "macie2",
+      "smithyServiceShape": "Macie2"
+    },
+    {
+      "serviceId": "MailManager",
+      "sdkPackage": "AWSSDK.MailManager",
+      "smithySlug": "mailmanager",
+      "smithyServiceShape": "MailManagerSvc"
+    },
+    {
+      "serviceId": "ManagedBlockchain",
+      "sdkPackage": "AWSSDK.ManagedBlockchain",
+      "smithySlug": "managedblockchain",
+      "smithyServiceShape": "TaigaWebService"
+    },
+    {
+      "serviceId": "ManagedBlockchain Query",
+      "sdkPackage": "AWSSDK.ManagedBlockchainQuery",
+      "smithySlug": "managedblockchain-query",
+      "smithyServiceShape": "TietonChainQueryService"
+    },
+    {
+      "serviceId": "Marketplace Agreement",
+      "sdkPackage": "AWSSDK.MarketplaceAgreement",
+      "smithySlug": "marketplace-agreement",
+      "smithyServiceShape": "AWSMPCommerceService_v20200301"
+    },
+    {
+      "serviceId": "Marketplace Catalog",
+      "sdkPackage": "AWSSDK.MarketplaceCatalog",
+      "smithySlug": "marketplace-catalog",
+      "smithyServiceShape": "AWSMPSeymour"
+    },
+    {
+      "serviceId": "Marketplace Commerce Analytics",
+      "sdkPackage": "AWSSDK.AWSMarketplaceCommerceAnalytics",
+      "smithySlug": "marketplacecommerceanalytics",
+      "smithyServiceShape": "MarketplaceCommerceAnalytics20150701"
+    },
+    {
+      "serviceId": "Marketplace Deployment",
+      "sdkPackage": "AWSSDK.MarketplaceDeployment",
+      "smithySlug": "marketplace-deployment",
+      "smithyServiceShape": "AWSMPDeploymentParametersService"
+    },
+    {
+      "serviceId": "Marketplace Discovery",
+      "sdkPackage": "AWSSDK.MarketplaceDiscovery",
+      "smithySlug": "marketplace-discovery",
+      "smithyServiceShape": "AWSMarketplaceDiscovery"
+    },
+    {
+      "serviceId": "Marketplace Entitlement Service",
+      "sdkPackage": "AWSSDK.MarketplaceEntitlementService",
+      "smithySlug": "entitlement.marketplace",
+      "smithyServiceShape": "AWSMPEntitlementService"
+    },
+    {
+      "serviceId": "Marketplace Metering",
+      "sdkPackage": "AWSSDK.AWSMarketplaceMetering",
+      "smithySlug": "meteringmarketplace",
+      "smithyServiceShape": "AWSMPMeteringService"
+    },
+    {
+      "serviceId": "Marketplace Reporting",
+      "sdkPackage": "AWSSDK.MarketplaceReporting",
+      "smithySlug": "marketplace-reporting",
+      "smithyServiceShape": "AWSMarketplaceReporting"
+    },
+    {
+      "serviceId": "MediaConnect",
+      "sdkPackage": "AWSSDK.MediaConnect",
+      "smithySlug": "mediaconnect",
+      "smithyServiceShape": "MediaConnect"
+    },
+    {
+      "serviceId": "MediaConvert",
+      "sdkPackage": "AWSSDK.MediaConvert",
+      "smithySlug": "mediaconvert",
+      "smithyServiceShape": "MediaConvert"
+    },
+    {
+      "serviceId": "MediaLive",
+      "sdkPackage": "AWSSDK.MediaLive",
+      "smithySlug": "medialive",
+      "smithyServiceShape": "MediaLive"
+    },
+    {
+      "serviceId": "MediaPackage",
+      "sdkPackage": "AWSSDK.MediaPackage",
+      "smithySlug": "mediapackage",
+      "smithyServiceShape": "MediaPackage"
+    },
+    {
+      "serviceId": "MediaPackage Vod",
+      "sdkPackage": "AWSSDK.MediaPackageVod",
+      "smithySlug": "mediapackage-vod",
+      "smithyServiceShape": "MediaPackageVod"
+    },
+    {
+      "serviceId": "MediaPackageV2",
+      "sdkPackage": "AWSSDK.MediaPackageV2",
+      "smithySlug": "mediapackagev2",
+      "smithyServiceShape": "mediapackagev2"
+    },
+    {
+      "serviceId": "MediaStore",
+      "sdkPackage": "AWSSDK.MediaStore",
+      "smithySlug": "mediastore",
+      "smithyServiceShape": "MediaStore_20170901"
+    },
+    {
+      "serviceId": "MediaStore Data",
+      "sdkPackage": "AWSSDK.MediaStoreData",
+      "smithySlug": "mediastore-data",
+      "smithyServiceShape": "MediaStoreObject_20170901"
+    },
+    {
+      "serviceId": "MediaTailor",
+      "sdkPackage": "AWSSDK.MediaTailor",
+      "smithySlug": "mediatailor",
+      "smithyServiceShape": "MediaTailor"
+    },
+    {
+      "serviceId": "Medical Imaging",
+      "sdkPackage": "AWSSDK.MedicalImaging",
+      "smithySlug": "medical-imaging",
+      "smithyServiceShape": "AHIGatewayService"
+    },
+    {
+      "serviceId": "MemoryDB",
+      "sdkPackage": "AWSSDK.MemoryDB",
+      "smithySlug": "memorydb",
+      "smithyServiceShape": "AmazonMemoryDB"
+    },
+    {
+      "serviceId": "Migration Hub",
+      "sdkPackage": "AWSSDK.MigrationHub",
+      "smithySlug": "AWSMigrationHub",
+      "smithyServiceShape": "AWSMigrationHub"
+    },
+    {
+      "serviceId": "Migration Hub Refactor Spaces",
+      "sdkPackage": "AWSSDK.MigrationHubRefactorSpaces",
+      "smithySlug": "migration-hub-refactor-spaces",
+      "smithyServiceShape": "RefactorSpaces"
+    },
+    {
+      "serviceId": "MigrationHub Config",
+      "sdkPackage": "AWSSDK.MigrationHubConfig",
+      "smithySlug": "migrationhub-config",
+      "smithyServiceShape": "AWSMigrationHubMultiAccountService"
+    },
+    {
+      "serviceId": "MigrationHubOrchestrator",
+      "sdkPackage": "AWSSDK.MigrationHubOrchestrator",
+      "smithySlug": "migrationhuborchestrator",
+      "smithyServiceShape": "AWSMigrationHubOrchestrator"
+    },
+    {
+      "serviceId": "MigrationHubStrategy",
+      "sdkPackage": "AWSSDK.MigrationHubStrategyRecommendations",
+      "smithySlug": "migrationhubstrategy",
+      "smithyServiceShape": "AWSMigrationHubStrategyRecommendation"
+    },
+    {
+      "serviceId": "Neptune",
+      "sdkPackage": "AWSSDK.Neptune",
+      "smithySlug": "neptune",
+      "smithyServiceShape": "AmazonRDSv19"
+    },
+    {
+      "serviceId": "Neptune Graph",
+      "sdkPackage": "AWSSDK.NeptuneGraph",
+      "smithySlug": "neptune-graph",
+      "smithyServiceShape": "AmazonNeptuneGraph"
+    },
+    {
+      "serviceId": "Network Firewall",
+      "sdkPackage": "AWSSDK.NetworkFirewall",
+      "smithySlug": "network-firewall",
+      "smithyServiceShape": "NetworkFirewall_20201112"
+    },
+    {
+      "serviceId": "Network Security Manager",
+      "sdkPackage": "AWSSDK.NetworkSecurityManager",
+      "smithySlug": "network-security-manager",
+      "smithyServiceShape": "PiccoloCustomerAPIService"
+    },
+    {
+      "serviceId": "NetworkFlowMonitor",
+      "sdkPackage": "AWSSDK.NetworkFlowMonitor",
+      "smithySlug": "networkflowmonitor",
+      "smithyServiceShape": "NetworkFlowMonitor"
+    },
+    {
+      "serviceId": "NetworkManager",
+      "sdkPackage": "AWSSDK.NetworkManager",
+      "smithySlug": "networkmanager",
+      "smithyServiceShape": "NetworkManager"
+    },
+    {
+      "serviceId": "NetworkMonitor",
+      "sdkPackage": "AWSSDK.NetworkMonitor",
+      "smithySlug": "networkmonitor",
+      "smithyServiceShape": "NetworkMonitor"
+    },
+    {
+      "serviceId": "Notifications",
+      "sdkPackage": "AWSSDK.Notifications",
+      "smithySlug": "notifications",
+      "smithyServiceShape": "Notifications"
+    },
+    {
+      "serviceId": "NotificationsContacts",
+      "sdkPackage": "AWSSDK.NotificationsContacts",
+      "smithySlug": "notificationscontacts",
+      "smithyServiceShape": "NotificationsContacts"
+    },
+    {
+      "serviceId": "Nova Act",
+      "sdkPackage": "AWSSDK.NovaAct",
+      "smithySlug": "nova-act",
+      "smithyServiceShape": "AmazonNovaAgentsDataPlane"
+    },
+    {
+      "serviceId": "OAM",
+      "sdkPackage": "AWSSDK.OAM",
+      "smithySlug": "oam",
+      "smithyServiceShape": "oamservice"
+    },
+    {
+      "serviceId": "OSIS",
+      "sdkPackage": "AWSSDK.OSIS",
+      "smithySlug": "osis",
+      "smithyServiceShape": "AmazonOpenSearchIngestionService"
+    },
+    {
+      "serviceId": "ObservabilityAdmin",
+      "sdkPackage": "AWSSDK.ObservabilityAdmin",
+      "smithySlug": "observabilityadmin",
+      "smithyServiceShape": "ObservabilityAdmin"
+    },
+    {
+      "serviceId": "Omics",
+      "sdkPackage": "AWSSDK.Omics",
+      "smithySlug": "omics",
+      "smithyServiceShape": "Omics"
+    },
+    {
+      "serviceId": "OpenSearch",
+      "sdkPackage": "AWSSDK.OpenSearchService",
+      "smithySlug": "opensearch",
+      "smithyServiceShape": "AmazonOpenSearchService"
+    },
+    {
+      "serviceId": "OpenSearchMemory",
+      "sdkPackage": "AWSSDK.OpenSearchMemory",
+      "smithySlug": "opensearchmemory",
+      "smithyServiceShape": "OpenSearchMemory"
+    },
+    {
+      "serviceId": "OpenSearchServerless",
+      "sdkPackage": "AWSSDK.OpenSearchServerless",
+      "smithySlug": "opensearchserverless",
+      "smithyServiceShape": "OpenSearchServerless"
+    },
+    {
+      "serviceId": "Organizations",
+      "sdkPackage": "AWSSDK.Organizations",
+      "smithySlug": "organizations",
+      "smithyServiceShape": "AWSOrganizationsV20161128"
+    },
+    {
+      "serviceId": "Outposts",
+      "sdkPackage": "AWSSDK.Outposts",
+      "smithySlug": "outposts",
+      "smithyServiceShape": "OutpostsOlafService"
+    },
+    {
+      "serviceId": "PCS",
+      "sdkPackage": "AWSSDK.PCS",
+      "smithySlug": "pcs",
+      "smithyServiceShape": "AWSParallelComputingService"
+    },
+    {
+      "serviceId": "PI",
+      "sdkPackage": "AWSSDK.PI",
+      "smithySlug": "pi",
+      "smithyServiceShape": "PerformanceInsightsv20180227"
+    },
+    {
+      "serviceId": "PartnerCentral Account",
+      "sdkPackage": "AWSSDK.PartnerCentralAccount",
+      "smithySlug": "partnercentral-account",
+      "smithyServiceShape": "PartnerCentralAccount"
+    },
+    {
+      "serviceId": "PartnerCentral Benefits",
+      "sdkPackage": "AWSSDK.PartnerCentralBenefits",
+      "smithySlug": "partnercentral-benefits",
+      "smithyServiceShape": "PartnerCentralBenefitsService"
+    },
+    {
+      "serviceId": "PartnerCentral Channel",
+      "sdkPackage": "AWSSDK.PartnerCentralChannel",
+      "smithySlug": "partnercentral-channel",
+      "smithyServiceShape": "PartnerCentralChannel"
+    },
+    {
+      "serviceId": "PartnerCentral Marketing",
+      "sdkPackage": "AWSSDK.PartnerCentralMarketing",
+      "smithySlug": "partnercentral-marketing",
+      "smithyServiceShape": "AWSPartnerDemandGenerator"
+    },
+    {
+      "serviceId": "PartnerCentral Revenue Measurement",
+      "sdkPackage": "AWSSDK.PartnerCentralRevenueMeasurement",
+      "smithySlug": "partnercentral-revenue-measurement",
+      "smithyServiceShape": "PartnerCentralRevenueMeasurement"
+    },
+    {
+      "serviceId": "PartnerCentral Selling",
+      "sdkPackage": "AWSSDK.PartnerCentralSelling",
+      "smithySlug": "partnercentral-selling",
+      "smithyServiceShape": "AWSPartnerCentralSelling"
+    },
+    {
+      "serviceId": "Payment Cryptography",
+      "sdkPackage": "AWSSDK.PaymentCryptography",
+      "smithySlug": "payment-cryptography",
+      "smithyServiceShape": "PaymentCryptographyControlPlane"
+    },
+    {
+      "serviceId": "Payment Cryptography Data",
+      "sdkPackage": "AWSSDK.PaymentCryptographyData",
+      "smithySlug": "payment-cryptography-data",
+      "smithyServiceShape": "PaymentCryptographyDataPlane"
+    },
+    {
+      "serviceId": "Payments",
+      "sdkPackage": "AWSSDK.Payments",
+      "smithySlug": "payments",
+      "smithyServiceShape": "AWSPayments"
+    },
+    {
+      "serviceId": "Pca Connector Ad",
+      "sdkPackage": "AWSSDK.PcaConnectorAd",
+      "smithySlug": "pca-connector-ad",
+      "smithyServiceShape": "PcaConnectorAd"
+    },
+    {
+      "serviceId": "Pca Connector Scep",
+      "sdkPackage": "AWSSDK.PcaConnectorScep",
+      "smithySlug": "pca-connector-scep",
+      "smithyServiceShape": "PcaConnectorScep"
+    },
+    {
+      "serviceId": "Personalize",
+      "sdkPackage": "AWSSDK.Personalize",
+      "smithySlug": "personalize",
+      "smithyServiceShape": "AmazonPersonalize"
+    },
+    {
+      "serviceId": "Personalize Events",
+      "sdkPackage": "AWSSDK.PersonalizeEvents",
+      "smithySlug": "personalize-events",
+      "smithyServiceShape": "AmazonPersonalizeEvents"
+    },
+    {
+      "serviceId": "Personalize Runtime",
+      "sdkPackage": "AWSSDK.PersonalizeRuntime",
+      "smithySlug": "personalize-runtime",
+      "smithyServiceShape": "AmazonPersonalizeRuntime"
+    },
+    {
+      "serviceId": "Pinpoint",
+      "sdkPackage": "AWSSDK.Pinpoint",
+      "smithySlug": "pinpoint",
+      "smithyServiceShape": "Pinpoint"
+    },
+    {
+      "serviceId": "Pinpoint Email",
+      "sdkPackage": "AWSSDK.PinpointEmail",
+      "smithySlug": "pinpoint-email",
+      "smithyServiceShape": "AmazonPinpointEmailService"
+    },
+    {
+      "serviceId": "Pinpoint SMS Voice",
+      "sdkPackage": "AWSSDK.PinpointSMSVoice",
+      "smithySlug": "sms-voice",
+      "smithyServiceShape": "PinpointSMSVoice"
+    },
+    {
+      "serviceId": "Pinpoint SMS Voice V2",
+      "sdkPackage": "AWSSDK.PinpointSMSVoiceV2",
+      "smithySlug": "pinpoint-sms-voice-v2",
+      "smithyServiceShape": "PinpointSMSVoiceV2"
+    },
+    {
+      "serviceId": "Pipes",
+      "sdkPackage": "AWSSDK.Pipes",
+      "smithySlug": "pipes",
+      "smithyServiceShape": "Pipes"
+    },
+    {
+      "serviceId": "Polly",
+      "sdkPackage": "AWSSDK.Polly",
+      "smithySlug": "polly",
+      "smithyServiceShape": "Parrot_v1"
+    },
+    {
+      "serviceId": "Pricing",
+      "sdkPackage": "AWSSDK.Pricing",
+      "smithySlug": "pricing",
+      "smithyServiceShape": "AWSPriceListService"
+    },
+    {
+      "serviceId": "Pricing Plan Manager",
+      "sdkPackage": "AWSSDK.PricingPlanManager",
+      "smithySlug": "pricing-plan-manager",
+      "smithyServiceShape": "AWSPricingPlanManager"
+    },
+    {
+      "serviceId": "Proton",
+      "sdkPackage": "AWSSDK.Proton",
+      "smithySlug": "proton",
+      "smithyServiceShape": "AwsProton20200720"
+    },
+    {
+      "serviceId": "QApps",
+      "sdkPackage": "AWSSDK.QApps",
+      "smithySlug": "qapps",
+      "smithyServiceShape": "QAppsService"
+    },
+    {
+      "serviceId": "QBusiness",
+      "sdkPackage": "AWSSDK.QBusiness",
+      "smithySlug": "qbusiness",
+      "smithyServiceShape": "ExpertQ"
+    },
+    {
+      "serviceId": "QConnect",
+      "sdkPackage": "AWSSDK.QConnect",
+      "smithySlug": "qconnect",
+      "smithyServiceShape": "WisdomService"
+    },
+    {
+      "serviceId": "QuickSight",
+      "sdkPackage": "AWSSDK.QuickSight",
+      "smithySlug": "quicksight",
+      "smithyServiceShape": "QuickSight_20180401"
+    },
+    {
+      "serviceId": "RAM",
+      "sdkPackage": "AWSSDK.RAM",
+      "smithySlug": "ram",
+      "smithyServiceShape": "AmazonResourceSharing"
+    },
+    {
+      "serviceId": "RDS",
+      "sdkPackage": "AWSSDK.RDS",
+      "smithySlug": "rds",
+      "smithyServiceShape": "AmazonRDSv19"
+    },
+    {
+      "serviceId": "RDS Data",
+      "sdkPackage": "AWSSDK.RDSDataService",
+      "smithySlug": "rds-data",
+      "smithyServiceShape": "RdsDataService"
+    },
+    {
+      "serviceId": "RTBFabric",
+      "sdkPackage": "AWSSDK.RTBFabric",
+      "smithySlug": "rtbfabric",
+      "smithyServiceShape": "RTBFabric"
+    },
+    {
+      "serviceId": "RUM",
+      "sdkPackage": "AWSSDK.CloudWatchRUM",
+      "smithySlug": "rum",
+      "smithyServiceShape": "RUM"
+    },
+    {
+      "serviceId": "Redshift",
+      "sdkPackage": "AWSSDK.Redshift",
+      "smithySlug": "redshift",
+      "smithyServiceShape": "RedshiftServiceVersion20121201"
+    },
+    {
+      "serviceId": "Redshift Data",
+      "sdkPackage": "AWSSDK.RedshiftDataAPIService",
+      "smithySlug": "redshift-data",
+      "smithyServiceShape": "RedshiftData"
+    },
+    {
+      "serviceId": "Redshift Serverless",
+      "sdkPackage": "AWSSDK.RedshiftServerless",
+      "smithySlug": "redshift-serverless",
+      "smithyServiceShape": "RedshiftServerless"
+    },
+    {
+      "serviceId": "Rekognition",
+      "sdkPackage": "AWSSDK.Rekognition",
+      "smithySlug": "rekognition",
+      "smithyServiceShape": "RekognitionService"
+    },
+    {
+      "serviceId": "Resource Explorer 2",
+      "sdkPackage": "AWSSDK.ResourceExplorer2",
+      "smithySlug": "resource-explorer-2",
+      "smithyServiceShape": "ResourceExplorer"
+    },
+    {
+      "serviceId": "Resource Groups",
+      "sdkPackage": "AWSSDK.ResourceGroups",
+      "smithySlug": "resource-groups",
+      "smithyServiceShape": "Ardi"
+    },
+    {
+      "serviceId": "Resource Groups Tagging API",
+      "sdkPackage": "AWSSDK.ResourceGroupsTaggingAPI",
+      "smithySlug": "resourcegroupstaggingapi",
+      "smithyServiceShape": "ResourceGroupsTaggingAPI_20170126"
+    },
+    {
+      "serviceId": "RolesAnywhere",
+      "sdkPackage": "AWSSDK.IAMRolesAnywhere",
+      "smithySlug": "rolesanywhere",
+      "smithyServiceShape": "RolesAnywhere"
+    },
+    {
+      "serviceId": "Route 53",
+      "sdkPackage": "AWSSDK.Route53",
+      "smithySlug": "route53",
+      "smithyServiceShape": "AWSDnsV20130401"
+    },
+    {
+      "serviceId": "Route 53 Domains",
+      "sdkPackage": "AWSSDK.Route53Domains",
+      "smithySlug": "route53domains",
+      "smithyServiceShape": "Route53Domains_v20140515"
+    },
+    {
+      "serviceId": "Route53 Recovery Cluster",
+      "sdkPackage": "AWSSDK.Route53RecoveryCluster",
+      "smithySlug": "route53-recovery-cluster",
+      "smithyServiceShape": "ToggleCustomerAPI"
+    },
+    {
+      "serviceId": "Route53 Recovery Control Config",
+      "sdkPackage": "AWSSDK.Route53RecoveryControlConfig",
+      "smithySlug": "route53-recovery-control-config",
+      "smithyServiceShape": "Route53RecoveryControlConfig"
+    },
+    {
+      "serviceId": "Route53 Recovery Readiness",
+      "sdkPackage": "AWSSDK.Route53RecoveryReadiness",
+      "smithySlug": "route53-recovery-readiness",
+      "smithyServiceShape": "Route53RecoveryReadiness"
+    },
+    {
+      "serviceId": "Route53GlobalResolver",
+      "sdkPackage": "AWSSDK.Route53GlobalResolver",
+      "smithySlug": "route53globalresolver",
+      "smithyServiceShape": "EC2DNSGlobalResolverCustomerAPI"
+    },
+    {
+      "serviceId": "Route53Profiles",
+      "sdkPackage": "AWSSDK.Route53Profiles",
+      "smithySlug": "route53profiles",
+      "smithyServiceShape": "Route53Profiles"
+    },
+    {
+      "serviceId": "Route53Resolver",
+      "sdkPackage": "AWSSDK.Route53Resolver",
+      "smithySlug": "route53resolver",
+      "smithyServiceShape": "Route53Resolver"
+    },
+    {
+      "serviceId": "S3",
+      "sdkPackage": "AWSSDK.S3",
+      "smithySlug": "s3",
+      "smithyServiceShape": "AmazonS3"
+    },
+    {
+      "serviceId": "S3 Control",
+      "sdkPackage": "AWSSDK.S3Control",
+      "smithySlug": "s3control",
+      "smithyServiceShape": "AWSS3ControlServiceV20180820"
+    },
+    {
+      "serviceId": "S3Files",
+      "sdkPackage": "AWSSDK.S3Files",
+      "smithySlug": "s3files",
+      "smithyServiceShape": "S3Files"
+    },
+    {
+      "serviceId": "S3Outposts",
+      "sdkPackage": "AWSSDK.S3Outposts",
+      "smithySlug": "s3outposts",
+      "smithyServiceShape": "S3Outposts"
+    },
+    {
+      "serviceId": "S3Tables",
+      "sdkPackage": "AWSSDK.S3Tables",
+      "smithySlug": "s3tables",
+      "smithyServiceShape": "S3TableBuckets"
+    },
+    {
+      "serviceId": "S3Vectors",
+      "sdkPackage": "AWSSDK.S3Vectors",
+      "smithySlug": "s3vectors",
+      "smithyServiceShape": "S3Vectors"
+    },
+    {
+      "serviceId": "SES",
+      "sdkPackage": "AWSSDK.SimpleEmail",
+      "smithySlug": "email",
+      "smithyServiceShape": "SimpleEmailService"
+    },
+    {
+      "serviceId": "SESv2",
+      "sdkPackage": "AWSSDK.SimpleEmailV2",
+      "smithySlug": "sesv2",
+      "smithyServiceShape": "SimpleEmailService_v2"
+    },
+    {
+      "serviceId": "SFN",
+      "sdkPackage": "AWSSDK.StepFunctions",
+      "smithySlug": "states",
+      "smithyServiceShape": "AWSStepFunctions"
+    },
+    {
+      "serviceId": "SNS",
+      "sdkPackage": "AWSSDK.SimpleNotificationService",
+      "smithySlug": "sns",
+      "smithyServiceShape": "AmazonSimpleNotificationService"
+    },
+    {
+      "serviceId": "SQS",
+      "sdkPackage": "AWSSDK.SQS",
+      "smithySlug": "sqs",
+      "smithyServiceShape": "AmazonSQS"
+    },
+    {
+      "serviceId": "SSM",
+      "sdkPackage": "AWSSDK.SimpleSystemsManagement",
+      "smithySlug": "ssm",
+      "smithyServiceShape": "AmazonSSM"
+    },
+    {
+      "serviceId": "SSM Contacts",
+      "sdkPackage": "AWSSDK.SSMContacts",
+      "smithySlug": "ssm-contacts",
+      "smithyServiceShape": "SSMContacts"
+    },
+    {
+      "serviceId": "SSM GuiConnect",
+      "sdkPackage": "AWSSDK.SSMGuiConnect",
+      "smithySlug": "ssm-guiconnect",
+      "smithyServiceShape": "SSMGuiConnect"
+    },
+    {
+      "serviceId": "SSM Incidents",
+      "sdkPackage": "AWSSDK.SSMIncidents",
+      "smithySlug": "ssm-incidents",
+      "smithyServiceShape": "SSMIncidents"
+    },
+    {
+      "serviceId": "SSM QuickSetup",
+      "sdkPackage": "AWSSDK.SSMQuickSetup",
+      "smithySlug": "ssm-quicksetup",
+      "smithyServiceShape": "QuickSetup"
+    },
+    {
+      "serviceId": "SSO",
+      "sdkPackage": "AWSSDK.SSO",
+      "smithySlug": "sso",
+      "smithyServiceShape": "SWBPortalService"
+    },
+    {
+      "serviceId": "SSO Admin",
+      "sdkPackage": "AWSSDK.SSOAdmin",
+      "smithySlug": "sso-admin",
+      "smithyServiceShape": "SWBExternalService"
+    },
+    {
+      "serviceId": "SSO OIDC",
+      "sdkPackage": "AWSSDK.SSOOIDC",
+      "smithySlug": "sso-oidc",
+      "smithyServiceShape": "AWSSSOOIDCService"
+    },
+    {
+      "serviceId": "STS",
+      "sdkPackage": "AWSSDK.SecurityToken",
+      "smithySlug": "sts",
+      "smithyServiceShape": "AWSSecurityTokenServiceV20110615"
+    },
+    {
+      "serviceId": "SWF",
+      "sdkPackage": "AWSSDK.SimpleWorkflow",
+      "smithySlug": "swf",
+      "smithyServiceShape": "SimpleWorkflowService"
+    },
+    {
+      "serviceId": "SageMaker",
+      "sdkPackage": "AWSSDK.SageMaker",
+      "smithySlug": "sagemaker",
+      "smithyServiceShape": "SageMaker"
+    },
+    {
+      "serviceId": "SageMaker A2I Runtime",
+      "sdkPackage": "AWSSDK.AugmentedAIRuntime",
+      "smithySlug": "sagemaker-a2i-runtime",
+      "smithyServiceShape": "AmazonSageMakerA2IRuntime"
+    },
+    {
+      "serviceId": "SageMaker FeatureStore Runtime",
+      "sdkPackage": "AWSSDK.SageMakerFeatureStoreRuntime",
+      "smithySlug": "sagemaker-featurestore-runtime",
+      "smithyServiceShape": "AmazonSageMakerFeatureStoreRuntime"
+    },
+    {
+      "serviceId": "SageMaker Gateway Runtime",
+      "sdkPackage": "AWSSDK.SageMakerGatewayRuntime",
+      "smithySlug": "sagemaker-gateway-runtime",
+      "smithyServiceShape": "GlobalInferenceGatewayRuntime"
+    },
+    {
+      "serviceId": "SageMaker Geospatial",
+      "sdkPackage": "AWSSDK.SageMakerGeospatial",
+      "smithySlug": "sagemaker-geospatial",
+      "smithyServiceShape": "SageMakerGeospatial"
+    },
+    {
+      "serviceId": "SageMaker Inference Router Runtime",
+      "sdkPackage": "AWSSDK.SageMakerInferenceRouterRuntime",
+      "smithySlug": "sagemaker-inference-router-runtime",
+      "smithyServiceShape": "SageMakerInferenceRouterRuntime"
+    },
+    {
+      "serviceId": "SageMaker Metrics",
+      "sdkPackage": "AWSSDK.SageMakerMetrics",
+      "smithySlug": "sagemaker-metrics",
+      "smithyServiceShape": "SageMakerMetricsService"
+    },
+    {
+      "serviceId": "SageMaker Runtime",
+      "sdkPackage": "AWSSDK.SageMakerRuntime",
+      "smithySlug": "runtime.sagemaker",
+      "smithyServiceShape": "AmazonSageMakerRuntime"
+    },
+    {
+      "serviceId": "SageMaker Runtime HTTP2",
+      "sdkPackage": "AWSSDK.SageMakerRuntimeHTTP2",
+      "smithySlug": "sagemaker-runtime-http2",
+      "smithyServiceShape": "AmazonSageMakerRuntimeHttp2"
+    },
+    {
+      "serviceId": "SageMakerTrainingSessionRuntime",
+      "sdkPackage": "AWSSDK.SageMakerTrainingSessionRuntime",
+      "smithySlug": "sagemakertrainingsessionruntime",
+      "smithyServiceShape": "LegoRouterService"
+    },
+    {
+      "serviceId": "Sagemaker Edge",
+      "sdkPackage": "AWSSDK.SagemakerEdgeManager",
+      "smithySlug": "sagemaker-edge",
+      "smithyServiceShape": "AmazonSageMakerEdge"
+    },
+    {
+      "serviceId": "SagemakerJobRuntime",
+      "sdkPackage": "AWSSDK.SagemakerJobRuntime",
+      "smithySlug": "sagemakerjobruntime",
+      "smithyServiceShape": "AgenticRFTRuntimeService"
+    },
+    {
+      "serviceId": "Scheduler",
+      "sdkPackage": "AWSSDK.Scheduler",
+      "smithySlug": "scheduler",
+      "smithyServiceShape": "AWSChronosService"
+    },
+    {
+      "serviceId": "Secrets Manager",
+      "sdkPackage": "AWSSDK.SecretsManager",
+      "smithySlug": "secretsmanager",
+      "smithyServiceShape": "secretsmanager"
+    },
+    {
+      "serviceId": "Security IR",
+      "sdkPackage": "AWSSDK.SecurityIR",
+      "smithySlug": "security-ir",
+      "smithyServiceShape": "SecurityIncidentResponse"
+    },
+    {
+      "serviceId": "SecurityAgent",
+      "sdkPackage": "AWSSDK.SecurityAgent",
+      "smithySlug": "securityagent",
+      "smithyServiceShape": "SecurityAgent"
+    },
+    {
+      "serviceId": "SecurityHub",
+      "sdkPackage": "AWSSDK.SecurityHub",
+      "smithySlug": "securityhub",
+      "smithyServiceShape": "SecurityHubAPIService"
+    },
+    {
+      "serviceId": "SecurityLake",
+      "sdkPackage": "AWSSDK.SecurityLake",
+      "smithySlug": "securitylake",
+      "smithyServiceShape": "SecurityLake"
+    },
+    {
+      "serviceId": "ServerlessApplicationRepository",
+      "sdkPackage": "AWSSDK.ServerlessApplicationRepository",
+      "smithySlug": "serverlessrepo",
+      "smithyServiceShape": "ServerlessApplicationRepository"
+    },
+    {
+      "serviceId": "Service Catalog",
+      "sdkPackage": "AWSSDK.ServiceCatalog",
+      "smithySlug": "servicecatalog",
+      "smithyServiceShape": "AWS242ServiceCatalogService"
+    },
+    {
+      "serviceId": "Service Catalog AppRegistry",
+      "sdkPackage": "AWSSDK.AppRegistry",
+      "smithySlug": "servicecatalog-appregistry",
+      "smithyServiceShape": "AWS242AppRegistry"
+    },
+    {
+      "serviceId": "Service Quotas",
+      "sdkPackage": "AWSSDK.ServiceQuotas",
+      "smithySlug": "service-quotas",
+      "smithyServiceShape": "ServiceQuotasV20190624"
+    },
+    {
+      "serviceId": "ServiceDiscovery",
+      "sdkPackage": "AWSSDK.ServiceDiscovery",
+      "smithySlug": "servicediscovery",
+      "smithyServiceShape": "Route53AutoNaming_v20170314"
+    },
+    {
+      "serviceId": "Shield",
+      "sdkPackage": "AWSSDK.Shield",
+      "smithySlug": "shield",
+      "smithyServiceShape": "AWSShield_20160616"
+    },
+    {
+      "serviceId": "Signer Data",
+      "sdkPackage": "AWSSDK.SignerData",
+      "smithySlug": "signer-data",
+      "smithyServiceShape": "SignerDataPlane"
+    },
+    {
+      "serviceId": "Signin",
+      "sdkPackage": "AWSSDK.Signin",
+      "smithySlug": "signin",
+      "smithyServiceShape": "Signin"
+    },
+    {
+      "serviceId": "SimpleDB",
+      "sdkPackage": "AWSSDK.SimpleDB",
+      "smithySlug": "sdb",
+      "smithyServiceShape": "AmazonSimpleDB"
+    },
+    {
+      "serviceId": "SimpleDBv2",
+      "sdkPackage": "AWSSDK.SimpleDBv2",
+      "smithySlug": "simpledbv2",
+      "smithyServiceShape": "SimpleDBv2"
+    },
+    {
+      "serviceId": "Snow Device Management",
+      "sdkPackage": "AWSSDK.SnowDeviceManagement",
+      "smithySlug": "snow-device-management",
+      "smithyServiceShape": "SnowDeviceManagement"
+    },
+    {
+      "serviceId": "Snowball",
+      "sdkPackage": "AWSSDK.Snowball",
+      "smithySlug": "snowball",
+      "smithyServiceShape": "AWSIESnowballJobManagementService"
+    },
+    {
+      "serviceId": "SocialMessaging",
+      "sdkPackage": "AWSSDK.SocialMessaging",
+      "smithySlug": "socialmessaging",
+      "smithyServiceShape": "SocialMessaging"
+    },
+    {
+      "serviceId": "Ssm Sap",
+      "sdkPackage": "AWSSDK.SsmSap",
+      "smithySlug": "ssm-sap",
+      "smithyServiceShape": "SsmSap"
+    },
+    {
+      "serviceId": "Storage Gateway",
+      "sdkPackage": "AWSSDK.StorageGateway",
+      "smithySlug": "storagegateway",
+      "smithyServiceShape": "StorageGateway_20130630"
+    },
+    {
+      "serviceId": "SupplyChain",
+      "sdkPackage": "AWSSDK.SupplyChain",
+      "smithySlug": "supplychain",
+      "smithyServiceShape": "GalaxyPublicAPIGateway"
+    },
+    {
+      "serviceId": "Support",
+      "sdkPackage": "AWSSDK.AWSSupport",
+      "smithySlug": "support",
+      "smithyServiceShape": "AWSSupport_20130415"
+    },
+    {
+      "serviceId": "Support App",
+      "sdkPackage": "AWSSDK.SupportApp",
+      "smithySlug": "support-app",
+      "smithyServiceShape": "SupportApp"
+    },
+    {
+      "serviceId": "SupportAuthZ",
+      "sdkPackage": "AWSSDK.SupportAuthZ",
+      "smithySlug": "supportauthz",
+      "smithyServiceShape": "SupportAuthZ"
+    },
+    {
+      "serviceId": "Sustainability",
+      "sdkPackage": "AWSSDK.Sustainability",
+      "smithySlug": "sustainability",
+      "smithyServiceShape": "AwsSustainabilityApiService"
+    },
+    {
+      "serviceId": "TaxSettings",
+      "sdkPackage": "AWSSDK.TaxSettings",
+      "smithySlug": "taxsettings",
+      "smithyServiceShape": "TaxSettings"
+    },
+    {
+      "serviceId": "Textract",
+      "sdkPackage": "AWSSDK.Textract",
+      "smithySlug": "textract",
+      "smithyServiceShape": "Textract"
+    },
+    {
+      "serviceId": "Timestream InfluxDB",
+      "sdkPackage": "AWSSDK.TimestreamInfluxDB",
+      "smithySlug": "timestream-influxdb",
+      "smithyServiceShape": "AmazonTimestreamInfluxDB"
+    },
+    {
+      "serviceId": "Timestream Query",
+      "sdkPackage": "AWSSDK.TimestreamQuery",
+      "smithySlug": "timestream-query",
+      "smithyServiceShape": "Timestream_20181101"
+    },
+    {
+      "serviceId": "Timestream Write",
+      "sdkPackage": "AWSSDK.TimestreamWrite",
+      "smithySlug": "timestream-write",
+      "smithyServiceShape": "Timestream_20181101"
+    },
+    {
+      "serviceId": "Transcribe",
+      "sdkPackage": "AWSSDK.TranscribeService",
+      "smithySlug": "transcribe",
+      "smithyServiceShape": "Transcribe"
+    },
+    {
+      "serviceId": "Transcribe Streaming",
+      "sdkPackage": "AWSSDK.TranscribeStreaming",
+      "smithySlug": "transcribe-streaming",
+      "smithyServiceShape": "Transcribe"
+    },
+    {
+      "serviceId": "Transfer",
+      "sdkPackage": "AWSSDK.Transfer",
+      "smithySlug": "transfer",
+      "smithyServiceShape": "TransferService"
+    },
+    {
+      "serviceId": "Translate",
+      "sdkPackage": "AWSSDK.Translate",
+      "smithySlug": "translate",
+      "smithyServiceShape": "AWSShineFrontendService_20170701"
+    },
+    {
+      "serviceId": "TrustedAdvisor",
+      "sdkPackage": "AWSSDK.TrustedAdvisor",
+      "smithySlug": "trustedadvisor",
+      "smithyServiceShape": "TrustedAdvisor"
+    },
+    {
+      "serviceId": "VPC Lattice",
+      "sdkPackage": "AWSSDK.VPCLattice",
+      "smithySlug": "vpc-lattice",
+      "smithyServiceShape": "MercuryControlPlane"
+    },
+    {
+      "serviceId": "VerifiedPermissions",
+      "sdkPackage": "AWSSDK.VerifiedPermissions",
+      "smithySlug": "verifiedpermissions",
+      "smithyServiceShape": "VerifiedPermissions"
+    },
+    {
+      "serviceId": "Voice ID",
+      "sdkPackage": "AWSSDK.VoiceID",
+      "smithySlug": "voice-id",
+      "smithyServiceShape": "VoiceID"
+    },
+    {
+      "serviceId": "WAF",
+      "sdkPackage": "AWSSDK.WAF",
+      "smithySlug": "waf",
+      "smithyServiceShape": "AWSWAF_20150824"
+    },
+    {
+      "serviceId": "WAF Regional",
+      "sdkPackage": "AWSSDK.WAFRegional",
+      "smithySlug": "waf-regional",
+      "smithyServiceShape": "AWSWAF_Regional_20161128"
+    },
+    {
+      "serviceId": "WAFV2",
+      "sdkPackage": "AWSSDK.WAFV2",
+      "smithySlug": "wafv2",
+      "smithyServiceShape": "AWSWAF_20190729"
+    },
+    {
+      "serviceId": "WellArchitected",
+      "sdkPackage": "AWSSDK.WellArchitected",
+      "smithySlug": "wellarchitected",
+      "smithyServiceShape": "WellArchitectedApiServiceLambda"
+    },
+    {
+      "serviceId": "Wickr",
+      "sdkPackage": "AWSSDK.Wickr",
+      "smithySlug": "wickr",
+      "smithyServiceShape": "WickrAdminApi"
+    },
+    {
+      "serviceId": "Wisdom",
+      "sdkPackage": "AWSSDK.ConnectWisdomService",
+      "smithySlug": "wisdom",
+      "smithyServiceShape": "WisdomService"
+    },
+    {
+      "serviceId": "WorkDocs",
+      "sdkPackage": "AWSSDK.WorkDocs",
+      "smithySlug": "workdocs",
+      "smithyServiceShape": "AWSGorillaBoyService"
+    },
+    {
+      "serviceId": "WorkMail",
+      "sdkPackage": "AWSSDK.WorkMail",
+      "smithySlug": "workmail",
+      "smithyServiceShape": "WorkMailService"
+    },
+    {
+      "serviceId": "WorkMailMessageFlow",
+      "sdkPackage": "AWSSDK.WorkMailMessageFlow",
+      "smithySlug": "workmailmessageflow",
+      "smithyServiceShape": "GiraffeMessageInTransitService"
+    },
+    {
+      "serviceId": "WorkSpaces",
+      "sdkPackage": "AWSSDK.WorkSpaces",
+      "smithySlug": "workspaces",
+      "smithyServiceShape": "WorkspacesService"
+    },
+    {
+      "serviceId": "WorkSpaces Thin Client",
+      "sdkPackage": "AWSSDK.WorkSpacesThinClient",
+      "smithySlug": "workspaces-thin-client",
+      "smithyServiceShape": "ThinClient"
+    },
+    {
+      "serviceId": "WorkSpaces Web",
+      "sdkPackage": "AWSSDK.WorkSpacesWeb",
+      "smithySlug": "workspaces-web",
+      "smithyServiceShape": "AWSErmineControlPlaneService"
+    },
+    {
+      "serviceId": "Workspaces Instances",
+      "sdkPackage": "AWSSDK.WorkspacesInstances",
+      "smithySlug": "workspaces-instances",
+      "smithyServiceShape": "EUCMIFrontendAPIService"
+    },
+    {
+      "serviceId": "XRay",
+      "sdkPackage": "AWSSDK.XRay",
+      "smithySlug": "xray",
+      "smithyServiceShape": "AWSXRay"
+    },
+    {
+      "serviceId": "amp",
+      "sdkPackage": "AWSSDK.PrometheusService",
+      "smithySlug": "amp",
+      "smithyServiceShape": "AmazonPrometheusService"
+    },
+    {
+      "serviceId": "b2bi",
+      "sdkPackage": "AWSSDK.B2bi",
+      "smithySlug": "b2bi",
+      "smithyServiceShape": "B2BI"
+    },
+    {
+      "serviceId": "billingconductor",
+      "sdkPackage": "AWSSDK.BillingConductor",
+      "smithySlug": "billingconductor",
+      "smithyServiceShape": "AWSBillingConductor"
+    },
+    {
+      "serviceId": "chatbot",
+      "sdkPackage": "AWSSDK.Chatbot",
+      "smithySlug": "chatbot",
+      "smithyServiceShape": "WheatleyOrchestration_20171011"
+    },
+    {
+      "serviceId": "codeartifact",
+      "sdkPackage": "AWSSDK.CodeArtifact",
+      "smithySlug": "codeartifact",
+      "smithyServiceShape": "CodeArtifactControlPlaneService"
+    },
+    {
+      "serviceId": "codestar notifications",
+      "sdkPackage": "AWSSDK.CodeStarNotifications",
+      "smithySlug": "codestar-notifications",
+      "smithyServiceShape": "CodeStarNotifications_20191015"
+    },
+    {
+      "serviceId": "deadline",
+      "sdkPackage": "AWSSDK.Deadline",
+      "smithySlug": "deadline",
+      "smithyServiceShape": "Deadline"
+    },
+    {
+      "serviceId": "drs",
+      "sdkPackage": "AWSSDK.Drs",
+      "smithySlug": "drs",
+      "smithyServiceShape": "ElasticDisasterRecoveryService"
+    },
+    {
+      "serviceId": "evs",
+      "sdkPackage": "AWSSDK.Evs",
+      "smithySlug": "evs",
+      "smithyServiceShape": "AmazonElasticVMwareService"
+    },
+    {
+      "serviceId": "fis",
+      "sdkPackage": "AWSSDK.FIS",
+      "smithySlug": "fis",
+      "smithyServiceShape": "FaultInjectionSimulator"
+    },
+    {
+      "serviceId": "forecast",
+      "sdkPackage": "AWSSDK.ForecastService",
+      "smithySlug": "forecast",
+      "smithyServiceShape": "AmazonForecast"
+    },
+    {
+      "serviceId": "forecastquery",
+      "sdkPackage": "AWSSDK.ForecastQueryService",
+      "smithySlug": "forecastquery",
+      "smithyServiceShape": "AmazonForecastRuntime"
+    },
+    {
+      "serviceId": "grafana",
+      "sdkPackage": "AWSSDK.ManagedGrafana",
+      "smithySlug": "grafana",
+      "smithyServiceShape": "AWSGrafanaControlPlane"
+    },
+    {
+      "serviceId": "identitystore",
+      "sdkPackage": "AWSSDK.IdentityStore",
+      "smithySlug": "identitystore",
+      "smithyServiceShape": "AWSIdentityStore"
+    },
+    {
+      "serviceId": "imagebuilder",
+      "sdkPackage": "AWSSDK.Imagebuilder",
+      "smithySlug": "imagebuilder",
+      "smithyServiceShape": "imagebuilder"
+    },
+    {
+      "serviceId": "ivs",
+      "sdkPackage": "AWSSDK.IVS",
+      "smithySlug": "ivs",
+      "smithyServiceShape": "AmazonInteractiveVideoService"
+    },
+    {
+      "serviceId": "ivschat",
+      "sdkPackage": "AWSSDK.Ivschat",
+      "smithySlug": "ivschat",
+      "smithyServiceShape": "AmazonInteractiveVideoServiceChat"
+    },
+    {
+      "serviceId": "kendra",
+      "sdkPackage": "AWSSDK.Kendra",
+      "smithySlug": "kendra",
+      "smithyServiceShape": "AWSKendraFrontendService"
+    },
+    {
+      "serviceId": "m2",
+      "sdkPackage": "AWSSDK.MainframeModernization",
+      "smithySlug": "m2",
+      "smithyServiceShape": "AwsSupernovaControlPlaneService"
+    },
+    {
+      "serviceId": "mgn",
+      "sdkPackage": "AWSSDK.Mgn",
+      "smithySlug": "mgn",
+      "smithyServiceShape": "ApplicationMigrationService"
+    },
+    {
+      "serviceId": "mq",
+      "sdkPackage": "AWSSDK.MQ",
+      "smithySlug": "mq",
+      "smithyServiceShape": "mq"
+    },
+    {
+      "serviceId": "neptunedata",
+      "sdkPackage": "AWSSDK.Neptunedata",
+      "smithySlug": "neptunedata",
+      "smithyServiceShape": "AmazonNeptuneDataplane"
+    },
+    {
+      "serviceId": "odb",
+      "sdkPackage": "AWSSDK.Odb",
+      "smithySlug": "odb",
+      "smithyServiceShape": "Odb"
+    },
+    {
+      "serviceId": "rbin",
+      "sdkPackage": "AWSSDK.RecycleBin",
+      "smithySlug": "rbin",
+      "smithyServiceShape": "AmazonRecycleBin"
+    },
+    {
+      "serviceId": "repostspace",
+      "sdkPackage": "AWSSDK.Repostspace",
+      "smithySlug": "repostspace",
+      "smithyServiceShape": "RepostSpace"
+    },
+    {
+      "serviceId": "resiliencehub",
+      "sdkPackage": "AWSSDK.ResilienceHub",
+      "smithySlug": "resiliencehub",
+      "smithyServiceShape": "AwsResilienceHub"
+    },
+    {
+      "serviceId": "resiliencehubv2",
+      "sdkPackage": "AWSSDK.Resiliencehubv2",
+      "smithySlug": "resiliencehubv2",
+      "smithyServiceShape": "NGRHServiceCore"
+    },
+    {
+      "serviceId": "savingsplans",
+      "sdkPackage": "AWSSDK.SavingsPlans",
+      "smithySlug": "savingsplans",
+      "smithyServiceShape": "AWSSavingsPlan"
+    },
+    {
+      "serviceId": "schemas",
+      "sdkPackage": "AWSSDK.Schemas",
+      "smithySlug": "schemas",
+      "smithyServiceShape": "schemas"
+    },
+    {
+      "serviceId": "signer",
+      "sdkPackage": "AWSSDK.Signer",
+      "smithySlug": "signer",
+      "smithyServiceShape": "WallabyService"
+    },
+    {
+      "serviceId": "synthetics",
+      "sdkPackage": "AWSSDK.Synthetics",
+      "smithySlug": "synthetics",
+      "smithyServiceShape": "Synthetics"
+    },
+    {
+      "serviceId": "uxc",
+      "sdkPackage": "AWSSDK.Uxc",
+      "smithySlug": "uxc",
+      "smithyServiceShape": "AWSAccountUXSetting"
+    }
+  ]
+}

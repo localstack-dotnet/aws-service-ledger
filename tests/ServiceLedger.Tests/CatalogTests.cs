@@ -275,9 +275,9 @@ internal sealed class Fixture : IDisposable
 
     public string Root { get; } = Directory.CreateTempSubdirectory("service-ledger-tests-").FullName;
 
-    public Fixture()
+    public Fixture(string name = "S0")
     {
-        var data = Path.Combine(Repository, "tests", "ServiceLedger.Tests", "Fixtures", "S0");
+        var data = Path.Combine(Repository, "tests", "ServiceLedger.Tests", "Fixtures", name);
         foreach (var folder in new[] { "schema", "sources", "snapshots", "generated" })
         {
             Directory.CreateDirectory(Path.Combine(Root, folder));

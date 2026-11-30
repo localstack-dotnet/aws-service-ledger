@@ -1,0 +1,3139 @@
+{
+  "vendors": {
+    "floci": {
+      "product": "Floci",
+      "sourceKind": "registry-source",
+      "version": "2.5.0",
+      "imageReference": "floci/floci:2.5.0",
+      "sourceUrl": "https://raw.githubusercontent.com/floci-io/floci/53ebf2a18cc384337d4c7762c3bf1fc0faa3e5fd/src/main/java/io/floci/aws/core/common/ResolvedServiceCatalog.java",
+      "gitTag": "2.5.0",
+      "gitCommit": "53ebf2a18cc384337d4c7762c3bf1fc0faa3e5fd",
+      "capturedAt": "2026-11-30",
+      "membershipSource": true
+    },
+    "localstack-current": {
+      "product": "LocalStack for AWS",
+      "sourceKind": "coverage-index",
+      "version": "b80c165f1e991aed008b06b59ab83eb409f46f9f",
+      "sourceUrl": "https://docs.localstack.cloud/api-coverage/v1/index.json",
+      "contentSha256": "3a14224523911e752f75f462ede9c2ad5a9e44ffbdaf18a97740c0e95fd3a65d",
+      "generatedAt": "2026-11-30T11:38:28.201Z",
+      "capturedAt": "2026-11-30",
+      "membershipSource": true
+    },
+    "localstack-legacy": {
+      "product": "LocalStack for AWS",
+      "sourceKind": "health-snapshot",
+      "version": "4.14.0",
+      "imageReference": "localstack/localstack:4.14.0",
+      "capturedAt": "2026-11-29",
+      "membershipSource": false
+    }
+  },
+  "services": [
+    {
+      "serviceId": "API Gateway",
+      "enumName": "ApiGateway",
+      "ordinal": 0,
+      "cliName": "apigateway",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "apigateway"
+          ],
+          "via": "alias",
+          "aliasId": "vendorKeys/floci/apigateway"
+        },
+        "localstack-current": {
+          "keys": [
+            "apigateway"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Hobby",
+            "Base"
+          ]
+        },
+        "localstack-legacy": {
+          "keys": [
+            "apigateway"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "ApiGatewayV2",
+      "enumName": "ApiGatewayV2",
+      "ordinal": 1,
+      "cliName": "apigatewayv2",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "apigatewayv2"
+          ],
+          "via": "alias",
+          "aliasId": "vendorKeys/floci/apigatewayv2"
+        },
+        "localstack-current": {
+          "keys": [
+            "apigatewayv2"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Hobby",
+            "Base"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "Kinesis",
+      "enumName": "Kinesis",
+      "ordinal": 2,
+      "cliName": "kinesis",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "kinesis"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "kinesis"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Hobby"
+          ]
+        },
+        "localstack-legacy": {
+          "keys": [
+            "kinesis"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "DynamoDB",
+      "enumName": "DynamoDb",
+      "ordinal": 3,
+      "cliName": "dynamodb",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "dynamodb"
+          ],
+          "via": "alias",
+          "aliasId": "vendorKeys/floci/dynamodb"
+        },
+        "localstack-current": {
+          "keys": [
+            "dynamodb"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Hobby"
+          ]
+        },
+        "localstack-legacy": {
+          "keys": [
+            "dynamodb"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "DynamoDB Streams",
+      "enumName": "DynamoDbStreams",
+      "ordinal": 4,
+      "cliName": "dynamodbstreams",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "dynamodb"
+          ],
+          "via": "alias",
+          "aliasId": "vendorKeys/floci/dynamodb"
+        },
+        "localstack-current": {
+          "keys": [
+            "dynamodbstreams"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Hobby"
+          ]
+        },
+        "localstack-legacy": {
+          "keys": [
+            "dynamodbstreams"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "Elasticsearch Service",
+      "enumName": "ElasticSearch",
+      "ordinal": 5,
+      "cliName": "es",
+      "lifecycle": "active",
+      "listings": {
+        "localstack-current": {
+          "keys": [
+            "es"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Hobby"
+          ]
+        },
+        "localstack-legacy": {
+          "keys": [
+            "es"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "OpenSearch",
+      "enumName": "OpenSearch",
+      "ordinal": 6,
+      "cliName": "opensearch",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "es"
+          ],
+          "via": "alias",
+          "aliasId": "vendorKeys/floci/es",
+          "configKey": "opensearch"
+        },
+        "localstack-current": {
+          "keys": [
+            "opensearch"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Hobby"
+          ]
+        },
+        "localstack-legacy": {
+          "keys": [
+            "opensearch"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "S3",
+      "enumName": "S3",
+      "ordinal": 7,
+      "cliName": "s3",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "s3"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "s3"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Hobby"
+          ]
+        },
+        "localstack-legacy": {
+          "keys": [
+            "s3"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "Firehose",
+      "enumName": "Firehose",
+      "ordinal": 8,
+      "cliName": "firehose",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "firehose"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "firehose"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Hobby"
+          ]
+        },
+        "localstack-legacy": {
+          "keys": [
+            "firehose"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "Lambda",
+      "enumName": "Lambda",
+      "ordinal": 9,
+      "cliName": "lambda",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "lambda"
+          ],
+          "via": "alias",
+          "aliasId": "vendorKeys/floci/lambda"
+        },
+        "localstack-current": {
+          "keys": [
+            "lambda"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Hobby"
+          ]
+        },
+        "localstack-legacy": {
+          "keys": [
+            "lambda"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "SNS",
+      "enumName": "Sns",
+      "ordinal": 10,
+      "cliName": "sns",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "sns"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "sns"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Hobby"
+          ]
+        },
+        "localstack-legacy": {
+          "keys": [
+            "sns"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "SQS",
+      "enumName": "Sqs",
+      "ordinal": 11,
+      "cliName": "sqs",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "sqs"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "sqs"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Hobby"
+          ]
+        },
+        "localstack-legacy": {
+          "keys": [
+            "sqs"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "Redshift",
+      "enumName": "Redshift",
+      "ordinal": 12,
+      "cliName": "redshift",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "redshift"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "redshift"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Hobby",
+            "Ultimate"
+          ]
+        },
+        "localstack-legacy": {
+          "keys": [
+            "redshift"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "Redshift Data",
+      "enumName": "RedshiftData",
+      "ordinal": 13,
+      "cliName": "redshift-data",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "redshift-data"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "redshift-data"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Hobby",
+            "Ultimate"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "ES",
+      "enumName": "Es",
+      "ordinal": 14,
+      "cliName": "es",
+      "lifecycle": "removedFromAwsSdk",
+      "listings": {}
+    },
+    {
+      "serviceId": "SES",
+      "enumName": "Ses",
+      "ordinal": 15,
+      "cliName": "ses",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "email"
+          ],
+          "via": "alias",
+          "aliasId": "vendorKeys/floci/email",
+          "configKey": "ses"
+        },
+        "localstack-current": {
+          "keys": [
+            "ses"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Hobby",
+            "Base"
+          ]
+        },
+        "localstack-legacy": {
+          "keys": [
+            "ses"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "SESv2",
+      "enumName": "Sesv2",
+      "ordinal": 16,
+      "cliName": "sesv2",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "email"
+          ],
+          "via": "alias",
+          "aliasId": "vendorKeys/floci/email",
+          "configKey": "ses"
+        },
+        "localstack-current": {
+          "keys": [
+            "sesv2"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Hobby",
+            "Base"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "Route 53",
+      "enumName": "Route53",
+      "ordinal": 17,
+      "cliName": "route53",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "route53"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "route53"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Hobby"
+          ]
+        },
+        "localstack-legacy": {
+          "keys": [
+            "route53"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "Route53Resolver",
+      "enumName": "Route53Resolver",
+      "ordinal": 18,
+      "cliName": "route53resolver",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "route53resolver"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "route53resolver"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Hobby"
+          ]
+        },
+        "localstack-legacy": {
+          "keys": [
+            "route53resolver"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "Route 53 Domains",
+      "enumName": "Route53Domains",
+      "ordinal": 19,
+      "cliName": "route53domains",
+      "lifecycle": "active",
+      "listings": {}
+    },
+    {
+      "serviceId": "CloudFormation",
+      "enumName": "CloudFormation",
+      "ordinal": 20,
+      "cliName": "cloudformation",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "cloudformation"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "cloudformation"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Hobby"
+          ]
+        },
+        "localstack-legacy": {
+          "keys": [
+            "cloudformation"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "CloudWatch",
+      "enumName": "CloudWatch",
+      "ordinal": 21,
+      "cliName": "cloudwatch",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "monitoring"
+          ],
+          "via": "alias",
+          "aliasId": "vendorKeys/floci/monitoring",
+          "configKey": "cloudwatchmetrics"
+        },
+        "localstack-current": {
+          "keys": [
+            "cloudwatch"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Hobby"
+          ]
+        },
+        "localstack-legacy": {
+          "keys": [
+            "cloudwatch"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "SSM",
+      "enumName": "Ssm",
+      "ordinal": 22,
+      "cliName": "ssm",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "ssm"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "ssm"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Hobby"
+          ]
+        },
+        "localstack-legacy": {
+          "keys": [
+            "ssm"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "Secrets Manager",
+      "enumName": "SecretsManager",
+      "ordinal": 23,
+      "cliName": "secretsmanager",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "secretsmanager"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "secretsmanager"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Hobby"
+          ]
+        },
+        "localstack-legacy": {
+          "keys": [
+            "secretsmanager"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "SFN",
+      "enumName": "StepFunctions",
+      "ordinal": 24,
+      "cliName": "stepfunctions",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "states"
+          ],
+          "via": "alias",
+          "aliasId": "vendorKeys/floci/states",
+          "configKey": "stepfunctions"
+        },
+        "localstack-current": {
+          "keys": [
+            "stepfunctions"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Hobby"
+          ]
+        },
+        "localstack-legacy": {
+          "keys": [
+            "stepfunctions"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "CloudWatch Logs",
+      "enumName": "Logs",
+      "ordinal": 25,
+      "cliName": "logs",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "logs"
+          ],
+          "via": "rule",
+          "configKey": "cloudwatchlogs"
+        },
+        "localstack-current": {
+          "keys": [
+            "logs"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Hobby"
+          ]
+        },
+        "localstack-legacy": {
+          "keys": [
+            "logs"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "CloudWatch Events",
+      "enumName": "Events",
+      "ordinal": 26,
+      "cliName": "events",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "events"
+          ],
+          "via": "alias",
+          "aliasId": "vendorKeys/floci/events",
+          "configKey": "eventbridge"
+        },
+        "localstack-current": {
+          "keys": [
+            "events"
+          ],
+          "via": "alias",
+          "aliasId": "vendorKeys/localstack-current/events",
+          "minimumPlans": [
+            "Hobby"
+          ]
+        },
+        "localstack-legacy": {
+          "keys": [
+            "events"
+          ],
+          "via": "alias",
+          "aliasId": "vendorKeys/localstack-legacy/events"
+        }
+      }
+    },
+    {
+      "serviceId": "Elastic Load Balancing",
+      "enumName": "Elb",
+      "ordinal": 27,
+      "cliName": "elb",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "elb"
+          ],
+          "via": "alias",
+          "aliasId": "vendorKeys/floci/elb"
+        },
+        "localstack-current": {
+          "keys": [
+            "elb"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Base"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "IoT",
+      "enumName": "Iot",
+      "ordinal": 28,
+      "cliName": "iot",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "iot"
+          ],
+          "via": "alias",
+          "aliasId": "vendorKeys/floci/iot"
+        },
+        "localstack-current": {
+          "keys": [
+            "iot"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Base"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "IoTAnalytics",
+      "enumName": "IoTAnalytics",
+      "ordinal": 29,
+      "cliName": "iotanalytics",
+      "lifecycle": "removedFromAwsSdk",
+      "listings": {}
+    },
+    {
+      "serviceId": "IoT Events",
+      "enumName": "IoTEvents",
+      "ordinal": 30,
+      "cliName": "iotevents",
+      "lifecycle": "removedFromAwsSdk",
+      "listings": {}
+    },
+    {
+      "serviceId": "IoT Events Data",
+      "enumName": "IoTEventsData",
+      "ordinal": 31,
+      "cliName": "iotevents-data",
+      "lifecycle": "removedFromAwsSdk",
+      "listings": {}
+    },
+    {
+      "serviceId": "IoT Wireless",
+      "enumName": "IoTWireless",
+      "ordinal": 32,
+      "cliName": "iotwireless",
+      "lifecycle": "active",
+      "listings": {
+        "localstack-current": {
+          "keys": [
+            "iotwireless"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Ultimate"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "IoT Data Plane",
+      "enumName": "IoTDataPlane",
+      "ordinal": 33,
+      "cliName": "iot-data",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "iotdata"
+          ],
+          "via": "alias",
+          "aliasId": "vendorKeys/floci/iotdata"
+        },
+        "localstack-current": {
+          "keys": [
+            "iot-data"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Ultimate"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "IoT Jobs Data Plane",
+      "enumName": "IoTJobsDataPlane",
+      "ordinal": 34,
+      "cliName": "iot-jobs-data",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "iot"
+          ],
+          "via": "alias",
+          "aliasId": "vendorKeys/floci/iot"
+        }
+      }
+    },
+    {
+      "serviceId": "Cognito Identity Provider",
+      "enumName": "CognitoIdp",
+      "ordinal": 35,
+      "cliName": "cognito-idp",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "cognito-idp"
+          ],
+          "via": "rule",
+          "configKey": "cognito"
+        },
+        "localstack-current": {
+          "keys": [
+            "cognito-idp"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Base"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "Cognito Identity",
+      "enumName": "CognitoIdentity",
+      "ordinal": 36,
+      "cliName": "cognito-identity",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "cognito-identity"
+          ],
+          "via": "rule",
+          "configKey": "cognitoidentity"
+        },
+        "localstack-current": {
+          "keys": [
+            "cognito-identity"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Base"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "STS",
+      "enumName": "Sts",
+      "ordinal": 37,
+      "cliName": "sts",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "sts"
+          ],
+          "via": "rule",
+          "configKey": "iam"
+        },
+        "localstack-current": {
+          "keys": [
+            "sts"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Hobby"
+          ]
+        },
+        "localstack-legacy": {
+          "keys": [
+            "sts"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "IAM",
+      "enumName": "Iam",
+      "ordinal": 38,
+      "cliName": "iam",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "iam"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "iam"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Hobby"
+          ]
+        },
+        "localstack-legacy": {
+          "keys": [
+            "iam"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "RDS",
+      "enumName": "Rds",
+      "ordinal": 39,
+      "cliName": "rds",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "rds"
+          ],
+          "via": "alias",
+          "aliasId": "vendorKeys/floci/rds"
+        },
+        "localstack-current": {
+          "keys": [
+            "rds"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Base"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "RDS Data",
+      "enumName": "RdsData",
+      "ordinal": 40,
+      "cliName": "rds-data",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "rds-data"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "rds-data"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Base"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "CloudSearch",
+      "enumName": "CloudSearch",
+      "ordinal": 41,
+      "cliName": "cloudsearch",
+      "lifecycle": "active",
+      "listings": {}
+    },
+    {
+      "serviceId": "SWF",
+      "enumName": "Swf",
+      "ordinal": 42,
+      "cliName": "swf",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "swf"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "swf"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Hobby"
+          ]
+        },
+        "localstack-legacy": {
+          "keys": [
+            "swf"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "EC2",
+      "enumName": "Ec2",
+      "ordinal": 43,
+      "cliName": "ec2",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "ec2"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "ec2"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Hobby"
+          ]
+        },
+        "localstack-legacy": {
+          "keys": [
+            "ec2"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "ElastiCache",
+      "enumName": "ElastiCache",
+      "ordinal": 44,
+      "cliName": "elasticache",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "elasticache"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "elasticache"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Base"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "KMS",
+      "enumName": "Kms",
+      "ordinal": 45,
+      "cliName": "kms",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "kms"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "kms"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Hobby"
+          ]
+        },
+        "localstack-legacy": {
+          "keys": [
+            "kms"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "EMR",
+      "enumName": "Emr",
+      "ordinal": 46,
+      "cliName": "emr",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "elasticmapreduce"
+          ],
+          "via": "rule",
+          "configKey": "emr"
+        },
+        "localstack-current": {
+          "keys": [
+            "emr"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Ultimate"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "ECS",
+      "enumName": "Ecs",
+      "ordinal": 47,
+      "cliName": "ecs",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "ecs"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "ecs"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Base"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "EKS",
+      "enumName": "Eks",
+      "ordinal": 48,
+      "cliName": "eks",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "eks"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "eks"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Ultimate"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "XRay",
+      "enumName": "XRay",
+      "ordinal": 49,
+      "cliName": "xray",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "xray"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "xray"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Ultimate"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "Elastic Beanstalk",
+      "enumName": "ElasticBeanstalk",
+      "ordinal": 50,
+      "cliName": "elasticbeanstalk",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "elasticbeanstalk"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "elasticbeanstalk"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Ultimate"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "AppSync",
+      "enumName": "AppSync",
+      "ordinal": 51,
+      "cliName": "appsync",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "appsync"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "appsync"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Ultimate"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "CloudFront",
+      "enumName": "CloudFront",
+      "ordinal": 52,
+      "cliName": "cloudfront",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "cloudfront"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "cloudfront"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Base",
+            "Ultimate"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "Athena",
+      "enumName": "Athena",
+      "ordinal": 53,
+      "cliName": "athena",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "athena"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "athena"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Ultimate"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "Glue",
+      "enumName": "Glue",
+      "ordinal": 54,
+      "cliName": "glue",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "glue"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "glue"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Ultimate"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "SageMaker",
+      "enumName": "SageMaker",
+      "ordinal": 55,
+      "cliName": "sagemaker",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "sagemaker"
+          ],
+          "via": "alias",
+          "aliasId": "vendorKeys/floci/sagemaker"
+        },
+        "localstack-current": {
+          "keys": [
+            "sagemaker"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Ultimate"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "SageMaker Runtime",
+      "enumName": "SageMakerRuntime",
+      "ordinal": 56,
+      "cliName": "sagemaker-runtime",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "sagemaker"
+          ],
+          "via": "alias",
+          "aliasId": "vendorKeys/floci/sagemaker"
+        },
+        "localstack-current": {
+          "keys": [
+            "sagemaker-runtime"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Ultimate"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "ECR",
+      "enumName": "Ecr",
+      "ordinal": 57,
+      "cliName": "ecr",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "ecr"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "ecr"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Base"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "QLDB",
+      "enumName": "Qldb",
+      "ordinal": 58,
+      "cliName": "qldb",
+      "lifecycle": "removedFromAwsSdk",
+      "listings": {}
+    },
+    {
+      "serviceId": "QLDB Session",
+      "enumName": "QldbSession",
+      "ordinal": 59,
+      "cliName": "qldb-session",
+      "lifecycle": "removedFromAwsSdk",
+      "listings": {}
+    },
+    {
+      "serviceId": "CloudTrail",
+      "enumName": "CloudTrail",
+      "ordinal": 60,
+      "cliName": "cloudtrail",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "cloudtrail"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "cloudtrail"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Ultimate"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "Glacier",
+      "enumName": "Glacier",
+      "ordinal": 61,
+      "cliName": "glacier",
+      "lifecycle": "active",
+      "listings": {
+        "localstack-current": {
+          "keys": [
+            "glacier"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Ultimate"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "Batch",
+      "enumName": "Batch",
+      "ordinal": 62,
+      "cliName": "batch",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "batch"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "batch"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Ultimate"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "Organizations",
+      "enumName": "Organizations",
+      "ordinal": 63,
+      "cliName": "organizations",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "organizations"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "organizations"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Ultimate"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "Auto Scaling",
+      "enumName": "AutoScaling",
+      "ordinal": 64,
+      "cliName": "autoscaling",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "autoscaling"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "autoscaling"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Base"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "MediaStore",
+      "enumName": "MediaStore",
+      "ordinal": 65,
+      "cliName": "mediastore",
+      "lifecycle": "active",
+      "listings": {}
+    },
+    {
+      "serviceId": "MediaStore Data",
+      "enumName": "MediaStoreData",
+      "ordinal": 66,
+      "cliName": "mediastore-data",
+      "lifecycle": "active",
+      "listings": {}
+    },
+    {
+      "serviceId": "Transfer",
+      "enumName": "Transfer",
+      "ordinal": 67,
+      "cliName": "transfer",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "transfer"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "transfer"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Ultimate"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "ACM",
+      "enumName": "Acm",
+      "ordinal": 68,
+      "cliName": "acm",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "acm"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "acm"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Hobby"
+          ]
+        },
+        "localstack-legacy": {
+          "keys": [
+            "acm"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "CodeCommit",
+      "enumName": "CodeCommit",
+      "ordinal": 69,
+      "cliName": "codecommit",
+      "lifecycle": "active",
+      "listings": {
+        "localstack-current": {
+          "keys": [
+            "codecommit"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Base"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "Kinesis Analytics",
+      "enumName": "KinesisAnalytics",
+      "ordinal": 70,
+      "cliName": "kinesisanalytics",
+      "lifecycle": "active",
+      "listings": {
+        "localstack-current": {
+          "keys": [
+            "kinesisanalytics"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "Kinesis Analytics V2",
+      "enumName": "KinesisAnalyticsV2",
+      "ordinal": 71,
+      "cliName": "kinesisanalyticsv2",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "kinesisanalytics"
+          ],
+          "via": "alias",
+          "aliasId": "vendorKeys/floci/kinesisanalytics"
+        },
+        "localstack-current": {
+          "keys": [
+            "kinesisanalyticsv2"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Ultimate"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "Amplify",
+      "enumName": "Amplify",
+      "ordinal": 72,
+      "cliName": "amplify",
+      "lifecycle": "active",
+      "listings": {
+        "localstack-current": {
+          "keys": [
+            "amplify"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Ultimate"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "Application Auto Scaling",
+      "enumName": "ApplicationAutoscaling",
+      "ordinal": 73,
+      "cliName": "application-autoscaling",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "application-autoscaling"
+          ],
+          "via": "rule",
+          "configKey": "applicationautoscaling"
+        },
+        "localstack-current": {
+          "keys": [
+            "application-autoscaling"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Base"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "Kafka",
+      "enumName": "Kafka",
+      "ordinal": 74,
+      "cliName": "kafka",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "kafka"
+          ],
+          "via": "rule",
+          "configKey": "msk"
+        },
+        "localstack-current": {
+          "keys": [
+            "kafka"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Ultimate"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "ApiGatewayManagementApi",
+      "enumName": "ApiGatewayManagementApi",
+      "ordinal": 75,
+      "cliName": "apigatewaymanagementapi",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "apigatewayv2"
+          ],
+          "via": "alias",
+          "aliasId": "vendorKeys/floci/apigatewayv2"
+        },
+        "localstack-current": {
+          "keys": [
+            "apigatewaymanagementapi"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Hobby",
+            "Base"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "Timestream Query",
+      "enumName": "TimeStreamQuery",
+      "ordinal": 76,
+      "cliName": "timestream-query",
+      "lifecycle": "active",
+      "listings": {
+        "localstack-current": {
+          "keys": [
+            "timestream-query"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Ultimate"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "Timestream Write",
+      "enumName": "TimeStreamWrite",
+      "ordinal": 77,
+      "cliName": "timestream-write",
+      "lifecycle": "active",
+      "listings": {
+        "localstack-current": {
+          "keys": [
+            "timestream-write"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Ultimate"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "S3 Control",
+      "enumName": "S3Control",
+      "ordinal": 78,
+      "cliName": "s3control",
+      "lifecycle": "active",
+      "listings": {
+        "localstack-current": {
+          "keys": [
+            "s3control"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Hobby"
+          ]
+        },
+        "localstack-legacy": {
+          "keys": [
+            "s3control"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "Elastic Load Balancing v2",
+      "enumName": "ElbV2",
+      "ordinal": 79,
+      "cliName": "elbv2",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "elasticloadbalancing"
+          ],
+          "via": "alias",
+          "aliasId": "vendorKeys/floci/elasticloadbalancing",
+          "configKey": "elbv2"
+        },
+        "localstack-current": {
+          "keys": [
+            "elbv2"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Base"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "Support",
+      "enumName": "Support",
+      "ordinal": 80,
+      "cliName": "support",
+      "lifecycle": "active",
+      "listings": {
+        "localstack-current": {
+          "keys": [
+            "support"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Hobby"
+          ]
+        },
+        "localstack-legacy": {
+          "keys": [
+            "support"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "Neptune",
+      "enumName": "Neptune",
+      "ordinal": 81,
+      "cliName": "neptune",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "neptune"
+          ],
+          "via": "alias",
+          "aliasId": "vendorKeys/floci/neptune"
+        },
+        "localstack-current": {
+          "keys": [
+            "neptune"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Ultimate"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "DocDB",
+      "enumName": "DocDb",
+      "ordinal": 82,
+      "cliName": "docdb",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "docdb"
+          ],
+          "via": "alias",
+          "aliasId": "vendorKeys/floci/docdb"
+        },
+        "localstack-current": {
+          "keys": [
+            "docdb"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Ultimate"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "ServiceDiscovery",
+      "enumName": "ServiceDiscovery",
+      "ordinal": 83,
+      "cliName": "servicediscovery",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "servicediscovery"
+          ],
+          "via": "rule",
+          "configKey": "cloudmap"
+        },
+        "localstack-current": {
+          "keys": [
+            "servicediscovery"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Ultimate"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "ServerlessApplicationRepository",
+      "enumName": "ServerlessApplicationRepository",
+      "ordinal": 84,
+      "cliName": "serverlessrepo",
+      "lifecycle": "active",
+      "listings": {
+        "localstack-current": {
+          "keys": [
+            "serverlessrepo"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Ultimate"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "AppConfig",
+      "enumName": "AppConfig",
+      "ordinal": 85,
+      "cliName": "appconfig",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "appconfig"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "appconfig"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Base"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "Cost Explorer",
+      "enumName": "CostExplorer",
+      "ordinal": 86,
+      "cliName": "ce",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "ce"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "ce"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Ultimate"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "MediaConvert",
+      "enumName": "MediaConvert",
+      "ordinal": 87,
+      "cliName": "mediaconvert",
+      "lifecycle": "active",
+      "listings": {
+        "localstack-current": {
+          "keys": [
+            "mediaconvert"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Ultimate"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "Resource Groups Tagging API",
+      "enumName": "ResourceGroupsTaggingApi",
+      "ordinal": 88,
+      "cliName": "resourcegroupstaggingapi",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "tagging"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "resourcegroupstaggingapi"
+          ],
+          "via": "rule"
+        },
+        "localstack-legacy": {
+          "keys": [
+            "resourcegroupstaggingapi"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "Resource Groups",
+      "enumName": "ResourceGroups",
+      "ordinal": 89,
+      "cliName": "resource-groups",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "resource-groups"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "resource-groups"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Hobby"
+          ]
+        },
+        "localstack-legacy": {
+          "keys": [
+            "resource-groups"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "EFS",
+      "enumName": "Efs",
+      "ordinal": 90,
+      "cliName": "efs",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "efs"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "efs"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Ultimate"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "Backup",
+      "enumName": "Backup",
+      "ordinal": 91,
+      "cliName": "backup",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "backup"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "backup"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Ultimate"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "LakeFormation",
+      "enumName": "LakeFormation",
+      "ordinal": 92,
+      "cliName": "lakeformation",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "lakeformation"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "lakeformation"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Ultimate"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "WAF",
+      "enumName": "Waf",
+      "ordinal": 93,
+      "cliName": "waf",
+      "lifecycle": "active",
+      "listings": {}
+    },
+    {
+      "serviceId": "WAFV2",
+      "enumName": "WafV2",
+      "ordinal": 94,
+      "cliName": "wafv2",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "wafv2"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "wafv2"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Ultimate"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "Config Service",
+      "enumName": "ConfigService",
+      "ordinal": 95,
+      "cliName": "config",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "config"
+          ],
+          "via": "rule",
+          "configKey": "configservice"
+        },
+        "localstack-current": {
+          "keys": [
+            "config"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Hobby"
+          ]
+        },
+        "localstack-legacy": {
+          "keys": [
+            "config"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "MWAA",
+      "enumName": "Mwaa",
+      "ordinal": 96,
+      "cliName": "mwaa",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "mwaa"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "mwaa"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Ultimate"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "EventBridge",
+      "enumName": "EventBridge",
+      "ordinal": 97,
+      "cliName": "events",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "events"
+          ],
+          "via": "alias",
+          "aliasId": "vendorKeys/floci/events",
+          "configKey": "eventbridge"
+        },
+        "localstack-current": {
+          "keys": [
+            "events"
+          ],
+          "via": "alias",
+          "aliasId": "vendorKeys/localstack-current/events",
+          "minimumPlans": [
+            "Hobby"
+          ]
+        },
+        "localstack-legacy": {
+          "keys": [
+            "events"
+          ],
+          "via": "alias",
+          "aliasId": "vendorKeys/localstack-legacy/events"
+        }
+      }
+    },
+    {
+      "serviceId": "fis",
+      "enumName": "Fis",
+      "ordinal": 98,
+      "cliName": "fis",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "fis"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "fis"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Ultimate"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "Marketplace Metering",
+      "enumName": "MarketplaceMetering",
+      "ordinal": 99,
+      "cliName": "meteringmarketplace",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "marketplace"
+          ],
+          "via": "alias",
+          "aliasId": "vendorKeys/floci/marketplace"
+        }
+      }
+    },
+    {
+      "serviceId": "Transcribe",
+      "enumName": "Transcribe",
+      "ordinal": 100,
+      "cliName": "transcribe",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "transcribe"
+          ],
+          "via": "alias",
+          "aliasId": "vendorKeys/floci/transcribe"
+        },
+        "localstack-current": {
+          "keys": [
+            "transcribe"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Hobby"
+          ]
+        },
+        "localstack-legacy": {
+          "keys": [
+            "transcribe"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "mq",
+      "enumName": "Mq",
+      "ordinal": 101,
+      "cliName": "mq",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "mq"
+          ],
+          "via": "rule",
+          "configKey": "amazonmq"
+        },
+        "localstack-current": {
+          "keys": [
+            "mq"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Base"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "EMR Serverless",
+      "enumName": "EmrServerless",
+      "ordinal": 102,
+      "cliName": "emr-serverless",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "emr-serverless"
+          ],
+          "via": "rule",
+          "configKey": "emrserverless"
+        },
+        "localstack-current": {
+          "keys": [
+            "emr-serverless"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Ultimate"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "Appflow",
+      "enumName": "Appflow",
+      "ordinal": 103,
+      "cliName": "appflow",
+      "lifecycle": "active",
+      "listings": {}
+    },
+    {
+      "serviceId": "Keyspaces",
+      "enumName": "Keyspaces",
+      "ordinal": 104,
+      "cliName": "keyspaces",
+      "lifecycle": "active",
+      "listings": {}
+    },
+    {
+      "serviceId": "Scheduler",
+      "enumName": "Scheduler",
+      "ordinal": 105,
+      "cliName": "scheduler",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "scheduler"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "scheduler"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Hobby"
+          ]
+        },
+        "localstack-legacy": {
+          "keys": [
+            "scheduler"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "RAM",
+      "enumName": "Ram",
+      "ordinal": 106,
+      "cliName": "ram",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "ram"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "ram"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Ultimate"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "AppConfigData",
+      "enumName": "AppConfigData",
+      "ordinal": 107,
+      "cliName": "appconfigdata",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "appconfigdata"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "appconfigdata"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Base"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "Pinpoint",
+      "enumName": "Pinpoint",
+      "ordinal": 108,
+      "cliName": "pinpoint",
+      "lifecycle": "active",
+      "listings": {}
+    },
+    {
+      "serviceId": "Pipes",
+      "enumName": "Pipes",
+      "ordinal": 109,
+      "cliName": "pipes",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "pipes"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "pipes"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Ultimate"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "Account",
+      "enumName": "Account",
+      "ordinal": 110,
+      "cliName": "account",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "account"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "account"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Ultimate"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "ACM PCA",
+      "enumName": "ACMPCA",
+      "ordinal": 111,
+      "cliName": "acm-pca",
+      "lifecycle": "active",
+      "listings": {
+        "localstack-current": {
+          "keys": [
+            "acm-pca"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Ultimate"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "Bedrock",
+      "enumName": "Bedrock",
+      "ordinal": 112,
+      "cliName": "bedrock",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "bedrock"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "bedrock"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Ultimate"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "CloudControl",
+      "enumName": "CloudControl",
+      "ordinal": 113,
+      "cliName": "cloudcontrol",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "cloudcontrol"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "cloudcontrol"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Hobby"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "CodeBuild",
+      "enumName": "CodeBuild",
+      "ordinal": 114,
+      "cliName": "codebuild",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "codebuild"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "codebuild"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Base"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "CodeConnections",
+      "enumName": "CodeConnections",
+      "ordinal": 115,
+      "cliName": "codeconnections",
+      "lifecycle": "active",
+      "listings": {
+        "localstack-current": {
+          "keys": [
+            "codeconnections"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Base"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "CodeDeploy",
+      "enumName": "CodeDeploy",
+      "ordinal": 116,
+      "cliName": "codedeploy",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "codedeploy"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "codedeploy"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Ultimate"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "CodePipeline",
+      "enumName": "CodePipeline",
+      "ordinal": 117,
+      "cliName": "codepipeline",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "codepipeline"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "codepipeline"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Ultimate"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "Elastic Transcoder",
+      "enumName": "ElasticTranscoder",
+      "ordinal": 118,
+      "cliName": "elastictranscoder",
+      "lifecycle": "removedFromAwsSdk",
+      "listings": {
+        "localstack-current": {
+          "keys": [
+            "elastictranscoder"
+          ],
+          "via": "alias",
+          "aliasId": "vendorKeys/localstack-current/elastictranscoder"
+        }
+      }
+    },
+    {
+      "serviceId": "MemoryDB",
+      "enumName": "MemoryDb",
+      "ordinal": 119,
+      "cliName": "memorydb",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "memorydb"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "memorydb"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Ultimate"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "Shield",
+      "enumName": "Shield",
+      "ordinal": 120,
+      "cliName": "shield",
+      "lifecycle": "active",
+      "listings": {
+        "localstack-current": {
+          "keys": [
+            "shield"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Ultimate"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "VerifiedPermissions",
+      "enumName": "VerifiedPermissions",
+      "ordinal": 121,
+      "cliName": "verifiedpermissions",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "verifiedpermissions"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "verifiedpermissions"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Ultimate"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "DSQL",
+      "enumName": "Dsql",
+      "ordinal": 122,
+      "cliName": "dsql",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "dsql"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "dsql"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "S3Tables",
+      "enumName": "S3Tables",
+      "ordinal": 123,
+      "cliName": "s3tables",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "s3tables"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "s3tables"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "Bedrock Runtime",
+      "enumName": "BedrockRuntime",
+      "ordinal": 124,
+      "cliName": "bedrock-runtime",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "bedrock-runtime"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "bedrock-runtime"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Ultimate"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "codeartifact",
+      "enumName": "CodeArtifact",
+      "ordinal": 125,
+      "cliName": "codeartifact",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "codeartifact"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "codeartifact"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Base"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "Database Migration Service",
+      "enumName": "DatabaseMigrationService",
+      "ordinal": 126,
+      "cliName": "dms",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "dms"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "dms"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Ultimate"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "identitystore",
+      "enumName": "IdentityStore",
+      "ordinal": 127,
+      "cliName": "identitystore",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "identitystore"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "identitystore"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Ultimate"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "ManagedBlockchain",
+      "enumName": "ManagedBlockchain",
+      "ordinal": 128,
+      "cliName": "managedblockchain",
+      "lifecycle": "active",
+      "listings": {
+        "localstack-current": {
+          "keys": [
+            "managedblockchain"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Ultimate"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "SSO Admin",
+      "enumName": "SsoAdmin",
+      "ordinal": 129,
+      "cliName": "sso-admin",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "sso"
+          ],
+          "via": "alias",
+          "aliasId": "vendorKeys/floci/sso",
+          "configKey": "ssoadmin"
+        },
+        "localstack-current": {
+          "keys": [
+            "sso-admin"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Ultimate"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "Textract",
+      "enumName": "Textract",
+      "ordinal": 130,
+      "cliName": "textract",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "textract"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "textract"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Ultimate"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "Lambda Web",
+      "enumName": "LambdaWeb",
+      "ordinal": 131,
+      "cliName": "lambda-web",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "lambda"
+          ],
+          "via": "alias",
+          "aliasId": "vendorKeys/floci/lambda"
+        },
+        "localstack-current": {
+          "keys": [
+            "lambda-web"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Hobby"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "S3Files",
+      "enumName": "S3Files",
+      "ordinal": 132,
+      "cliName": "s3files",
+      "lifecycle": "active",
+      "listings": {
+        "localstack-current": {
+          "keys": [
+            "s3files"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Ultimate"
+          ]
+        }
+      }
+    }
+  ]
+}

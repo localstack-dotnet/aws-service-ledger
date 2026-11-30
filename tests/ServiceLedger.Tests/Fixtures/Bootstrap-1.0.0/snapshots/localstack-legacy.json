@@ -1,0 +1,120 @@
+{
+  "source": "localstack-legacy",
+  "ref": "4.14.0",
+  "capturedAt": "2026-11-29",
+  "vendor": {
+    "product": "LocalStack for AWS",
+    "sourceKind": "health-snapshot",
+    "version": "4.14.0",
+    "imageReference": "localstack/localstack:4.14.0",
+    "capturedAt": "2026-11-29",
+    "membershipSource": false
+  },
+  "entries": [
+    {
+      "key": "acm"
+    },
+    {
+      "key": "apigateway"
+    },
+    {
+      "key": "cloudformation"
+    },
+    {
+      "key": "cloudwatch"
+    },
+    {
+      "key": "config"
+    },
+    {
+      "key": "dynamodb"
+    },
+    {
+      "key": "dynamodbstreams"
+    },
+    {
+      "key": "ec2"
+    },
+    {
+      "key": "es"
+    },
+    {
+      "key": "events"
+    },
+    {
+      "key": "firehose"
+    },
+    {
+      "key": "iam"
+    },
+    {
+      "key": "kinesis"
+    },
+    {
+      "key": "kms"
+    },
+    {
+      "key": "lambda"
+    },
+    {
+      "key": "logs"
+    },
+    {
+      "key": "opensearch"
+    },
+    {
+      "key": "redshift"
+    },
+    {
+      "key": "resource-groups"
+    },
+    {
+      "key": "resourcegroupstaggingapi"
+    },
+    {
+      "key": "route53"
+    },
+    {
+      "key": "route53resolver"
+    },
+    {
+      "key": "s3"
+    },
+    {
+      "key": "s3control"
+    },
+    {
+      "key": "scheduler"
+    },
+    {
+      "key": "secretsmanager"
+    },
+    {
+      "key": "ses"
+    },
+    {
+      "key": "sns"
+    },
+    {
+      "key": "sqs"
+    },
+    {
+      "key": "ssm"
+    },
+    {
+      "key": "stepfunctions"
+    },
+    {
+      "key": "sts"
+    },
+    {
+      "key": "support"
+    },
+    {
+      "key": "swf"
+    },
+    {
+      "key": "transcribe"
+    }
+  ]
+}

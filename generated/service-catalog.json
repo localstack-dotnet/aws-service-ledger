@@ -3053,7 +3053,8 @@
           "keys": [
             "sso"
           ],
-          "via": "rule",
+          "via": "alias",
+          "aliasId": "vendorKeys/floci/sso",
           "configKey": "ssoadmin"
         },
         "localstack-current": {

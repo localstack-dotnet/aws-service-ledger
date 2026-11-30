@@ -42,7 +42,7 @@ jobs:
               break
             fi
           done <<< "$tags"
-          if [[ ${#args[@]} -eq 1 && -f sources/bootstrap-ledger.json ]]; then
+          if [[ ${#args[@]} -eq 1 ]]; then
             args+=(sources/bootstrap-ledger.json)
           fi
           dotnet run --project src/ServiceLedger -c Release --no-build -- "${args[@]}"

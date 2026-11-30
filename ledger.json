@@ -4175,7 +4175,8 @@
           "keys": [
             "sso"
           ],
-          "via": "rule",
+          "via": "alias",
+          "aliasId": "vendorKeys/floci/sso",
           "configKey": "ssoadmin"
         },
         "localstack-current": {
@@ -4188,6 +4189,9 @@
           ]
         }
       },
+      "aliases": [
+        "vendorKeys/floci/sso"
+      ],
       "addedIn": "1.0.0"
     },
     {

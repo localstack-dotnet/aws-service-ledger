@@ -1,0 +1,2268 @@
+{
+  "source": "botocore",
+  "ref": "1.44.15",
+  "integrity": "ba3471b9469e977642d72aea8df476b4dd26b2d1",
+  "capturedAt": "2026-11-30",
+  "entries": [
+    {
+      "directory": "abuse-signal",
+      "serviceId": "Abuse Signal",
+      "endpointPrefix": "abuse"
+    },
+    {
+      "directory": "accessanalyzer",
+      "serviceId": "AccessAnalyzer",
+      "endpointPrefix": "access-analyzer"
+    },
+    {
+      "directory": "account",
+      "serviceId": "Account",
+      "endpointPrefix": "account"
+    },
+    {
+      "directory": "account-access",
+      "serviceId": "Account Access",
+      "endpointPrefix": "account-access"
+    },
+    {
+      "directory": "account-access-runtime",
+      "serviceId": "Account Access Runtime",
+      "endpointPrefix": "account-access-runtime"
+    },
+    {
+      "directory": "acm",
+      "serviceId": "ACM",
+      "endpointPrefix": "acm"
+    },
+    {
+      "directory": "acm-pca",
+      "serviceId": "ACM PCA",
+      "endpointPrefix": "acm-pca"
+    },
+    {
+      "directory": "agent-discovery",
+      "serviceId": "Agent Discovery",
+      "endpointPrefix": "agent-discovery"
+    },
+    {
+      "directory": "agent-registry",
+      "serviceId": "Agent Registry",
+      "endpointPrefix": "agent-registry"
+    },
+    {
+      "directory": "agent-registry-control",
+      "serviceId": "Agent Registry Control",
+      "endpointPrefix": "agent-registry-control"
+    },
+    {
+      "directory": "aiops",
+      "serviceId": "AIOps",
+      "endpointPrefix": "aiops"
+    },
+    {
+      "directory": "amp",
+      "serviceId": "amp",
+      "endpointPrefix": "aps"
+    },
+    {
+      "directory": "amplify",
+      "serviceId": "Amplify",
+      "endpointPrefix": "amplify"
+    },
+    {
+      "directory": "amplifybackend",
+      "serviceId": "AmplifyBackend",
+      "endpointPrefix": "amplifybackend"
+    },
+    {
+      "directory": "amplifyuibuilder",
+      "serviceId": "AmplifyUIBuilder",
+      "endpointPrefix": "amplifyuibuilder"
+    },
+    {
+      "directory": "apigateway",
+      "serviceId": "API Gateway",
+      "endpointPrefix": "apigateway"
+    },
+    {
+      "directory": "apigatewaymanagementapi",
+      "serviceId": "ApiGatewayManagementApi",
+      "endpointPrefix": "execute-api"
+    },
+    {
+      "directory": "apigatewayv2",
+      "serviceId": "ApiGatewayV2",
+      "endpointPrefix": "apigateway"
+    },
+    {
+      "directory": "apiportal",
+      "serviceId": "APIPortal",
+      "endpointPrefix": "apiportal"
+    },
+    {
+      "directory": "appconfig",
+      "serviceId": "AppConfig",
+      "endpointPrefix": "appconfig"
+    },
+    {
+      "directory": "appconfigcloudextension",
+      "serviceId": "AppConfigCloudExtension",
+      "endpointPrefix": "appconfigcloudextension"
+    },
+    {
+      "directory": "appconfigdata",
+      "serviceId": "AppConfigData",
+      "endpointPrefix": "appconfigdata"
+    },
+    {
+      "directory": "appfabric",
+      "serviceId": "AppFabric",
+      "endpointPrefix": "appfabric"
+    },
+    {
+      "directory": "appflow",
+      "serviceId": "Appflow",
+      "endpointPrefix": "appflow"
+    },
+    {
+      "directory": "appintegrations",
+      "serviceId": "AppIntegrations",
+      "endpointPrefix": "app-integrations"
+    },
+    {
+      "directory": "application-autoscaling",
+      "serviceId": "Application Auto Scaling",
+      "endpointPrefix": "application-autoscaling"
+    },
+    {
+      "directory": "application-insights",
+      "serviceId": "Application Insights",
+      "endpointPrefix": "applicationinsights"
+    },
+    {
+      "directory": "application-signals",
+      "serviceId": "Application Signals",
+      "endpointPrefix": "application-signals"
+    },
+    {
+      "directory": "applicationcostprofiler",
+      "serviceId": "ApplicationCostProfiler",
+      "endpointPrefix": "application-cost-profiler"
+    },
+    {
+      "directory": "appmesh",
+      "serviceId": "App Mesh",
+      "endpointPrefix": "appmesh"
+    },
+    {
+      "directory": "appmonetization",
+      "serviceId": "AppMonetization",
+      "endpointPrefix": "appmonetization"
+    },
+    {
+      "directory": "apprunner",
+      "serviceId": "AppRunner",
+      "endpointPrefix": "apprunner"
+    },
+    {
+      "directory": "appstream",
+      "serviceId": "AppStream",
+      "endpointPrefix": "appstream2"
+    },
+    {
+      "directory": "appsync",
+      "serviceId": "AppSync",
+      "endpointPrefix": "appsync"
+    },
+    {
+      "directory": "arc-region-switch",
+      "serviceId": "ARC Region switch",
+      "endpointPrefix": "arc-region-switch"
+    },
+    {
+      "directory": "arc-zonal-shift",
+      "serviceId": "ARC Zonal Shift",
+      "endpointPrefix": "arc-zonal-shift"
+    },
+    {
+      "directory": "artifact",
+      "serviceId": "Artifact",
+      "endpointPrefix": "artifact"
+    },
+    {
+      "directory": "athena",
+      "serviceId": "Athena",
+      "endpointPrefix": "athena"
+    },
+    {
+      "directory": "auditmanager",
+      "serviceId": "AuditManager",
+      "endpointPrefix": "auditmanager"
+    },
+    {
+      "directory": "autoscaling",
+      "serviceId": "Auto Scaling",
+      "endpointPrefix": "autoscaling"
+    },
+    {
+      "directory": "autoscaling-plans",
+      "serviceId": "Auto Scaling Plans",
+      "endpointPrefix": "autoscaling-plans"
+    },
+    {
+      "directory": "b2bi",
+      "serviceId": "b2bi",
+      "endpointPrefix": "b2bi"
+    },
+    {
+      "directory": "backup",
+      "serviceId": "Backup",
+      "endpointPrefix": "backup"
+    },
+    {
+      "directory": "backup-external",
+      "serviceId": "Backup External",
+      "endpointPrefix": "backup-external"
+    },
+    {
+      "directory": "backup-gateway",
+      "serviceId": "Backup Gateway",
+      "endpointPrefix": "backup-gateway"
+    },
+    {
+      "directory": "backupsearch",
+      "serviceId": "BackupSearch",
+      "endpointPrefix": "backup-search"
+    },
+    {
+      "directory": "batch",
+      "serviceId": "Batch",
+      "endpointPrefix": "batch"
+    },
+    {
+      "directory": "bcm-dashboards",
+      "serviceId": "BCM Dashboards",
+      "endpointPrefix": "bcm-dashboards"
+    },
+    {
+      "directory": "bcm-data-exports",
+      "serviceId": "BCM Data Exports",
+      "endpointPrefix": "bcm-data-exports"
+    },
+    {
+      "directory": "bcm-pricing-calculator",
+      "serviceId": "BCM Pricing Calculator",
+      "endpointPrefix": "bcm-pricing-calculator"
+    },
+    {
+      "directory": "bcm-recommended-actions",
+      "serviceId": "BCM Recommended Actions",
+      "endpointPrefix": "bcm-recommended-actions"
+    },
+    {
+      "directory": "bedrock",
+      "serviceId": "Bedrock",
+      "endpointPrefix": "bedrock"
+    },
+    {
+      "directory": "bedrock-agent",
+      "serviceId": "Bedrock Agent",
+      "endpointPrefix": "bedrock-agent"
+    },
+    {
+      "directory": "bedrock-agent-runtime",
+      "serviceId": "Bedrock Agent Runtime",
+      "endpointPrefix": "bedrock-agent-runtime"
+    },
+    {
+      "directory": "bedrock-agentcore",
+      "serviceId": "Bedrock AgentCore",
+      "endpointPrefix": "bedrock-agentcore"
+    },
+    {
+      "directory": "bedrock-agentcore-control",
+      "serviceId": "Bedrock AgentCore Control",
+      "endpointPrefix": "bedrock-agentcore-control"
+    },
+    {
+      "directory": "bedrock-data-automation",
+      "serviceId": "Bedrock Data Automation",
+      "endpointPrefix": "bedrock-data-automation"
+    },
+    {
+      "directory": "bedrock-data-automation-runtime",
+      "serviceId": "Bedrock Data Automation Runtime",
+      "endpointPrefix": "bedrock-data-automation-runtime"
+    },
+    {
+      "directory": "bedrock-runtime",
+      "serviceId": "Bedrock Runtime",
+      "endpointPrefix": "bedrock-runtime"
+    },
+    {
+      "directory": "billing",
+      "serviceId": "Billing",
+      "endpointPrefix": "billing"
+    },
+    {
+      "directory": "billingconductor",
+      "serviceId": "billingconductor",
+      "endpointPrefix": "billingconductor"
+    },
+    {
+      "directory": "braket",
+      "serviceId": "Braket",
+      "endpointPrefix": "braket"
+    },
+    {
+      "directory": "budgets",
+      "serviceId": "Budgets",
+      "endpointPrefix": "budgets"
+    },
+    {
+      "directory": "ce",
+      "serviceId": "Cost Explorer",
+      "endpointPrefix": "ce"
+    },
+    {
+      "directory": "chatbot",
+      "serviceId": "chatbot",
+      "endpointPrefix": "chatbot"
+    },
+    {
+      "directory": "chime",
+      "serviceId": "Chime",
+      "endpointPrefix": "chime"
+    },
+    {
+      "directory": "chime-sdk-identity",
+      "serviceId": "Chime SDK Identity",
+      "endpointPrefix": "identity-chime"
+    },
+    {
+      "directory": "chime-sdk-media-pipelines",
+      "serviceId": "Chime SDK Media Pipelines",
+      "endpointPrefix": "media-pipelines-chime"
+    },
+    {
+      "directory": "chime-sdk-meetings",
+      "serviceId": "Chime SDK Meetings",
+      "endpointPrefix": "meetings-chime"
+    },
+    {
+      "directory": "chime-sdk-messaging",
+      "serviceId": "Chime SDK Messaging",
+      "endpointPrefix": "messaging-chime"
+    },
+    {
+      "directory": "chime-sdk-voice",
+      "serviceId": "Chime SDK Voice",
+      "endpointPrefix": "voice-chime"
+    },
+    {
+      "directory": "cleanrooms",
+      "serviceId": "CleanRooms",
+      "endpointPrefix": "cleanrooms"
+    },
+    {
+      "directory": "cleanroomsml",
+      "serviceId": "CleanRoomsML",
+      "endpointPrefix": "cleanrooms-ml"
+    },
+    {
+      "directory": "cloud9",
+      "serviceId": "Cloud9",
+      "endpointPrefix": "cloud9"
+    },
+    {
+      "directory": "cloudcontrol",
+      "serviceId": "CloudControl",
+      "endpointPrefix": "cloudcontrolapi"
+    },
+    {
+      "directory": "clouddirectory",
+      "serviceId": "CloudDirectory",
+      "endpointPrefix": "clouddirectory"
+    },
+    {
+      "directory": "cloudextensions",
+      "serviceId": "CloudExtensions",
+      "endpointPrefix": "cloudextensions"
+    },
+    {
+      "directory": "cloudformation",
+      "serviceId": "CloudFormation",
+      "endpointPrefix": "cloudformation"
+    },
+    {
+      "directory": "cloudfront",
+      "serviceId": "CloudFront",
+      "endpointPrefix": "cloudfront"
+    },
+    {
+      "directory": "cloudfront-keyvaluestore",
+      "serviceId": "CloudFront KeyValueStore",
+      "endpointPrefix": "cloudfront-keyvaluestore"
+    },
+    {
+      "directory": "cloudhsm",
+      "serviceId": "CloudHSM",
+      "endpointPrefix": "cloudhsm"
+    },
+    {
+      "directory": "cloudhsmv2",
+      "serviceId": "CloudHSM V2",
+      "endpointPrefix": "cloudhsmv2"
+    },
+    {
+      "directory": "cloudsearch",
+      "serviceId": "CloudSearch",
+      "endpointPrefix": "cloudsearch"
+    },
+    {
+      "directory": "cloudsearchdomain",
+      "serviceId": "CloudSearch Domain",
+      "endpointPrefix": "cloudsearchdomain"
+    },
+    {
+      "directory": "cloudtrail",
+      "serviceId": "CloudTrail",
+      "endpointPrefix": "cloudtrail"
+    },
+    {
+      "directory": "cloudtrail-data",
+      "serviceId": "CloudTrail Data",
+      "endpointPrefix": "cloudtrail-data"
+    },
+    {
+      "directory": "cloudwatch",
+      "serviceId": "CloudWatch",
+      "endpointPrefix": "monitoring"
+    },
+    {
+      "directory": "cloudwatchomni",
+      "serviceId": "CloudWatchOmni",
+      "endpointPrefix": "cloudwatch-omni"
+    },
+    {
+      "directory": "codeartifact",
+      "serviceId": "codeartifact",
+      "endpointPrefix": "codeartifact"
+    },
+    {
+      "directory": "codebuild",
+      "serviceId": "CodeBuild",
+      "endpointPrefix": "codebuild"
+    },
+    {
+      "directory": "codecatalyst",
+      "serviceId": "CodeCatalyst",
+      "endpointPrefix": "codecatalyst"
+    },
+    {
+      "directory": "codecommit",
+      "serviceId": "CodeCommit",
+      "endpointPrefix": "codecommit"
+    },
+    {
+      "directory": "codeconnections",
+      "serviceId": "CodeConnections",
+      "endpointPrefix": "codeconnections"
+    },
+    {
+      "directory": "codedeploy",
+      "serviceId": "CodeDeploy",
+      "endpointPrefix": "codedeploy"
+    },
+    {
+      "directory": "codeguru-reviewer",
+      "serviceId": "CodeGuru Reviewer",
+      "endpointPrefix": "codeguru-reviewer"
+    },
+    {
+      "directory": "codeguru-security",
+      "serviceId": "CodeGuru Security",
+      "endpointPrefix": "codeguru-security"
+    },
+    {
+      "directory": "codeguruprofiler",
+      "serviceId": "CodeGuruProfiler",
+      "endpointPrefix": "codeguru-profiler"
+    },
+    {
+      "directory": "codepipeline",
+      "serviceId": "CodePipeline",
+      "endpointPrefix": "codepipeline"
+    },
+    {
+      "directory": "codestar-connections",
+      "serviceId": "CodeStar connections",
+      "endpointPrefix": "codestar-connections"
+    },
+    {
+      "directory": "codestar-notifications",
+      "serviceId": "codestar notifications",
+      "endpointPrefix": "codestar-notifications"
+    },
+    {
+      "directory": "cognito-identity",
+      "serviceId": "Cognito Identity",
+      "endpointPrefix": "cognito-identity"
+    },
+    {
+      "directory": "cognito-idp",
+      "serviceId": "Cognito Identity Provider",
+      "endpointPrefix": "cognito-idp"
+    },
+    {
+      "directory": "cognito-sync",
+      "serviceId": "Cognito Sync",
+      "endpointPrefix": "cognito-sync"
+    },
+    {
+      "directory": "comprehend",
+      "serviceId": "Comprehend",
+      "endpointPrefix": "comprehend"
+    },
+    {
+      "directory": "comprehendmedical",
+      "serviceId": "ComprehendMedical",
+      "endpointPrefix": "comprehendmedical"
+    },
+    {
+      "directory": "compute-optimizer",
+      "serviceId": "Compute Optimizer",
+      "endpointPrefix": "compute-optimizer"
+    },
+    {
+      "directory": "compute-optimizer-automation",
+      "serviceId": "Compute Optimizer Automation",
+      "endpointPrefix": "aco-automation"
+    },
+    {
+      "directory": "config",
+      "serviceId": "Config Service",
+      "endpointPrefix": "config"
+    },
+    {
+      "directory": "connect",
+      "serviceId": "Connect",
+      "endpointPrefix": "connect"
+    },
+    {
+      "directory": "connect-contact-lens",
+      "serviceId": "Connect Contact Lens",
+      "endpointPrefix": "contact-lens"
+    },
+    {
+      "directory": "connectcampaigns",
+      "serviceId": "ConnectCampaigns",
+      "endpointPrefix": "connect-campaigns"
+    },
+    {
+      "directory": "connectcampaignsv2",
+      "serviceId": "ConnectCampaignsV2",
+      "endpointPrefix": "connect-campaigns"
+    },
+    {
+      "directory": "connectcases",
+      "serviceId": "ConnectCases",
+      "endpointPrefix": "cases"
+    },
+    {
+      "directory": "connecthealth",
+      "serviceId": "ConnectHealth",
+      "endpointPrefix": "health-agent"
+    },
+    {
+      "directory": "connectparticipant",
+      "serviceId": "ConnectParticipant",
+      "endpointPrefix": "participant.connect"
+    },
+    {
+      "directory": "connectscheduling",
+      "serviceId": "ConnectScheduling",
+      "endpointPrefix": "connect"
+    },
+    {
+      "directory": "continuum",
+      "serviceId": "Continuum",
+      "endpointPrefix": "continuum"
+    },
+    {
+      "directory": "controlcatalog",
+      "serviceId": "ControlCatalog",
+      "endpointPrefix": "controlcatalog"
+    },
+    {
+      "directory": "controltower",
+      "serviceId": "ControlTower",
+      "endpointPrefix": "controltower"
+    },
+    {
+      "directory": "cost-optimization-hub",
+      "serviceId": "Cost Optimization Hub",
+      "endpointPrefix": "cost-optimization-hub"
+    },
+    {
+      "directory": "credentialbroker",
+      "serviceId": "CredentialBroker",
+      "endpointPrefix": "credentialbroker"
+    },
+    {
+      "directory": "credentialbroker-control",
+      "serviceId": "CredentialBroker Control",
+      "endpointPrefix": "credentialbroker-control"
+    },
+    {
+      "directory": "cur",
+      "serviceId": "Cost and Usage Report Service",
+      "endpointPrefix": "cur"
+    },
+    {
+      "directory": "customer-profiles",
+      "serviceId": "Customer Profiles",
+      "endpointPrefix": "profile"
+    },
+    {
+      "directory": "databrew",
+      "serviceId": "DataBrew",
+      "endpointPrefix": "databrew"
+    },
+    {
+      "directory": "dataexchange",
+      "serviceId": "DataExchange",
+      "endpointPrefix": "dataexchange"
+    },
+    {
+      "directory": "datapipeline",
+      "serviceId": "Data Pipeline",
+      "endpointPrefix": "datapipeline"
+    },
+    {
+      "directory": "datasync",
+      "serviceId": "DataSync",
+      "endpointPrefix": "datasync"
+    },
+    {
+      "directory": "datazone",
+      "serviceId": "DataZone",
+      "endpointPrefix": "datazone"
+    },
+    {
+      "directory": "dax",
+      "serviceId": "DAX",
+      "endpointPrefix": "dax"
+    },
+    {
+      "directory": "deadline",
+      "serviceId": "deadline",
+      "endpointPrefix": "deadline"
+    },
+    {
+      "directory": "detective",
+      "serviceId": "Detective",
+      "endpointPrefix": "api.detective"
+    },
+    {
+      "directory": "devicefarm",
+      "serviceId": "Device Farm",
+      "endpointPrefix": "devicefarm"
+    },
+    {
+      "directory": "devops-agent",
+      "serviceId": "DevOps Agent",
+      "endpointPrefix": "aidevops"
+    },
+    {
+      "directory": "devops-guru",
+      "serviceId": "DevOps Guru",
+      "endpointPrefix": "devops-guru"
+    },
+    {
+      "directory": "directconnect",
+      "serviceId": "Direct Connect",
+      "endpointPrefix": "directconnect"
+    },
+    {
+      "directory": "discovery",
+      "serviceId": "Application Discovery Service",
+      "endpointPrefix": "discovery"
+    },
+    {
+      "directory": "dlm",
+      "serviceId": "DLM",
+      "endpointPrefix": "dlm"
+    },
+    {
+      "directory": "dms",
+      "serviceId": "Database Migration Service",
+      "endpointPrefix": "dms"
+    },
+    {
+      "directory": "docdb",
+      "serviceId": "DocDB",
+      "endpointPrefix": "rds"
+    },
+    {
+      "directory": "docdb-elastic",
+      "serviceId": "DocDB Elastic",
+      "endpointPrefix": "docdb-elastic"
+    },
+    {
+      "directory": "drs",
+      "serviceId": "drs",
+      "endpointPrefix": "drs"
+    },
+    {
+      "directory": "ds",
+      "serviceId": "Directory Service",
+      "endpointPrefix": "ds"
+    },
+    {
+      "directory": "ds-data",
+      "serviceId": "Directory Service Data",
+      "endpointPrefix": "ds-data"
+    },
+    {
+      "directory": "dsql",
+      "serviceId": "DSQL",
+      "endpointPrefix": "dsql"
+    },
+    {
+      "directory": "dynamodb",
+      "serviceId": "DynamoDB",
+      "endpointPrefix": "dynamodb"
+    },
+    {
+      "directory": "dynamodbstreams",
+      "serviceId": "DynamoDB Streams",
+      "endpointPrefix": "streams.dynamodb"
+    },
+    {
+      "directory": "ebs",
+      "serviceId": "EBS",
+      "endpointPrefix": "ebs"
+    },
+    {
+      "directory": "ec2",
+      "serviceId": "EC2",
+      "endpointPrefix": "ec2"
+    },
+    {
+      "directory": "ec2-instance-connect",
+      "serviceId": "EC2 Instance Connect",
+      "endpointPrefix": "ec2-instance-connect"
+    },
+    {
+      "directory": "ecr",
+      "serviceId": "ECR",
+      "endpointPrefix": "api.ecr"
+    },
+    {
+      "directory": "ecr-public",
+      "serviceId": "ECR PUBLIC",
+      "endpointPrefix": "api.ecr-public"
+    },
+    {
+      "directory": "ecs",
+      "serviceId": "ECS",
+      "endpointPrefix": "ecs"
+    },
+    {
+      "directory": "efs",
+      "serviceId": "EFS",
+      "endpointPrefix": "elasticfilesystem"
+    },
+    {
+      "directory": "eks",
+      "serviceId": "EKS",
+      "endpointPrefix": "eks"
+    },
+    {
+      "directory": "eks-auth",
+      "serviceId": "EKS Auth",
+      "endpointPrefix": "eks-auth"
+    },
+    {
+      "directory": "elasticache",
+      "serviceId": "ElastiCache",
+      "endpointPrefix": "elasticache"
+    },
+    {
+      "directory": "elasticbeanstalk",
+      "serviceId": "Elastic Beanstalk",
+      "endpointPrefix": "elasticbeanstalk"
+    },
+    {
+      "directory": "elb",
+      "serviceId": "Elastic Load Balancing",
+      "endpointPrefix": "elasticloadbalancing"
+    },
+    {
+      "directory": "elb-proxy",
+      "serviceId": "ELB Proxy",
+      "endpointPrefix": "elb-proxy"
+    },
+    {
+      "directory": "elbv2",
+      "serviceId": "Elastic Load Balancing v2",
+      "endpointPrefix": "elasticloadbalancing"
+    },
+    {
+      "directory": "elementalinference",
+      "serviceId": "ElementalInference",
+      "endpointPrefix": "elemental-inference"
+    },
+    {
+      "directory": "emr",
+      "serviceId": "EMR",
+      "endpointPrefix": "elasticmapreduce"
+    },
+    {
+      "directory": "emr-containers",
+      "serviceId": "EMR containers",
+      "endpointPrefix": "emr-containers"
+    },
+    {
+      "directory": "emr-serverless",
+      "serviceId": "EMR Serverless",
+      "endpointPrefix": "emr-serverless"
+    },
+    {
+      "directory": "endusermessaging",
+      "serviceId": "EndUserMessaging",
+      "endpointPrefix": "end-user-messaging"
+    },
+    {
+      "directory": "entityresolution",
+      "serviceId": "EntityResolution",
+      "endpointPrefix": "entityresolution"
+    },
+    {
+      "directory": "es",
+      "serviceId": "Elasticsearch Service",
+      "endpointPrefix": "es"
+    },
+    {
+      "directory": "eventbridgev2",
+      "serviceId": "EventBridgeV2",
+      "endpointPrefix": "eventsv2"
+    },
+    {
+      "directory": "events",
+      "serviceId": "EventBridge",
+      "endpointPrefix": "events"
+    },
+    {
+      "directory": "evs",
+      "serviceId": "evs",
+      "endpointPrefix": "evs"
+    },
+    {
+      "directory": "firehose",
+      "serviceId": "Firehose",
+      "endpointPrefix": "firehose"
+    },
+    {
+      "directory": "fis",
+      "serviceId": "fis",
+      "endpointPrefix": "fis"
+    },
+    {
+      "directory": "fms",
+      "serviceId": "FMS",
+      "endpointPrefix": "fms"
+    },
+    {
+      "directory": "forecast",
+      "serviceId": "forecast",
+      "endpointPrefix": "forecast"
+    },
+    {
+      "directory": "forecastquery",
+      "serviceId": "forecastquery",
+      "endpointPrefix": "forecastquery"
+    },
+    {
+      "directory": "frauddetector",
+      "serviceId": "FraudDetector",
+      "endpointPrefix": "frauddetector"
+    },
+    {
+      "directory": "freetier",
+      "serviceId": "FreeTier",
+      "endpointPrefix": "freetier"
+    },
+    {
+      "directory": "fsx",
+      "serviceId": "FSx",
+      "endpointPrefix": "fsx"
+    },
+    {
+      "directory": "gamelift",
+      "serviceId": "GameLift",
+      "endpointPrefix": "gamelift"
+    },
+    {
+      "directory": "gameliftstreams",
+      "serviceId": "GameLiftStreams",
+      "endpointPrefix": "gameliftstreams"
+    },
+    {
+      "directory": "geo-maps",
+      "serviceId": "Geo Maps",
+      "endpointPrefix": "geo-maps"
+    },
+    {
+      "directory": "geo-places",
+      "serviceId": "Geo Places",
+      "endpointPrefix": "geo-places"
+    },
+    {
+      "directory": "geo-routes",
+      "serviceId": "Geo Routes",
+      "endpointPrefix": "geo-routes"
+    },
+    {
+      "directory": "glacier",
+      "serviceId": "Glacier",
+      "endpointPrefix": "glacier"
+    },
+    {
+      "directory": "globalaccelerator",
+      "serviceId": "Global Accelerator",
+      "endpointPrefix": "globalaccelerator"
+    },
+    {
+      "directory": "glue",
+      "serviceId": "Glue",
+      "endpointPrefix": "glue"
+    },
+    {
+      "directory": "grafana",
+      "serviceId": "grafana",
+      "endpointPrefix": "grafana"
+    },
+    {
+      "directory": "greengrass",
+      "serviceId": "Greengrass",
+      "endpointPrefix": "greengrass"
+    },
+    {
+      "directory": "greengrassv2",
+      "serviceId": "GreengrassV2",
+      "endpointPrefix": "greengrass"
+    },
+    {
+      "directory": "groundstation",
+      "serviceId": "GroundStation",
+      "endpointPrefix": "groundstation"
+    },
+    {
+      "directory": "guardduty",
+      "serviceId": "GuardDuty",
+      "endpointPrefix": "guardduty"
+    },
+    {
+      "directory": "health",
+      "serviceId": "Health",
+      "endpointPrefix": "health"
+    },
+    {
+      "directory": "healthlake",
+      "serviceId": "HealthLake",
+      "endpointPrefix": "healthlake"
+    },
+    {
+      "directory": "iam",
+      "serviceId": "IAM",
+      "endpointPrefix": "iam"
+    },
+    {
+      "directory": "iam-toolbox",
+      "serviceId": "IAM Toolbox",
+      "endpointPrefix": "iam-toolbox"
+    },
+    {
+      "directory": "identitystore",
+      "serviceId": "identitystore",
+      "endpointPrefix": "identitystore"
+    },
+    {
+      "directory": "imagebuilder",
+      "serviceId": "imagebuilder",
+      "endpointPrefix": "imagebuilder"
+    },
+    {
+      "directory": "importexport",
+      "serviceId": "ImportExport",
+      "endpointPrefix": "importexport"
+    },
+    {
+      "directory": "inspector",
+      "serviceId": "Inspector",
+      "endpointPrefix": "inspector"
+    },
+    {
+      "directory": "inspector-scan",
+      "serviceId": "Inspector Scan",
+      "endpointPrefix": "inspector-scan"
+    },
+    {
+      "directory": "inspector2",
+      "serviceId": "Inspector2",
+      "endpointPrefix": "inspector2"
+    },
+    {
+      "directory": "interconnect",
+      "serviceId": "Interconnect",
+      "endpointPrefix": "interconnect"
+    },
+    {
+      "directory": "internetmonitor",
+      "serviceId": "InternetMonitor",
+      "endpointPrefix": "internetmonitor"
+    },
+    {
+      "directory": "invoicing",
+      "serviceId": "Invoicing",
+      "endpointPrefix": "invoicing"
+    },
+    {
+      "directory": "iot",
+      "serviceId": "IoT",
+      "endpointPrefix": "iot"
+    },
+    {
+      "directory": "iot-data",
+      "serviceId": "IoT Data Plane",
+      "endpointPrefix": "data-ats.iot"
+    },
+    {
+      "directory": "iot-jobs-data",
+      "serviceId": "IoT Jobs Data Plane",
+      "endpointPrefix": "data.jobs.iot"
+    },
+    {
+      "directory": "iot-managed-integrations",
+      "serviceId": "IoT Managed Integrations",
+      "endpointPrefix": "api.iotmanagedintegrations"
+    },
+    {
+      "directory": "iotdeviceadvisor",
+      "serviceId": "IotDeviceAdvisor",
+      "endpointPrefix": "api.iotdeviceadvisor"
+    },
+    {
+      "directory": "iotfleetwise",
+      "serviceId": "IoTFleetWise",
+      "endpointPrefix": "iotfleetwise"
+    },
+    {
+      "directory": "iotsecuretunneling",
+      "serviceId": "IoTSecureTunneling",
+      "endpointPrefix": "api.tunneling.iot"
+    },
+    {
+      "directory": "iotsitewise",
+      "serviceId": "IoTSiteWise",
+      "endpointPrefix": "iotsitewise"
+    },
+    {
+      "directory": "iotthingsgraph",
+      "serviceId": "IoTThingsGraph",
+      "endpointPrefix": "iotthingsgraph"
+    },
+    {
+      "directory": "iottwinmaker",
+      "serviceId": "IoTTwinMaker",
+      "endpointPrefix": "iottwinmaker"
+    },
+    {
+      "directory": "iotwireless",
+      "serviceId": "IoT Wireless",
+      "endpointPrefix": "api.iotwireless"
+    },
+    {
+      "directory": "ivs",
+      "serviceId": "ivs",
+      "endpointPrefix": "ivs"
+    },
+    {
+      "directory": "ivs-realtime",
+      "serviceId": "IVS RealTime",
+      "endpointPrefix": "ivsrealtime"
+    },
+    {
+      "directory": "ivschat",
+      "serviceId": "ivschat",
+      "endpointPrefix": "ivschat"
+    },
+    {
+      "directory": "kafka",
+      "serviceId": "Kafka",
+      "endpointPrefix": "kafka"
+    },
+    {
+      "directory": "kafkaconnect",
+      "serviceId": "KafkaConnect",
+      "endpointPrefix": "kafkaconnect"
+    },
+    {
+      "directory": "kendra",
+      "serviceId": "kendra",
+      "endpointPrefix": "kendra"
+    },
+    {
+      "directory": "kendra-ranking",
+      "serviceId": "Kendra Ranking",
+      "endpointPrefix": "kendra-ranking"
+    },
+    {
+      "directory": "keyspaces",
+      "serviceId": "Keyspaces",
+      "endpointPrefix": "cassandra"
+    },
+    {
+      "directory": "keyspacesstreams",
+      "serviceId": "KeyspacesStreams",
+      "endpointPrefix": "cassandra-streams"
+    },
+    {
+      "directory": "kinesis",
+      "serviceId": "Kinesis",
+      "endpointPrefix": "kinesis"
+    },
+    {
+      "directory": "kinesis-video-archived-media",
+      "serviceId": "Kinesis Video Archived Media",
+      "endpointPrefix": "kinesisvideo"
+    },
+    {
+      "directory": "kinesis-video-media",
+      "serviceId": "Kinesis Video Media",
+      "endpointPrefix": "kinesisvideo"
+    },
+    {
+      "directory": "kinesis-video-signaling",
+      "serviceId": "Kinesis Video Signaling",
+      "endpointPrefix": "kinesisvideo"
+    },
+    {
+      "directory": "kinesis-video-webrtc-storage",
+      "serviceId": "Kinesis Video WebRTC Storage",
+      "endpointPrefix": "kinesisvideo"
+    },
+    {
+      "directory": "kinesisanalytics",
+      "serviceId": "Kinesis Analytics",
+      "endpointPrefix": "kinesisanalytics"
+    },
+    {
+      "directory": "kinesisanalyticsv2",
+      "serviceId": "Kinesis Analytics V2",
+      "endpointPrefix": "kinesisanalytics"
+    },
+    {
+      "directory": "kinesisvideo",
+      "serviceId": "Kinesis Video",
+      "endpointPrefix": "kinesisvideo"
+    },
+    {
+      "directory": "kms",
+      "serviceId": "KMS",
+      "endpointPrefix": "kms"
+    },
+    {
+      "directory": "lakeformation",
+      "serviceId": "LakeFormation",
+      "endpointPrefix": "lakeformation"
+    },
+    {
+      "directory": "lambda",
+      "serviceId": "Lambda",
+      "endpointPrefix": "lambda"
+    },
+    {
+      "directory": "lambda-core",
+      "serviceId": "Lambda Core",
+      "endpointPrefix": "lambda"
+    },
+    {
+      "directory": "lambda-microvms",
+      "serviceId": "Lambda Microvms",
+      "endpointPrefix": "lambda"
+    },
+    {
+      "directory": "lambda-web",
+      "serviceId": "Lambda Web",
+      "endpointPrefix": "lambda"
+    },
+    {
+      "directory": "launch-wizard",
+      "serviceId": "Launch Wizard",
+      "endpointPrefix": "launchwizard"
+    },
+    {
+      "directory": "lex-models",
+      "serviceId": "Lex Model Building Service",
+      "endpointPrefix": "models.lex"
+    },
+    {
+      "directory": "lex-runtime",
+      "serviceId": "Lex Runtime Service",
+      "endpointPrefix": "runtime.lex"
+    },
+    {
+      "directory": "lexv2-models",
+      "serviceId": "Lex Models V2",
+      "endpointPrefix": "models-v2-lex"
+    },
+    {
+      "directory": "lexv2-runtime",
+      "serviceId": "Lex Runtime V2",
+      "endpointPrefix": "runtime-v2-lex"
+    },
+    {
+      "directory": "license-manager",
+      "serviceId": "License Manager",
+      "endpointPrefix": "license-manager"
+    },
+    {
+      "directory": "license-manager-linux-subscriptions",
+      "serviceId": "License Manager Linux Subscriptions",
+      "endpointPrefix": "license-manager-linux-subscriptions"
+    },
+    {
+      "directory": "license-manager-user-subscriptions",
+      "serviceId": "License Manager User Subscriptions",
+      "endpointPrefix": "license-manager-user-subscriptions"
+    },
+    {
+      "directory": "lightsail",
+      "serviceId": "Lightsail",
+      "endpointPrefix": "lightsail"
+    },
+    {
+      "directory": "location",
+      "serviceId": "Location",
+      "endpointPrefix": "geo"
+    },
+    {
+      "directory": "logs",
+      "serviceId": "CloudWatch Logs",
+      "endpointPrefix": "logs"
+    },
+    {
+      "directory": "lookoutequipment",
+      "serviceId": "LookoutEquipment",
+      "endpointPrefix": "lookoutequipment"
+    },
+    {
+      "directory": "m2",
+      "serviceId": "m2",
+      "endpointPrefix": "m2"
+    },
+    {
+      "directory": "machinelearning",
+      "serviceId": "Machine Learning",
+      "endpointPrefix": "machinelearning"
+    },
+    {
+      "directory": "macie2",
+      "serviceId": "Macie2",
+      "endpointPrefix": "macie2"
+    },
+    {
+      "directory": "mailmanager",
+      "serviceId": "MailManager",
+      "endpointPrefix": "mail-manager"
+    },
+    {
+      "directory": "managedblockchain",
+      "serviceId": "ManagedBlockchain",
+      "endpointPrefix": "managedblockchain"
+    },
+    {
+      "directory": "managedblockchain-query",
+      "serviceId": "ManagedBlockchain Query",
+      "endpointPrefix": "managedblockchain-query"
+    },
+    {
+      "directory": "marketplace-agreement",
+      "serviceId": "Marketplace Agreement",
+      "endpointPrefix": "agreement-marketplace"
+    },
+    {
+      "directory": "marketplace-catalog",
+      "serviceId": "Marketplace Catalog",
+      "endpointPrefix": "catalog.marketplace"
+    },
+    {
+      "directory": "marketplace-deployment",
+      "serviceId": "Marketplace Deployment",
+      "endpointPrefix": "deployment-marketplace"
+    },
+    {
+      "directory": "marketplace-discovery",
+      "serviceId": "Marketplace Discovery",
+      "endpointPrefix": "discovery-marketplace"
+    },
+    {
+      "directory": "marketplace-entitlement",
+      "serviceId": "Marketplace Entitlement Service",
+      "endpointPrefix": "entitlement.marketplace"
+    },
+    {
+      "directory": "marketplace-reporting",
+      "serviceId": "Marketplace Reporting",
+      "endpointPrefix": "reporting-marketplace"
+    },
+    {
+      "directory": "marketplacecommerceanalytics",
+      "serviceId": "Marketplace Commerce Analytics",
+      "endpointPrefix": "marketplacecommerceanalytics"
+    },
+    {
+      "directory": "mediaconnect",
+      "serviceId": "MediaConnect",
+      "endpointPrefix": "mediaconnect"
+    },
+    {
+      "directory": "mediaconvert",
+      "serviceId": "MediaConvert",
+      "endpointPrefix": "mediaconvert"
+    },
+    {
+      "directory": "medialive",
+      "serviceId": "MediaLive",
+      "endpointPrefix": "medialive"
+    },
+    {
+      "directory": "mediapackage",
+      "serviceId": "MediaPackage",
+      "endpointPrefix": "mediapackage"
+    },
+    {
+      "directory": "mediapackage-vod",
+      "serviceId": "MediaPackage Vod",
+      "endpointPrefix": "mediapackage-vod"
+    },
+    {
+      "directory": "mediapackagev2",
+      "serviceId": "MediaPackageV2",
+      "endpointPrefix": "mediapackagev2"
+    },
+    {
+      "directory": "mediastore",
+      "serviceId": "MediaStore",
+      "endpointPrefix": "mediastore"
+    },
+    {
+      "directory": "mediastore-data",
+      "serviceId": "MediaStore Data",
+      "endpointPrefix": "data.mediastore"
+    },
+    {
+      "directory": "mediatailor",
+      "serviceId": "MediaTailor",
+      "endpointPrefix": "api.mediatailor"
+    },
+    {
+      "directory": "medical-imaging",
+      "serviceId": "Medical Imaging",
+      "endpointPrefix": "medical-imaging"
+    },
+    {
+      "directory": "memorydb",
+      "serviceId": "MemoryDB",
+      "endpointPrefix": "memory-db"
+    },
+    {
+      "directory": "meteringmarketplace",
+      "serviceId": "Marketplace Metering",
+      "endpointPrefix": "metering.marketplace"
+    },
+    {
+      "directory": "mgh",
+      "serviceId": "Migration Hub",
+      "endpointPrefix": "mgh"
+    },
+    {
+      "directory": "mgn",
+      "serviceId": "mgn",
+      "endpointPrefix": "mgn"
+    },
+    {
+      "directory": "migration-hub-refactor-spaces",
+      "serviceId": "Migration Hub Refactor Spaces",
+      "endpointPrefix": "refactor-spaces"
+    },
+    {
+      "directory": "migrationhub-config",
+      "serviceId": "MigrationHub Config",
+      "endpointPrefix": "migrationhub-config"
+    },
+    {
+      "directory": "migrationhuborchestrator",
+      "serviceId": "MigrationHubOrchestrator",
+      "endpointPrefix": "migrationhub-orchestrator"
+    },
+    {
+      "directory": "migrationhubstrategy",
+      "serviceId": "MigrationHubStrategy",
+      "endpointPrefix": "migrationhub-strategy"
+    },
+    {
+      "directory": "mpa",
+      "serviceId": "MPA",
+      "endpointPrefix": "mpa"
+    },
+    {
+      "directory": "mq",
+      "serviceId": "mq",
+      "endpointPrefix": "mq"
+    },
+    {
+      "directory": "mturk",
+      "serviceId": "MTurk",
+      "endpointPrefix": "mturk-requester"
+    },
+    {
+      "directory": "mwaa",
+      "serviceId": "MWAA",
+      "endpointPrefix": "airflow"
+    },
+    {
+      "directory": "mwaa-serverless",
+      "serviceId": "MWAA Serverless",
+      "endpointPrefix": "airflow-serverless"
+    },
+    {
+      "directory": "neptune",
+      "serviceId": "Neptune",
+      "endpointPrefix": "rds"
+    },
+    {
+      "directory": "neptune-graph",
+      "serviceId": "Neptune Graph",
+      "endpointPrefix": "neptune-graph"
+    },
+    {
+      "directory": "neptunedata",
+      "serviceId": "neptunedata",
+      "endpointPrefix": "neptune-db"
+    },
+    {
+      "directory": "network-firewall",
+      "serviceId": "Network Firewall",
+      "endpointPrefix": "network-firewall"
+    },
+    {
+      "directory": "network-security-manager",
+      "serviceId": "Network Security Manager",
+      "endpointPrefix": "network-security-manager"
+    },
+    {
+      "directory": "networkflowmonitor",
+      "serviceId": "NetworkFlowMonitor",
+      "endpointPrefix": "networkflowmonitor"
+    },
+    {
+      "directory": "networkmanager",
+      "serviceId": "NetworkManager",
+      "endpointPrefix": "networkmanager"
+    },
+    {
+      "directory": "networkmonitor",
+      "serviceId": "NetworkMonitor",
+      "endpointPrefix": "networkmonitor"
+    },
+    {
+      "directory": "notifications",
+      "serviceId": "Notifications",
+      "endpointPrefix": "notifications"
+    },
+    {
+      "directory": "notificationscontacts",
+      "serviceId": "NotificationsContacts",
+      "endpointPrefix": "notifications-contacts"
+    },
+    {
+      "directory": "nova-act",
+      "serviceId": "Nova Act",
+      "endpointPrefix": "nova-act"
+    },
+    {
+      "directory": "oam",
+      "serviceId": "OAM",
+      "endpointPrefix": "oam"
+    },
+    {
+      "directory": "observabilityadmin",
+      "serviceId": "ObservabilityAdmin",
+      "endpointPrefix": "observabilityadmin"
+    },
+    {
+      "directory": "odb",
+      "serviceId": "odb",
+      "endpointPrefix": "odb"
+    },
+    {
+      "directory": "omics",
+      "serviceId": "Omics",
+      "endpointPrefix": "omics"
+    },
+    {
+      "directory": "opensearch",
+      "serviceId": "OpenSearch",
+      "endpointPrefix": "es"
+    },
+    {
+      "directory": "opensearchmemory",
+      "serviceId": "OpenSearchMemory",
+      "endpointPrefix": "osm"
+    },
+    {
+      "directory": "opensearchserverless",
+      "serviceId": "OpenSearchServerless",
+      "endpointPrefix": "aoss"
+    },
+    {
+      "directory": "organizations",
+      "serviceId": "Organizations",
+      "endpointPrefix": "organizations"
+    },
+    {
+      "directory": "osis",
+      "serviceId": "OSIS",
+      "endpointPrefix": "osis"
+    },
+    {
+      "directory": "outposts",
+      "serviceId": "Outposts",
+      "endpointPrefix": "outposts"
+    },
+    {
+      "directory": "partnercentral-account",
+      "serviceId": "PartnerCentral Account",
+      "endpointPrefix": "partnercentral-account"
+    },
+    {
+      "directory": "partnercentral-benefits",
+      "serviceId": "PartnerCentral Benefits",
+      "endpointPrefix": "partnercentral-benefits"
+    },
+    {
+      "directory": "partnercentral-channel",
+      "serviceId": "PartnerCentral Channel",
+      "endpointPrefix": "partnercentral-channel"
+    },
+    {
+      "directory": "partnercentral-marketing",
+      "serviceId": "PartnerCentral Marketing",
+      "endpointPrefix": "partnercentral-marketing"
+    },
+    {
+      "directory": "partnercentral-revenue-measurement",
+      "serviceId": "PartnerCentral Revenue Measurement",
+      "endpointPrefix": "partnercentral-prm"
+    },
+    {
+      "directory": "partnercentral-selling",
+      "serviceId": "PartnerCentral Selling",
+      "endpointPrefix": "partnercentral-selling"
+    },
+    {
+      "directory": "payment-cryptography",
+      "serviceId": "Payment Cryptography",
+      "endpointPrefix": "controlplane.payment-cryptography"
+    },
+    {
+      "directory": "payment-cryptography-data",
+      "serviceId": "Payment Cryptography Data",
+      "endpointPrefix": "dataplane.payment-cryptography"
+    },
+    {
+      "directory": "payments",
+      "serviceId": "Payments",
+      "endpointPrefix": "payments"
+    },
+    {
+      "directory": "pca-connector-ad",
+      "serviceId": "Pca Connector Ad",
+      "endpointPrefix": "pca-connector-ad"
+    },
+    {
+      "directory": "pca-connector-scep",
+      "serviceId": "Pca Connector Scep",
+      "endpointPrefix": "pca-connector-scep"
+    },
+    {
+      "directory": "pcs",
+      "serviceId": "PCS",
+      "endpointPrefix": "pcs"
+    },
+    {
+      "directory": "personalize",
+      "serviceId": "Personalize",
+      "endpointPrefix": "personalize"
+    },
+    {
+      "directory": "personalize-events",
+      "serviceId": "Personalize Events",
+      "endpointPrefix": "personalize-events"
+    },
+    {
+      "directory": "personalize-runtime",
+      "serviceId": "Personalize Runtime",
+      "endpointPrefix": "personalize-runtime"
+    },
+    {
+      "directory": "pi",
+      "serviceId": "PI",
+      "endpointPrefix": "pi"
+    },
+    {
+      "directory": "pinpoint",
+      "serviceId": "Pinpoint",
+      "endpointPrefix": "pinpoint"
+    },
+    {
+      "directory": "pinpoint-email",
+      "serviceId": "Pinpoint Email",
+      "endpointPrefix": "email"
+    },
+    {
+      "directory": "pinpoint-sms-voice",
+      "serviceId": "Pinpoint SMS Voice",
+      "endpointPrefix": "sms-voice.pinpoint"
+    },
+    {
+      "directory": "pinpoint-sms-voice-v2",
+      "serviceId": "Pinpoint SMS Voice V2",
+      "endpointPrefix": "sms-voice"
+    },
+    {
+      "directory": "pipes",
+      "serviceId": "Pipes",
+      "endpointPrefix": "pipes"
+    },
+    {
+      "directory": "polly",
+      "serviceId": "Polly",
+      "endpointPrefix": "polly"
+    },
+    {
+      "directory": "pricing",
+      "serviceId": "Pricing",
+      "endpointPrefix": "api.pricing"
+    },
+    {
+      "directory": "pricing-plan-manager",
+      "serviceId": "Pricing Plan Manager",
+      "endpointPrefix": "pricingplanmanager"
+    },
+    {
+      "directory": "proton",
+      "serviceId": "Proton",
+      "endpointPrefix": "proton"
+    },
+    {
+      "directory": "qapps",
+      "serviceId": "QApps",
+      "endpointPrefix": "data.qapps"
+    },
+    {
+      "directory": "qbusiness",
+      "serviceId": "QBusiness",
+      "endpointPrefix": "qbusiness"
+    },
+    {
+      "directory": "qconnect",
+      "serviceId": "QConnect",
+      "endpointPrefix": "wisdom"
+    },
+    {
+      "directory": "quicksight",
+      "serviceId": "QuickSight",
+      "endpointPrefix": "quicksight"
+    },
+    {
+      "directory": "ram",
+      "serviceId": "RAM",
+      "endpointPrefix": "ram"
+    },
+    {
+      "directory": "rbin",
+      "serviceId": "rbin",
+      "endpointPrefix": "rbin"
+    },
+    {
+      "directory": "rds",
+      "serviceId": "RDS",
+      "endpointPrefix": "rds"
+    },
+    {
+      "directory": "rds-data",
+      "serviceId": "RDS Data",
+      "endpointPrefix": "rds-data"
+    },
+    {
+      "directory": "redshift",
+      "serviceId": "Redshift",
+      "endpointPrefix": "redshift"
+    },
+    {
+      "directory": "redshift-data",
+      "serviceId": "Redshift Data",
+      "endpointPrefix": "redshift-data"
+    },
+    {
+      "directory": "redshift-serverless",
+      "serviceId": "Redshift Serverless",
+      "endpointPrefix": "redshift-serverless"
+    },
+    {
+      "directory": "rekognition",
+      "serviceId": "Rekognition",
+      "endpointPrefix": "rekognition"
+    },
+    {
+      "directory": "repostspace",
+      "serviceId": "repostspace",
+      "endpointPrefix": "repostspace"
+    },
+    {
+      "directory": "resiliencehub",
+      "serviceId": "resiliencehub",
+      "endpointPrefix": "resiliencehub"
+    },
+    {
+      "directory": "resiliencehubv2",
+      "serviceId": "resiliencehubv2",
+      "endpointPrefix": "resiliencehub"
+    },
+    {
+      "directory": "resource-explorer-2",
+      "serviceId": "Resource Explorer 2",
+      "endpointPrefix": "resource-explorer-2"
+    },
+    {
+      "directory": "resource-groups",
+      "serviceId": "Resource Groups",
+      "endpointPrefix": "resource-groups"
+    },
+    {
+      "directory": "resourcegroupstaggingapi",
+      "serviceId": "Resource Groups Tagging API",
+      "endpointPrefix": "tagging"
+    },
+    {
+      "directory": "rolesanywhere",
+      "serviceId": "RolesAnywhere",
+      "endpointPrefix": "rolesanywhere"
+    },
+    {
+      "directory": "route53",
+      "serviceId": "Route 53",
+      "endpointPrefix": "route53"
+    },
+    {
+      "directory": "route53-recovery-cluster",
+      "serviceId": "Route53 Recovery Cluster",
+      "endpointPrefix": "route53-recovery-cluster"
+    },
+    {
+      "directory": "route53-recovery-control-config",
+      "serviceId": "Route53 Recovery Control Config",
+      "endpointPrefix": "route53-recovery-control-config"
+    },
+    {
+      "directory": "route53-recovery-readiness",
+      "serviceId": "Route53 Recovery Readiness",
+      "endpointPrefix": "route53-recovery-readiness"
+    },
+    {
+      "directory": "route53domains",
+      "serviceId": "Route 53 Domains",
+      "endpointPrefix": "route53domains"
+    },
+    {
+      "directory": "route53globalresolver",
+      "serviceId": "Route53GlobalResolver",
+      "endpointPrefix": "route53globalresolver"
+    },
+    {
+      "directory": "route53profiles",
+      "serviceId": "Route53Profiles",
+      "endpointPrefix": "route53profiles"
+    },
+    {
+      "directory": "route53resolver",
+      "serviceId": "Route53Resolver",
+      "endpointPrefix": "route53resolver"
+    },
+    {
+      "directory": "rtbfabric",
+      "serviceId": "RTBFabric",
+      "endpointPrefix": "rtbfabric"
+    },
+    {
+      "directory": "rum",
+      "serviceId": "RUM",
+      "endpointPrefix": "rum"
+    },
+    {
+      "directory": "s3",
+      "serviceId": "S3",
+      "endpointPrefix": "s3"
+    },
+    {
+      "directory": "s3control",
+      "serviceId": "S3 Control",
+      "endpointPrefix": "s3-control"
+    },
+    {
+      "directory": "s3files",
+      "serviceId": "S3Files",
+      "endpointPrefix": "s3files"
+    },
+    {
+      "directory": "s3outposts",
+      "serviceId": "S3Outposts",
+      "endpointPrefix": "s3-outposts"
+    },
+    {
+      "directory": "s3tables",
+      "serviceId": "S3Tables",
+      "endpointPrefix": "s3tables"
+    },
+    {
+      "directory": "s3vectors",
+      "serviceId": "S3Vectors",
+      "endpointPrefix": "s3vectors"
+    },
+    {
+      "directory": "sagemaker",
+      "serviceId": "SageMaker",
+      "endpointPrefix": "api.sagemaker"
+    },
+    {
+      "directory": "sagemaker-a2i-runtime",
+      "serviceId": "SageMaker A2I Runtime",
+      "endpointPrefix": "a2i-runtime.sagemaker"
+    },
+    {
+      "directory": "sagemaker-edge",
+      "serviceId": "Sagemaker Edge",
+      "endpointPrefix": "edge.sagemaker"
+    },
+    {
+      "directory": "sagemaker-featurestore-runtime",
+      "serviceId": "SageMaker FeatureStore Runtime",
+      "endpointPrefix": "featurestore-runtime.sagemaker"
+    },
+    {
+      "directory": "sagemaker-gateway-runtime",
+      "serviceId": "SageMaker Gateway Runtime",
+      "endpointPrefix": "gateway-runtime.sagemaker"
+    },
+    {
+      "directory": "sagemaker-geospatial",
+      "serviceId": "SageMaker Geospatial",
+      "endpointPrefix": "sagemaker-geospatial"
+    },
+    {
+      "directory": "sagemaker-inference-router-runtime",
+      "serviceId": "SageMaker Inference Router Runtime",
+      "endpointPrefix": "inferencerouter-runtime.sagemaker"
+    },
+    {
+      "directory": "sagemaker-metrics",
+      "serviceId": "SageMaker Metrics",
+      "endpointPrefix": "metrics.sagemaker"
+    },
+    {
+      "directory": "sagemaker-runtime",
+      "serviceId": "SageMaker Runtime",
+      "endpointPrefix": "runtime.sagemaker"
+    },
+    {
+      "directory": "sagemakerjobruntime",
+      "serviceId": "SagemakerJobRuntime",
+      "endpointPrefix": "job-runtime.sagemaker"
+    },
+    {
+      "directory": "sagemakertrainingsessionruntime",
+      "serviceId": "SageMakerTrainingSessionRuntime",
+      "endpointPrefix": "training-session-runtime.sagemaker"
+    },
+    {
+      "directory": "savingsplans",
+      "serviceId": "savingsplans",
+      "endpointPrefix": "savingsplans"
+    },
+    {
+      "directory": "scheduler",
+      "serviceId": "Scheduler",
+      "endpointPrefix": "scheduler"
+    },
+    {
+      "directory": "schemas",
+      "serviceId": "schemas",
+      "endpointPrefix": "schemas"
+    },
+    {
+      "directory": "sdb",
+      "serviceId": "SimpleDB",
+      "endpointPrefix": "sdb"
+    },
+    {
+      "directory": "secretsmanager",
+      "serviceId": "Secrets Manager",
+      "endpointPrefix": "secretsmanager"
+    },
+    {
+      "directory": "security-ir",
+      "serviceId": "Security IR",
+      "endpointPrefix": "security-ir"
+    },
+    {
+      "directory": "securityagent",
+      "serviceId": "SecurityAgent",
+      "endpointPrefix": "securityagent"
+    },
+    {
+      "directory": "securityhub",
+      "serviceId": "SecurityHub",
+      "endpointPrefix": "securityhub"
+    },
+    {
+      "directory": "securitylake",
+      "serviceId": "SecurityLake",
+      "endpointPrefix": "securitylake"
+    },
+    {
+      "directory": "serverlessrepo",
+      "serviceId": "ServerlessApplicationRepository",
+      "endpointPrefix": "serverlessrepo"
+    },
+    {
+      "directory": "service-quotas",
+      "serviceId": "Service Quotas",
+      "endpointPrefix": "servicequotas"
+    },
+    {
+      "directory": "servicecatalog",
+      "serviceId": "Service Catalog",
+      "endpointPrefix": "servicecatalog"
+    },
+    {
+      "directory": "servicecatalog-appregistry",
+      "serviceId": "Service Catalog AppRegistry",
+      "endpointPrefix": "servicecatalog-appregistry"
+    },
+    {
+      "directory": "servicediscovery",
+      "serviceId": "ServiceDiscovery",
+      "endpointPrefix": "servicediscovery"
+    },
+    {
+      "directory": "ses",
+      "serviceId": "SES",
+      "endpointPrefix": "email"
+    },
+    {
+      "directory": "sesv2",
+      "serviceId": "SESv2",
+      "endpointPrefix": "email"
+    },
+    {
+      "directory": "shield",
+      "serviceId": "Shield",
+      "endpointPrefix": "shield"
+    },
+    {
+      "directory": "signer",
+      "serviceId": "signer",
+      "endpointPrefix": "signer"
+    },
+    {
+      "directory": "signer-data",
+      "serviceId": "Signer Data",
+      "endpointPrefix": "data-signer"
+    },
+    {
+      "directory": "signin",
+      "serviceId": "Signin",
+      "endpointPrefix": "signin"
+    },
+    {
+      "directory": "simpledbv2",
+      "serviceId": "SimpleDBv2",
+      "endpointPrefix": "sdb"
+    },
+    {
+      "directory": "sms-voice",
+      "serviceId": "Pinpoint SMS Voice",
+      "endpointPrefix": "sms-voice.pinpoint"
+    },
+    {
+      "directory": "snow-device-management",
+      "serviceId": "Snow Device Management",
+      "endpointPrefix": "snow-device-management"
+    },
+    {
+      "directory": "snowball",
+      "serviceId": "Snowball",
+      "endpointPrefix": "snowball"
+    },
+    {
+      "directory": "sns",
+      "serviceId": "SNS",
+      "endpointPrefix": "sns"
+    },
+    {
+      "directory": "socialmessaging",
+      "serviceId": "SocialMessaging",
+      "endpointPrefix": "social-messaging"
+    },
+    {
+      "directory": "sqs",
+      "serviceId": "SQS",
+      "endpointPrefix": "sqs"
+    },
+    {
+      "directory": "ssm",
+      "serviceId": "SSM",
+      "endpointPrefix": "ssm"
+    },
+    {
+      "directory": "ssm-contacts",
+      "serviceId": "SSM Contacts",
+      "endpointPrefix": "ssm-contacts"
+    },
+    {
+      "directory": "ssm-guiconnect",
+      "serviceId": "SSM GuiConnect",
+      "endpointPrefix": "ssm-guiconnect"
+    },
+    {
+      "directory": "ssm-incidents",
+      "serviceId": "SSM Incidents",
+      "endpointPrefix": "ssm-incidents"
+    },
+    {
+      "directory": "ssm-quicksetup",
+      "serviceId": "SSM QuickSetup",
+      "endpointPrefix": "ssm-quicksetup"
+    },
+    {
+      "directory": "ssm-sap",
+      "serviceId": "Ssm Sap",
+      "endpointPrefix": "ssm-sap"
+    },
+    {
+      "directory": "sso",
+      "serviceId": "SSO",
+      "endpointPrefix": "portal.sso"
+    },
+    {
+      "directory": "sso-admin",
+      "serviceId": "SSO Admin",
+      "endpointPrefix": "sso"
+    },
+    {
+      "directory": "sso-oidc",
+      "serviceId": "SSO OIDC",
+      "endpointPrefix": "oidc"
+    },
+    {
+      "directory": "stepfunctions",
+      "serviceId": "SFN",
+      "endpointPrefix": "states"
+    },
+    {
+      "directory": "storagegateway",
+      "serviceId": "Storage Gateway",
+      "endpointPrefix": "storagegateway"
+    },
+    {
+      "directory": "sts",
+      "serviceId": "STS",
+      "endpointPrefix": "sts"
+    },
+    {
+      "directory": "supplychain",
+      "serviceId": "SupplyChain",
+      "endpointPrefix": "scn"
+    },
+    {
+      "directory": "support",
+      "serviceId": "Support",
+      "endpointPrefix": "support"
+    },
+    {
+      "directory": "support-app",
+      "serviceId": "Support App",
+      "endpointPrefix": "supportapp"
+    },
+    {
+      "directory": "supportauthz",
+      "serviceId": "SupportAuthZ",
+      "endpointPrefix": "supportauthz"
+    },
+    {
+      "directory": "sustainability",
+      "serviceId": "Sustainability",
+      "endpointPrefix": "sustainability"
+    },
+    {
+      "directory": "swf",
+      "serviceId": "SWF",
+      "endpointPrefix": "swf"
+    },
+    {
+      "directory": "synthetics",
+      "serviceId": "synthetics",
+      "endpointPrefix": "synthetics"
+    },
+    {
+      "directory": "taxsettings",
+      "serviceId": "TaxSettings",
+      "endpointPrefix": "tax"
+    },
+    {
+      "directory": "textract",
+      "serviceId": "Textract",
+      "endpointPrefix": "textract"
+    },
+    {
+      "directory": "timestream-influxdb",
+      "serviceId": "Timestream InfluxDB",
+      "endpointPrefix": "timestream-influxdb"
+    },
+    {
+      "directory": "timestream-query",
+      "serviceId": "Timestream Query",
+      "endpointPrefix": "query.timestream"
+    },
+    {
+      "directory": "timestream-write",
+      "serviceId": "Timestream Write",
+      "endpointPrefix": "ingest.timestream"
+    },
+    {
+      "directory": "transcribe",
+      "serviceId": "Transcribe",
+      "endpointPrefix": "transcribe"
+    },
+    {
+      "directory": "transfer",
+      "serviceId": "Transfer",
+      "endpointPrefix": "transfer"
+    },
+    {
+      "directory": "translate",
+      "serviceId": "Translate",
+      "endpointPrefix": "translate"
+    },
+    {
+      "directory": "trustedadvisor",
+      "serviceId": "TrustedAdvisor",
+      "endpointPrefix": "trustedadvisor"
+    },
+    {
+      "directory": "uxc",
+      "serviceId": "uxc",
+      "endpointPrefix": "uxc"
+    },
+    {
+      "directory": "verifiedpermissions",
+      "serviceId": "VerifiedPermissions",
+      "endpointPrefix": "verifiedpermissions"
+    },
+    {
+      "directory": "voice-id",
+      "serviceId": "Voice ID",
+      "endpointPrefix": "voiceid"
+    },
+    {
+      "directory": "vpc-lattice",
+      "serviceId": "VPC Lattice",
+      "endpointPrefix": "vpc-lattice"
+    },
+    {
+      "directory": "waf",
+      "serviceId": "WAF",
+      "endpointPrefix": "waf"
+    },
+    {
+      "directory": "waf-regional",
+      "serviceId": "WAF Regional",
+      "endpointPrefix": "waf-regional"
+    },
+    {
+      "directory": "wafv2",
+      "serviceId": "WAFV2",
+      "endpointPrefix": "wafv2"
+    },
+    {
+      "directory": "wellarchitected",
+      "serviceId": "WellArchitected",
+      "endpointPrefix": "wellarchitected"
+    },
+    {
+      "directory": "wickr",
+      "serviceId": "Wickr",
+      "endpointPrefix": "admin.wickr"
+    },
+    {
+      "directory": "wisdom",
+      "serviceId": "Wisdom",
+      "endpointPrefix": "wisdom"
+    },
+    {
+      "directory": "workdocs",
+      "serviceId": "WorkDocs",
+      "endpointPrefix": "workdocs"
+    },
+    {
+      "directory": "workmail",
+      "serviceId": "WorkMail",
+      "endpointPrefix": "workmail"
+    },
+    {
+      "directory": "workmailmessageflow",
+      "serviceId": "WorkMailMessageFlow",
+      "endpointPrefix": "workmailmessageflow"
+    },
+    {
+      "directory": "workspaces",
+      "serviceId": "WorkSpaces",
+      "endpointPrefix": "workspaces"
+    },
+    {
+      "directory": "workspaces-instances",
+      "serviceId": "Workspaces Instances",
+      "endpointPrefix": "workspaces-instances"
+    },
+    {
+      "directory": "workspaces-thin-client",
+      "serviceId": "WorkSpaces Thin Client",
+      "endpointPrefix": "thinclient"
+    },
+    {
+      "directory": "workspaces-web",
+      "serviceId": "WorkSpaces Web",
+      "endpointPrefix": "workspaces-web"
+    },
+    {
+      "directory": "xray",
+      "serviceId": "XRay",
+      "endpointPrefix": "xray"
+    }
+  ]
+}
