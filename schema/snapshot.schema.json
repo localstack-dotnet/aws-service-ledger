@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pinned normalized source snapshot",
+  "type": "object",
+  "required": ["source", "ref", "integrity", "capturedAt", "entries"],
+  "additionalProperties": false,
+  "properties": {
+    "source": {
+      "enum": ["aws-sdk-net", "botocore", "localstack-current", "localstack-legacy", "floci", "floci-matrix"]
+    },
+    "ref": { "$ref": "#/$defs/text" },
+    "integrity": { "type": "string", "pattern": "^([0-9a-f]{40}|sha256:[0-9a-f]{64})$" },
+    "capturedAt": { "type": "string", "format": "date" },
+    "vendor": {
+      "$ref": "https://raw.githubusercontent.com/localstack-dotnet/aws-service-ledger/release/1.0/schema/ledger.v1.schema.json#/$defs/vendorSnapshot"
+    },
+    "entries": { "type": "array", "uniqueItems": true },
+    "removed": { "type": "object", "additionalProperties": { "$ref": "#/$defs/text" } }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "source": { "const": "aws-sdk-net" } } },
+      "then": { "properties": { "entries": { "items": { "$ref": "#/$defs/client" } } } },
+      "else": { "properties": { "removed": false } }
+    },
+    {
+      "if": { "properties": { "source": { "const": "botocore" } } },
+      "then": { "properties": { "entries": { "items": { "$ref": "#/$defs/botocore" } } } }
+    },
+    {
+      "if": { "properties": { "source": { "const": "floci-matrix" } } },
+      "then": { "properties": { "entries": { "items": { "$ref": "#/$defs/display" } } } }
+    },
+    {
+      "if": { "properties": { "source": { "enum": ["localstack-current", "localstack-legacy", "floci"] } } },
+      "then": {
+        "required": ["vendor"],
+        "properties": { "entries": { "items": { "$ref": "#/$defs/vendorEntry" } } }
+      },
+      "else": { "properties": { "vendor": false } }
+    }
+  ],
+  "$defs": {
+    "text": { "type": "string", "minLength": 1 },
+    "textList": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/text" } },
+    "client": {
+      "type": "object",
+      "required": ["serviceId", "sdkPackage"],
+      "properties": {
+        "serviceId": { "$ref": "#/$defs/text" },
+        "sdkPackage": { "type": "string", "pattern": "^AWSSDK\\.[A-Za-z0-9.]+$" },
+        "smithySlug": { "$ref": "#/$defs/text" },
+        "smithyServiceShape": { "$ref": "#/$defs/text" }
+      },
+      "additionalProperties": false
+    },
+    "botocore": {
+      "type": "object",
+      "required": ["directory", "serviceId", "endpointPrefix"],
+      "properties": {
+        "directory": { "$ref": "#/$defs/text" },
+        "serviceId": { "$ref": "#/$defs/text" },
+        "endpointPrefix": { "$ref": "#/$defs/text" }
+      },
+      "additionalProperties": false
+    },
+    "vendorEntry": {
+      "type": "object",
+      "required": ["key"],
+      "properties": {
+        "key": { "$ref": "#/$defs/text" },
+        "minimumPlans": { "$ref": "#/$defs/textList" },
+        "configKey": { "$ref": "#/$defs/text" },
+        "cborSdkServiceIds": { "$ref": "#/$defs/textList" },
+        "targetPrefixes": { "$ref": "#/$defs/textList" }
+      },
+      "additionalProperties": false
+    },
+    "display": {
+      "type": "object",
+      "required": ["key", "displayName", "facets"],
+      "properties": {
+        "key": { "$ref": "#/$defs/text" },
+        "displayName": { "$ref": "#/$defs/text" },
+        "facets": { "$ref": "#/$defs/textList" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

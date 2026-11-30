@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pinned ledger sources",
+  "type": "object",
+  "required": ["ledgerRelease", "sources"],
+  "additionalProperties": false,
+  "properties": {
+    "ledgerRelease": { "type": "string", "pattern": "^1\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-fixture)?$" },
+    "sources": {
+      "type": "object",
+      "required": ["aws-sdk-net", "botocore", "localstack-current", "localstack-legacy", "floci", "floci-matrix"],
+      "properties": {
+        "aws-sdk-net": { "$ref": "#/$defs/pin" },
+        "botocore": { "$ref": "#/$defs/pin" },
+        "localstack-current": { "$ref": "#/$defs/pin" },
+        "localstack-legacy": { "$ref": "#/$defs/pin" },
+        "floci": { "$ref": "#/$defs/pin" },
+        "floci-matrix": { "$ref": "#/$defs/pin" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "pin": {
+      "type": "object",
+      "required": ["ref", "integrity", "snapshotSha256"],
+      "additionalProperties": false,
+      "properties": {
+        "ref": { "type": "string", "minLength": 1 },
+        "integrity": { "type": "string", "pattern": "^([0-9a-f]{40}|sha256:[0-9a-f]{64})$" },
+        "imageReference": { "type": "string", "minLength": 1 },
+        "imageDigest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+        "generatedAt": { "type": "string", "format": "date-time" },
+        "sourceRevision": { "type": "string", "minLength": 1 },
+        "snapshotSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    }
+  }
+}

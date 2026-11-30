@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Reviewed catalog decisions",
+  "type": "object",
+  "required": ["cliName", "enumName", "vendorKeys", "ignoredVendorKeys", "excludedServices"],
+  "additionalProperties": false,
+  "properties": {
+    "cliName": { "type": "object", "additionalProperties": { "$ref": "#/$defs/name" } },
+    "enumName": { "type": "object", "additionalProperties": { "$ref": "#/$defs/name" } },
+    "vendorKeys": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/vendorKey" }
+    },
+    "ignoredVendorKeys": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": { "$ref": "#/$defs/decision" }
+      }
+    },
+    "excludedServices": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/decision" }
+    }
+  },
+  "$defs": {
+    "text": { "type": "string", "minLength": 1 },
+    "decision": {
+      "type": "object",
+      "required": ["reason", "pr"],
+      "properties": {
+        "reason": { "$ref": "#/$defs/text" },
+        "pr": { "$ref": "#/$defs/text" }
+      },
+      "additionalProperties": false
+    },
+    "name": {
+      "type": "object",
+      "required": ["value", "reason", "pr"],
+      "properties": {
+        "value": { "$ref": "#/$defs/text" },
+        "reason": { "$ref": "#/$defs/text" },
+        "pr": { "$ref": "#/$defs/text" }
+      },
+      "additionalProperties": false
+    },
+    "vendorKey": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["serviceIds", "reason", "pr"],
+        "properties": {
+          "serviceIds": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "$ref": "#/$defs/text" }
+          },
+          "reason": { "$ref": "#/$defs/text" },
+          "pr": { "$ref": "#/$defs/text" }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}
