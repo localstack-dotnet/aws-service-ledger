@@ -11,8 +11,7 @@
     "gitCommit": "5555555555555555555555555555555555555555",
     "capturedAt": "2000-01-01",
     "membershipSource": true,
-    "imageReference": "fixture.invalid/floci:fixture",
-    "imageDigest": "sha256:6666666666666666666666666666666666666666666666666666666666666666"
+    "imageReference": "fixture.invalid/floci:fixture"
   },
   "entries": [
     {

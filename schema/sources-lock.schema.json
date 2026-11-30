@@ -10,26 +10,39 @@
       "type": "object",
       "required": ["aws-sdk-net", "botocore", "localstack-current", "localstack-legacy", "floci", "floci-matrix"],
       "properties": {
-        "aws-sdk-net": { "$ref": "#/$defs/pin" },
-        "botocore": { "$ref": "#/$defs/pin" },
-        "localstack-current": { "$ref": "#/$defs/pin" },
-        "localstack-legacy": { "$ref": "#/$defs/pin" },
-        "floci": { "$ref": "#/$defs/pin" },
-        "floci-matrix": { "$ref": "#/$defs/pin" }
+        "aws-sdk-net": { "$ref": "#/$defs/gitPin" },
+        "botocore": { "$ref": "#/$defs/gitPin" },
+        "localstack-current": { "$ref": "#/$defs/coveragePin" },
+        "localstack-legacy": { "$ref": "#/$defs/tagPin" },
+        "floci": { "$ref": "#/$defs/gitPin" },
+        "floci-matrix": { "$ref": "#/$defs/gitPin" }
       },
       "additionalProperties": false
     }
   },
   "$defs": {
+    "gitPin": {
+      "$ref": "#/$defs/pin",
+      "required": ["integrity"],
+      "properties": { "integrity": { "pattern": "^[0-9a-f]{40}$" } }
+    },
+    "coveragePin": {
+      "$ref": "#/$defs/pin",
+      "required": ["integrity", "generatedAt", "sourceRevision"],
+      "properties": { "integrity": { "pattern": "^sha256:[0-9a-f]{64}$" } }
+    },
+    "tagPin": {
+      "$ref": "#/$defs/pin",
+      "properties": { "integrity": false }
+    },
     "pin": {
       "type": "object",
-      "required": ["ref", "integrity", "snapshotSha256"],
+      "required": ["ref", "snapshotSha256"],
       "additionalProperties": false,
       "properties": {
         "ref": { "type": "string", "minLength": 1 },
         "integrity": { "type": "string", "pattern": "^([0-9a-f]{40}|sha256:[0-9a-f]{64})$" },
-        "imageReference": { "type": "string", "minLength": 1 },
-        "imageDigest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+        "imageReference": { "type": "string", "pattern": "^[^@]+:[A-Za-z0-9_][A-Za-z0-9_.-]*$" },
         "generatedAt": { "type": "string", "format": "date-time" },
         "sourceRevision": { "type": "string", "minLength": 1 },
         "snapshotSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }

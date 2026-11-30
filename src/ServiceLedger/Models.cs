@@ -3,11 +3,10 @@ namespace ServiceLedger;
 internal sealed record SourceLock(string LedgerRelease, Dictionary<string, SourcePin> Sources);
 
 internal sealed record SourcePin(
-    string Ref, string Integrity, string SnapshotSha256, string? ImageReference, string? ImageDigest,
-    string? GeneratedAt);
+    string Ref, string? Integrity, string SnapshotSha256, string? ImageReference, string? GeneratedAt);
 
 internal sealed record Snapshot<T>(
-    string Source, string Ref, string Integrity, string CapturedAt, VendorSnapshot? Vendor,
+    string Source, string Ref, string? Integrity, string CapturedAt, VendorSnapshot? Vendor,
     T[] Entries, Dictionary<string, string>? Removed);
 
 internal sealed record Client(string ServiceId, string SdkPackage, string? SmithySlug, string? SmithyServiceShape);
@@ -34,7 +33,7 @@ internal sealed record Ledger(
     string SchemaVersion, string SourcesLockSha256, SortedDictionary<string, VendorSnapshot> Vendors, Service[] Services);
 
 internal sealed record VendorSnapshot(
-    string Product, string SourceKind, string? Version, string? ImageReference, string? ImageDigest,
+    string Product, string SourceKind, string Version, string? ImageReference,
     string? SourceUrl, string? GitTag, string? GitCommit, string? ContentSha256, string? GeneratedAt,
     string CapturedAt, bool MembershipSource);
 

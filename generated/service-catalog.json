@@ -5,7 +5,6 @@
       "sourceKind": "registry-source",
       "version": "fixture-floci",
       "imageReference": "fixture.invalid/floci:fixture",
-      "imageDigest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
       "gitTag": "fixture-floci",
       "gitCommit": "5555555555555555555555555555555555555555",
       "capturedAt": "2000-01-01",
@@ -16,7 +15,6 @@
       "sourceKind": "coverage-index",
       "version": "fixture-localstack-current",
       "imageReference": "fixture.invalid/localstack-current:fixture",
-      "imageDigest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
       "contentSha256": "3333333333333333333333333333333333333333333333333333333333333333",
       "generatedAt": "2000-01-01T00:00:00Z",
       "capturedAt": "2000-01-01",
@@ -27,7 +25,6 @@
       "sourceKind": "health-snapshot",
       "version": "fixture-localstack-legacy",
       "imageReference": "fixture.invalid/localstack-legacy:fixture",
-      "imageDigest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
       "capturedAt": "2000-01-01",
       "membershipSource": false
     }

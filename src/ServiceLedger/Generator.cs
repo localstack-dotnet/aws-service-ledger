@@ -20,7 +20,15 @@ internal sealed class Generator(CatalogFiles files)
         var sdk = files.LoadSnapshot<Client>("aws-sdk-net", pins["aws-sdk-net"]);
         var botocore = files.LoadSnapshot<Botocore>("botocore", pins["botocore"]).Entries;
         files.LoadSnapshot<System.Text.Json.JsonElement>("floci-matrix", pins["floci-matrix"]);
-        var clients = sdk.Entries.ToDictionary(client => client.ServiceId, StringComparer.Ordinal);
+        var clients = new Dictionary<string, Client>(StringComparer.Ordinal);
+        foreach (var client in sdk.Entries)
+        {
+            if (!clients.TryAdd(client.ServiceId, client))
+            {
+                throw new InvalidDataException($"snapshots/aws-sdk-net.json contains duplicate serviceId '{client.ServiceId}'.");
+            }
+        }
+
         var rows = previous?.Services.ToDictionary(row => row.ServiceId, StringComparer.Ordinal)
             ?? new Dictionary<string, Service>(StringComparer.Ordinal);
 
@@ -36,11 +44,12 @@ internal sealed class Generator(CatalogFiles files)
             {
                 "floci" => ("registry-source", identity.GitCommit),
                 "localstack-current" => ("coverage-index", $"sha256:{identity.ContentSha256}"),
-                _ => ("health-snapshot", identity.ImageDigest),
+                _ => ("health-snapshot", null),
             };
             if (identity.CapturedAt != snapshot.CapturedAt || identity.MembershipSource != (vendor != "localstack-legacy")
-                || identity.SourceKind != kind || anchor != pin.Integrity || identity.ImageReference != pin.ImageReference
-                || identity.ImageDigest != pin.ImageDigest || identity.GeneratedAt != pin.GeneratedAt)
+                || identity.SourceKind != kind || identity.Version != pin.Ref || anchor != pin.Integrity
+                || (vendor == "floci" && identity.GitTag != pin.Ref)
+                || identity.ImageReference != pin.ImageReference || identity.GeneratedAt != pin.GeneratedAt)
             {
                 throw new InvalidDataException($"snapshots/{vendor}.json has inconsistent vendor provenance.");
             }

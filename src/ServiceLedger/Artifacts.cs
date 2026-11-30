@@ -30,10 +30,9 @@ internal static class Artifacts
             + "Consult the consuming project's functional tests for operation support.\n\n");
         foreach (var (vendor, identity) in ledger.Vendors)
         {
-            var reference = identity.Version ?? identity.GitTag ?? identity.ImageReference ?? identity.SourceKind;
-            var integrity = identity.GitCommit ?? identity.ContentSha256 ?? identity.ImageDigest;
+            var integrity = identity.GitCommit ?? identity.ContentSha256;
             text.Append(System.Globalization.CultureInfo.InvariantCulture,
-                $"- {vendor}: {Cell(reference)}, captured {identity.CapturedAt}");
+                $"- {vendor}: {Cell(identity.Version)}, captured {identity.CapturedAt}");
             if (integrity is not null)
             {
                 text.Append(System.Globalization.CultureInfo.InvariantCulture, $" (`{integrity}`)");

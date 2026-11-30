@@ -22,24 +22,33 @@ internal static class Program
             var existing = files.Exists(CatalogFiles.LedgerPath)
                 ? files.Parse<Ledger>(CatalogFiles.LedgerPath, CatalogFiles.LedgerSchema)
                 : null;
-            if (existing is not null)
+            var verifying = args[0] == "verify";
+            var argument = args.Length == 2 ? Path.GetFullPath(args[1], root) : null;
+            var previous = verifying && argument is not null
+                ? files.Parse<Ledger>(argument, CatalogFiles.LedgerSchema)
+                : null;
+            if (previous is not null)
             {
-                LedgerIdentity.Check(existing);
+                LedgerIdentity.Check(previous);
             }
 
-            var ledger = new Generator(files).Generate(existing);
+            if (existing is not null)
+            {
+                LedgerIdentity.Check(existing, previous);
+            }
+
+            var ledger = new Generator(files).Generate(verifying ? previous : existing);
             var artifacts = Artifacts.Render(ledger);
             files.Parse<Ledger>(Encoding.UTF8.GetBytes(artifacts[CatalogFiles.LedgerPath]),
                 CatalogFiles.LedgerPath, CatalogFiles.LedgerSchema);
-            var argument = args.Length == 2 ? Path.GetFullPath(args[1], root) : null;
-            if (args[0] == "generate")
+            if (!verifying)
             {
                 WriteArtifacts(argument ?? root, artifacts);
                 output.WriteLine($"Generated {ledger.Services.Length} service rows.");
             }
             else
             {
-                Verify(files, artifacts, ledger, argument);
+                Verify(files, artifacts);
                 output.WriteLine($"Verified schemas, lock hashes and all {artifacts.Count} generated files.");
             }
 
@@ -52,15 +61,8 @@ internal static class Program
         }
     }
 
-    private static void Verify(
-        CatalogFiles files, Dictionary<string, string> artifacts, Ledger ledger, string? previousPath)
+    private static void Verify(CatalogFiles files, Dictionary<string, string> artifacts)
     {
-        if (previousPath is not null)
-        {
-            var previous = files.Parse<Ledger>(previousPath, CatalogFiles.LedgerSchema);
-            LedgerIdentity.Check(ledger, previous);
-        }
-
         var temporary = Directory.CreateTempSubdirectory("service-ledger-verify-");
         try
         {

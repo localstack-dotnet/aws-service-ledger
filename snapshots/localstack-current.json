@@ -11,7 +11,6 @@
     "capturedAt": "2000-01-01",
     "membershipSource": true,
     "imageReference": "fixture.invalid/localstack-current:fixture",
-    "imageDigest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
     "generatedAt": "2000-01-01T00:00:00Z"
   },
   "entries": [

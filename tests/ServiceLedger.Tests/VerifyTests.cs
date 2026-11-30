@@ -60,6 +60,37 @@ public sealed class VerifyTests
     }
 
     [Fact]
+    public void VerifyRejectsAFlociSnapshotWithoutItsGitTag()
+    {
+        using var fixture = new Fixture();
+        fixture.ChangeSnapshot("floci", snapshot => snapshot["vendor"]!.AsObject().Remove("gitTag"));
+
+        Assert.Equal((1, "snapshots/floci.json violates snapshot.schema.json: /vendor:required."), fixture.Run("verify"));
+    }
+
+    [Theory]
+    [InlineData("gitTag")]
+    [InlineData("version")]
+    public void VerifyRejectsAFlociSnapshotWithAnAnchorThatDiffersFromTheLock(string field)
+    {
+        using var fixture = new Fixture();
+        fixture.ChangeSnapshot("floci", snapshot => snapshot["vendor"]![field] = "different-fixture-ref");
+
+        Assert.Equal((1, "snapshots/floci.json has inconsistent vendor provenance."), fixture.Run("verify"));
+    }
+
+    [Fact]
+    public void VerifyRejectsDuplicateSdkServiceIdsThroughTheInputErrorPath()
+    {
+        using var fixture = new Fixture();
+        fixture.ChangeSnapshot("aws-sdk-net", snapshot => snapshot["entries"]!.AsArray().Add(JsonNode.Parse("""
+            {"serviceId":"Alpha Store","sdkPackage":"AWSSDK.Duplicate"}
+            """)));
+
+        Assert.Equal((1, "snapshots/aws-sdk-net.json contains duplicate serviceId 'Alpha Store'."), fixture.Run("verify"));
+    }
+
+    [Fact]
     public void VerifyRejectsAnOutOfDateLedgerLockHash()
     {
         using var fixture = new Fixture();
@@ -94,6 +125,46 @@ public sealed class VerifyTests
 
         Assert.Equal((0, ""), fixture.Run(output, "verify", "previous.json"));
         Assert.Equal("Verified schemas, lock hashes and all 3 generated files.", output.ToString().TrimEnd());
+    }
+
+    [Fact]
+    public void VerifyRejectsAnIneligibleAdmissionWithConsistentProposedArtifacts()
+    {
+        using var fixture = new Fixture();
+        var ledger = fixture.ReadJson("ledger.json");
+        var rows = ledger["services"]!.AsArray();
+        var proposal = rows[0]!.DeepClone();
+        proposal["serviceId"] = "Legacy Sample";
+        proposal["enum"]!["name"] = "LegacySample";
+        proposal["enum"]!["ordinal"] = 3;
+        rows.Add(proposal);
+        fixture.WriteJson("ledger.json", ledger);
+        Assert.Equal((0, ""), fixture.Run("generate"));
+        Assert.Equal("legacy-sample", fixture.ReadJson("ledger.json")["services"]![3]!["listings"]!["localstack-legacy"]!["keys"]![0]!.GetValue<string>());
+
+        Assert.Equal((1, "Generated output differs: ledger.json.\n"
+            + "Generated output differs: generated/service-catalog.md.\n"
+            + "Generated output differs: generated/service-catalog.json."), fixture.Run("verify"));
+    }
+
+    [Fact]
+    public void VerifyRejectsAnOrdinalThatDoesNotFollowTheReleaseBaseline()
+    {
+        using var fixture = new Fixture();
+        var previous = fixture.ReadJson("ledger.json");
+        var earlier = previous["services"]!.AsArray();
+        earlier.RemoveAt(2);
+        earlier.RemoveAt(1);
+        fixture.WriteJson("previous.json", previous);
+
+        var proposal = fixture.ReadJson("ledger.json");
+        proposal["services"]![2]!["enum"]!["ordinal"] = 99;
+        fixture.WriteJson("ledger.json", proposal);
+        Assert.Equal((0, ""), fixture.Run("generate"));
+        Assert.Equal(99, fixture.ReadJson("ledger.json")["services"]![2]!["enum"]!["ordinal"]!.GetValue<int>());
+
+        Assert.Equal((1, "Generated output differs: ledger.json.\n"
+            + "Generated output differs: generated/service-catalog.json."), fixture.Run("verify", "previous.json"));
     }
 
     [Fact]

@@ -6,7 +6,7 @@ The checked-in data is synthetic. The first release, `v1.0.0`, will bootstrap th
 
 ## Listings
 
-**Listed is not supported.** A listing records which service keys a vendor named at a particular snapshot. Operation coverage, plan access, and runtime behavior depend on the emulator version and the scenarios exercised by the consumer's functional tests.
+**Listed is not supported.** A listing records which service keys a vendor named at a particular snapshot. Operation coverage, plan access, and runtime behavior depend on the emulator version and the scenarios exercised by the consumer's functional tests. Snapshot provenance records a version tag or source ref. Each repository owns its own image version pins.
 
 ## Repository layout
 

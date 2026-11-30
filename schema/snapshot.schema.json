@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Pinned normalized source snapshot",
   "type": "object",
-  "required": ["source", "ref", "integrity", "capturedAt", "entries"],
+  "required": ["source", "ref", "capturedAt", "entries"],
   "additionalProperties": false,
   "properties": {
     "source": {
@@ -18,6 +18,11 @@
     "removed": { "type": "object", "additionalProperties": { "$ref": "#/$defs/text" } }
   },
   "allOf": [
+    {
+      "if": { "properties": { "source": { "const": "localstack-legacy" } } },
+      "then": { "properties": { "integrity": false } },
+      "else": { "required": ["integrity"] }
+    },
     {
       "if": { "properties": { "source": { "const": "aws-sdk-net" } } },
       "then": { "properties": { "entries": { "items": { "$ref": "#/$defs/client" } } } },

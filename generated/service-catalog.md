@@ -4,7 +4,7 @@ Generated from the pinned snapshots. A listing records a vendor key at that snap
 
 - floci: fixture-floci, captured 2000-01-01 (`5555555555555555555555555555555555555555`)
 - localstack-current: fixture-localstack-current, captured 2000-01-01 (`3333333333333333333333333333333333333333333333333333333333333333`)
-- localstack-legacy: fixture-localstack-legacy, captured 2000-01-01 (`sha256:4444444444444444444444444444444444444444444444444444444444444444`)
+- localstack-legacy: fixture-localstack-legacy, captured 2000-01-01
 
 | Service ID | Enum | CLI name | Lifecycle | floci | localstack-current | localstack-legacy |
 | --- | --- | --- | --- | --- | --- | --- |

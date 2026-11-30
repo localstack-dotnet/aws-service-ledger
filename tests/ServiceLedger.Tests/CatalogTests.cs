@@ -26,14 +26,17 @@ public sealed class CatalogTests
     public void GenerateKeepsLegacyListingForAServiceAdmittedByACurrentVendor()
     {
         using var fixture = new Fixture();
+        fixture.Delete("ledger.json");
 
         Assert.Equal((0, ""), fixture.Run("generate"));
 
         var rows = fixture.ReadJson("ledger.json")["services"]!.AsArray();
         var alpha = Assert.Single(rows, row => row!["serviceId"]!.GetValue<string>() == "Alpha Store");
-        Assert.Equal(["floci", "localstack-current", "localstack-legacy"],
-            alpha!["listings"]!.AsObject().Select(property => property.Key));
-        Assert.Equal("alpha-store", alpha["listings"]!["localstack-legacy"]!["keys"]![0]!.GetValue<string>());
+        var listings = alpha!["listings"]!.AsObject();
+        Assert.Equal(["floci", "localstack-current", "localstack-legacy"], listings.Select(property => property.Key));
+        Assert.Equal(["beta-all"], listings["floci"]!["keys"]!.AsArray().Select(key => key!.GetValue<string>()));
+        Assert.Equal(["alpha-store"], listings["localstack-current"]!["keys"]!.AsArray().Select(key => key!.GetValue<string>()));
+        Assert.Equal(["alpha-store"], listings["localstack-legacy"]!["keys"]!.AsArray().Select(key => key!.GetValue<string>()));
     }
 
     [Fact]
@@ -222,6 +225,21 @@ public sealed class CatalogTests
     }
 
     [Fact]
+    public void GenerateUsesLfInEveryEmittedArtifact()
+    {
+        using var fixture = new Fixture();
+        var output = Path.Combine(fixture.Root, "output");
+
+        Assert.Equal((0, ""), fixture.Run("generate", output));
+
+        foreach (var path in new[] { "ledger.json", "generated/service-catalog.json", "generated/service-catalog.md" })
+        {
+            var bytes = File.ReadAllBytes(Path.Combine(output, path));
+            Assert.DoesNotContain((byte)'\r', bytes);
+        }
+    }
+
+    [Fact]
     public void GenerateIsByteIdenticalAcrossTwoRunsAndMatchesTheGoldenFiles()
     {
         using var fixture = new Fixture();
@@ -238,7 +256,6 @@ public sealed class CatalogTests
             Assert.Equal(bytes, File.ReadAllBytes(Path.Combine(second, path)));
             Assert.Equal(path.EndsWith(".md", StringComparison.Ordinal) ? (byte)'#' : (byte)'{', bytes[0]);
             Assert.Equal((byte)'\n', bytes[^1]);
-            Assert.DoesNotContain((byte)'\r', bytes);
         }
 
         var matrix = fixture.ReadJson("generated/service-catalog.json")["services"]!.AsArray();
