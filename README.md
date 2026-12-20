@@ -23,7 +23,7 @@ The `v1.0.0` bootstrap contains the 133 existing LocalStack.Client service ident
 
 ## Consumer contract
 
-The contract for each consumer is a byte-identical `catalog/ledger.json` and a `catalog.lock.json` with the repository, release tag, resolved commit, schema version and SHA-256 hash. At update time, resolve the tag to its commit, download the ledger from that immutable revision and check its hash against the release's `SHA256SUMS`. Builds and pull request verification use the vendored bytes. Each consumer implements its own offline generation and verification in its own build tooling. A locally staged bundle is not a released pin.
+The contract for each consumer is a byte-identical `catalog/ledger.json` and a `catalog.lock.json` with the repository, release tag, resolved commit, schema version and SHA-256 hash. At update time, resolve the tag to its commit, download the ledger from that immutable revision and check its hash against the release's `SHA256SUMS`. A checksum cannot establish who authorized the tag. Builds and pull request verification use the vendored bytes. Each consumer implements its own offline generation and verification in its own build tooling. A locally staged bundle is not a released pin.
 
 An enum name, ordinal and `serviceId` stay fixed once released. A consumer may apply product-specific CLI name holds, select a subset for a view and add presentation. Never renumber the selected rows. Use `cliName` for the AWS CLI.
 

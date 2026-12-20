@@ -9,7 +9,7 @@ dotnet run --project src/ServiceLedger -- health-check floci ../floci-health.jso
 dotnet run --project src/ServiceLedger -- health-check localstack-current ../localstack-health.json
 ```
 
-Floci must report exactly the registry keys with `includeInStatus: true`. Current LocalStack can report a subset of the coverage index because visibility depends on the license. `pinpoint` is a known additional health key. The check compares keys regardless of their state, rejects empty or malformed responses and reports drift counts. It does not start containers, identify the running image, or establish operation support. Keep captures outside the repository.
+Floci must report exactly the registry keys with `includeInStatus: true`. Current LocalStack can report a nonempty subset of the coverage index because visibility depends on the license. `pinpoint` is a known additional health key and does not satisfy the nonempty requirement on its own. The check verifies the lock against `ledger.json`, compares keys regardless of their state, rejects empty, duplicate-key or malformed responses and reports drift counts. It does not start containers, identify the running image, or establish operation support. Keep captures outside the repository.
 
 ## Review drift offline
 
@@ -53,7 +53,7 @@ the pinned tag. It validates the frozen legacy snapshot locally and leaves its b
 If a source requires login, a Git tag moves, or the coverage bytes, revision or date no longer match
 the lock, stop and review the pin. Refresh does not publish snapshots until all inputs validate.
 Refresh rejects malformed or empty Floci listings and reports the source and record position without quoting upstream data.
-The LocalStack coverage index is a moving public document, so `refresh` fails closed when it changes and requires a reviewed pin update; `--bump` and the drift job are planned for S2.
+The LocalStack coverage index is a moving public document, so `refresh` fails closed when it changes and requires a reviewed pin update. `refresh` has no `--bump` option, and there is no scheduled drift job; `drift` runs locally against supplied inputs.
 `generate` and `verify` use the committed snapshots and do not fetch upstream content.
 
 - Pin Git sources to a ref and commit and coverage documents to a source ref and SHA-256. The coverage pin also records the source revision and generation time. Pin a legacy health snapshot with a `MAJOR.MINOR.PATCH` version tag, optionally qualified as `repository:tag`. Do not use an image digest as the ref. The lock separately hashes each normalized snapshot.
@@ -74,8 +74,8 @@ For a release, record new rows, lifecycle transitions, listing changes, and pin 
 Until the first release, verify against the approved import as CI does. To stage a release locally, choose a new output directory.
 
 ```sh
-dotnet run --project src/ServiceLedger -- stage-release v<release> <previous-ledger> ../ledger-candidate
+dotnet run --project src/ServiceLedger --no-build -- stage-release v1.0.0 sources/bootstrap-ledger.json ../ledger-candidate
 (cd ../ledger-candidate && sha256sum -c SHA256SUMS)
 ```
 
-For later releases, supply the proposed stable tag and the previous release's ledger as described above. The tag must match `v` followed by the lock's `ledgerRelease`. Staging runs the offline verification, then writes the three verified files under their release names and a checksum manifest into a new directory. It does not authenticate the baseline, create a tag, or publish anything.
+For later releases, supply the proposed stable tag and the previous release's ledger as described above. The baseline cannot be the working-tree `ledger.json` or, outside bootstrap, a ledger built from the current source lock. The tag must match `v` followed by the lock's `ledgerRelease`. Staging runs the offline verification, then writes the three verified files under their release names and a checksum manifest into a new directory. It does not authenticate the baseline, create a tag, or publish anything.
