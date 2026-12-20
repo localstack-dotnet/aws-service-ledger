@@ -78,7 +78,7 @@ When generation or verification uses the import, it checks the approved SHA-256 
 
 For a release, record new rows, lifecycle transitions, listing changes, and pin moves in the changelog. After verification, publish `ledger.json`, both matrix views, and `SHA256SUMS` at the release tag. [Versioning and compatibility](../README.md#compatibility)
 
-The first public candidate uses `v1.1.0` so the original rows keep `addedIn: 1.0.0` and the appended rows record `1.1.0`. The bootstrap needs no separate tag. Until a stable release tag lower than the lock's `ledgerRelease` exists, verify against the approved import as CI does. To stage the candidate locally, choose a new output directory.
+The first public release is `v1.1.0`, so the original rows keep `addedIn: 1.0.0` and the appended rows record `1.1.0`. The bootstrap needs no separate tag. Until a stable release tag lower than the lock's `ledgerRelease` exists, verify against the approved import as CI does. To reproduce the release bundle locally, choose a new output directory.
 
 ```sh
 dotnet run --project src/ServiceLedger --no-build -- stage-release v1.1.0 sources/bootstrap-ledger.json ../ledger-candidate

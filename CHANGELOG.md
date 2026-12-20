@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.0
 
 - Add offline release staging with checksums, baseline drift reports, and health capture checks for Floci and current LocalStack.
 - Add `select-baseline` so verification selects the highest stable release tag lower than the lock's `ledgerRelease`, falling back to `sources/bootstrap-ledger.json`, and parse previous locks without the current closed source set during `drift`.
