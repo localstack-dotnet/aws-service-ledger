@@ -1,5 +1,5 @@
 {
-  "ledgerRelease": "1.0.0",
+  "ledgerRelease": "1.1.0",
   "sources": {
     "aws-sdk-net": {
       "ref": "4.1.14.0",

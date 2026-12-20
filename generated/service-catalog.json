@@ -3134,6 +3134,915 @@
           ]
         }
       }
+    },
+    {
+      "serviceId": "AccessAnalyzer",
+      "enumName": "AccessAnalyzer",
+      "ordinal": 133,
+      "cliName": "accessanalyzer",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "access-analyzer"
+          ],
+          "via": "rule",
+          "configKey": "accessanalyzer"
+        }
+      }
+    },
+    {
+      "serviceId": "amp",
+      "enumName": "Amp",
+      "ordinal": 134,
+      "cliName": "amp",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "aps"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "AppIntegrations",
+      "enumName": "AppIntegrations",
+      "ordinal": 135,
+      "cliName": "appintegrations",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "app-integrations"
+          ],
+          "via": "rule",
+          "configKey": "appintegrations"
+        }
+      }
+    },
+    {
+      "serviceId": "BCM Data Exports",
+      "enumName": "BcmDataExports",
+      "ordinal": 136,
+      "cliName": "bcm-data-exports",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "bcm-data-exports"
+          ],
+          "via": "rule",
+          "configKey": "bcmdataexports"
+        }
+      }
+    },
+    {
+      "serviceId": "BCM Pricing Calculator",
+      "enumName": "BcmPricingCalculator",
+      "ordinal": 137,
+      "cliName": "bcm-pricing-calculator",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "bcm-pricing-calculator"
+          ],
+          "via": "rule",
+          "configKey": "bcmpricingcalculator"
+        }
+      }
+    },
+    {
+      "serviceId": "Bedrock AgentCore",
+      "enumName": "BedrockAgentCore",
+      "ordinal": 138,
+      "cliName": "bedrock-agentcore",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "bedrock-agentcore"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "bedrock-agentcore"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "Bedrock AgentCore Control",
+      "enumName": "BedrockAgentCoreControl",
+      "ordinal": 139,
+      "cliName": "bedrock-agentcore-control",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "bedrock-agentcore-control"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "bedrock-agentcore-control"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "Budgets",
+      "enumName": "Budgets",
+      "ordinal": 140,
+      "cliName": "budgets",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "budgets"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "CloudFront KeyValueStore",
+      "enumName": "CloudFrontKeyValueStore",
+      "ordinal": 141,
+      "cliName": "cloudfront-keyvaluestore",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "cloudfront-keyvaluestore"
+          ],
+          "via": "rule"
+        },
+        "localstack-current": {
+          "keys": [
+            "cloudfront-keyvaluestore"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "CloudHSM V2",
+      "enumName": "CloudHSMV2",
+      "ordinal": 142,
+      "cliName": "cloudhsmv2",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "cloudhsmv2"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "CodeGuru Reviewer",
+      "enumName": "CodeGuruReviewer",
+      "ordinal": 143,
+      "cliName": "codeguru-reviewer",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "codeguru-reviewer"
+          ],
+          "via": "rule",
+          "configKey": "codegurureviewer"
+        }
+      }
+    },
+    {
+      "serviceId": "CodeStar connections",
+      "enumName": "CodeStarConnections",
+      "ordinal": 144,
+      "cliName": "codestar-connections",
+      "lifecycle": "active",
+      "listings": {
+        "localstack-current": {
+          "keys": [
+            "codestar-connections"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "Comprehend",
+      "enumName": "Comprehend",
+      "ordinal": 145,
+      "cliName": "comprehend",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "comprehend"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "Connect",
+      "enumName": "Connect",
+      "ordinal": 146,
+      "cliName": "connect",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "connect"
+          ],
+          "via": "alias",
+          "aliasId": "vendorKeys/floci/connect"
+        }
+      }
+    },
+    {
+      "serviceId": "ControlCatalog",
+      "enumName": "ControlCatalog",
+      "ordinal": 147,
+      "cliName": "controlcatalog",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "controlcatalog"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "ControlTower",
+      "enumName": "ControlTower",
+      "ordinal": 148,
+      "cliName": "controltower",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "controltower"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "Cost and Usage Report Service",
+      "enumName": "CostAndUsageReportService",
+      "ordinal": 149,
+      "cliName": "cur",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "cur"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "DataSync",
+      "enumName": "DataSync",
+      "ordinal": 150,
+      "cliName": "datasync",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "datasync"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "Detective",
+      "enumName": "Detective",
+      "ordinal": 151,
+      "cliName": "detective",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "detective"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "DLM",
+      "enumName": "Dlm",
+      "ordinal": 152,
+      "cliName": "dlm",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "dlm"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "EC2 Instance Connect",
+      "enumName": "Ec2InstanceConnect",
+      "ordinal": 153,
+      "cliName": "ec2-instance-connect",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "ec2-instance-connect"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "EKS Auth",
+      "enumName": "EksAuth",
+      "ordinal": 154,
+      "cliName": "eks-auth",
+      "lifecycle": "active",
+      "listings": {
+        "localstack-current": {
+          "keys": [
+            "eks-auth"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "EventBridgeV2",
+      "enumName": "EventBridgeV2",
+      "ordinal": 155,
+      "cliName": "eventbridgev2",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "eventsv2"
+          ],
+          "via": "alias",
+          "aliasId": "vendorKeys/floci/eventsv2",
+          "configKey": "eventbridgev2"
+        },
+        "localstack-current": {
+          "keys": [
+            "eventbridgev2"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Ultimate"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "Global Accelerator",
+      "enumName": "GlobalAccelerator",
+      "ordinal": 156,
+      "cliName": "globalaccelerator",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "globalaccelerator"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "GuardDuty",
+      "enumName": "GuardDuty",
+      "ordinal": 157,
+      "cliName": "guardduty",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "guardduty"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "Inspector2",
+      "enumName": "Inspector2",
+      "ordinal": 158,
+      "cliName": "inspector2",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "inspector2"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "Lambda Core",
+      "enumName": "LambdaCore",
+      "ordinal": 159,
+      "cliName": "lambda-core",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "lambda"
+          ],
+          "via": "alias",
+          "aliasId": "vendorKeys/floci/lambda"
+        },
+        "localstack-current": {
+          "keys": [
+            "lambda-core"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Hobby"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "Lambda Microvms",
+      "enumName": "LambdaMicrovms",
+      "ordinal": 160,
+      "cliName": "lambda-microvms",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "lambda"
+          ],
+          "via": "alias",
+          "aliasId": "vendorKeys/floci/lambda"
+        },
+        "localstack-current": {
+          "keys": [
+            "lambda-microvms"
+          ],
+          "via": "rule",
+          "minimumPlans": [
+            "Base"
+          ]
+        }
+      }
+    },
+    {
+      "serviceId": "Lightsail",
+      "enumName": "Lightsail",
+      "ordinal": 161,
+      "cliName": "lightsail",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "lightsail"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "Macie2",
+      "enumName": "Macie2",
+      "ordinal": 162,
+      "cliName": "macie2",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "macie2"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "Marketplace Agreement",
+      "enumName": "MarketplaceAgreement",
+      "ordinal": 163,
+      "cliName": "marketplace-agreement",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "marketplace"
+          ],
+          "via": "alias",
+          "aliasId": "vendorKeys/floci/marketplace"
+        }
+      }
+    },
+    {
+      "serviceId": "Marketplace Catalog",
+      "enumName": "MarketplaceCatalog",
+      "ordinal": 164,
+      "cliName": "marketplace-catalog",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "marketplace"
+          ],
+          "via": "alias",
+          "aliasId": "vendorKeys/floci/marketplace"
+        }
+      }
+    },
+    {
+      "serviceId": "Marketplace Deployment",
+      "enumName": "MarketplaceDeployment",
+      "ordinal": 165,
+      "cliName": "marketplace-deployment",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "marketplace"
+          ],
+          "via": "alias",
+          "aliasId": "vendorKeys/floci/marketplace"
+        }
+      }
+    },
+    {
+      "serviceId": "Marketplace Discovery",
+      "enumName": "MarketplaceDiscovery",
+      "ordinal": 166,
+      "cliName": "marketplace-discovery",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "marketplace"
+          ],
+          "via": "alias",
+          "aliasId": "vendorKeys/floci/marketplace"
+        }
+      }
+    },
+    {
+      "serviceId": "Marketplace Entitlement Service",
+      "enumName": "MarketplaceEntitlementService",
+      "ordinal": 167,
+      "cliName": "marketplace-entitlement",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "marketplace"
+          ],
+          "via": "alias",
+          "aliasId": "vendorKeys/floci/marketplace"
+        }
+      }
+    },
+    {
+      "serviceId": "Marketplace Reporting",
+      "enumName": "MarketplaceReporting",
+      "ordinal": 168,
+      "cliName": "marketplace-reporting",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "marketplace"
+          ],
+          "via": "alias",
+          "aliasId": "vendorKeys/floci/marketplace"
+        }
+      }
+    },
+    {
+      "serviceId": "Network Firewall",
+      "enumName": "NetworkFirewall",
+      "ordinal": 169,
+      "cliName": "network-firewall",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "network-firewall"
+          ],
+          "via": "rule",
+          "configKey": "networkfirewall"
+        }
+      }
+    },
+    {
+      "serviceId": "OAM",
+      "enumName": "Oam",
+      "ordinal": 170,
+      "cliName": "oam",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "oam"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "Payment Cryptography",
+      "enumName": "PaymentCryptography",
+      "ordinal": 171,
+      "cliName": "payment-cryptography",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "paymentcryptography"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "Payment Cryptography Data",
+      "enumName": "PaymentCryptographyData",
+      "ordinal": 172,
+      "cliName": "payment-cryptography-data",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "payment-cryptography-data"
+          ],
+          "via": "rule",
+          "configKey": "paymentcryptography"
+        }
+      }
+    },
+    {
+      "serviceId": "Pricing",
+      "enumName": "Pricing",
+      "ordinal": 173,
+      "cliName": "pricing",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "pricing"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "QuickSight",
+      "enumName": "QuickSight",
+      "ordinal": 174,
+      "cliName": "quicksight",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "quicksight"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "Redshift Serverless",
+      "enumName": "RedshiftServerless",
+      "ordinal": 175,
+      "cliName": "redshift-serverless",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "redshift-serverless"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "Rekognition",
+      "enumName": "Rekognition",
+      "ordinal": 176,
+      "cliName": "rekognition",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "rekognition"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "Resource Explorer 2",
+      "enumName": "ResourceExplorer2",
+      "ordinal": 177,
+      "cliName": "resource-explorer-2",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "resource-explorer-2"
+          ],
+          "via": "rule",
+          "configKey": "resourceexplorer2"
+        }
+      }
+    },
+    {
+      "serviceId": "RUM",
+      "enumName": "Rum",
+      "ordinal": 178,
+      "cliName": "rum",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "rum"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "S3Vectors",
+      "enumName": "S3Vectors",
+      "ordinal": 179,
+      "cliName": "s3vectors",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "s3vectors"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "SecurityHub",
+      "enumName": "SecurityHub",
+      "ordinal": 180,
+      "cliName": "securityhub",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "securityhub"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "Service Catalog",
+      "enumName": "ServiceCatalog",
+      "ordinal": 181,
+      "cliName": "servicecatalog",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "servicecatalog"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "Service Quotas",
+      "enumName": "ServiceQuotas",
+      "ordinal": 182,
+      "cliName": "service-quotas",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "servicequotas"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "signer",
+      "enumName": "Signer",
+      "ordinal": 183,
+      "cliName": "signer",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "signer"
+          ],
+          "via": "rule"
+        }
+      }
+    },
+    {
+      "serviceId": "Signin",
+      "enumName": "Signin",
+      "ordinal": 184,
+      "cliName": "signin",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "signin"
+          ],
+          "via": "rule",
+          "configKey": "iam"
+        }
+      }
+    },
+    {
+      "serviceId": "SSO",
+      "enumName": "Sso",
+      "ordinal": 185,
+      "cliName": "sso",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "sso"
+          ],
+          "via": "alias",
+          "aliasId": "vendorKeys/floci/sso",
+          "configKey": "ssoadmin"
+        }
+      }
+    },
+    {
+      "serviceId": "SSO OIDC",
+      "enumName": "SsoOidc",
+      "ordinal": 186,
+      "cliName": "sso-oidc",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "sso-oidc"
+          ],
+          "via": "rule",
+          "configKey": "ssooidc"
+        }
+      }
+    },
+    {
+      "serviceId": "Timestream InfluxDB",
+      "enumName": "TimestreamInfluxDB",
+      "ordinal": 187,
+      "cliName": "timestream-influxdb",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "timestream-influxdb"
+          ],
+          "via": "rule",
+          "configKey": "timestreaminfluxdb"
+        }
+      }
+    },
+    {
+      "serviceId": "Translate",
+      "enumName": "Translate",
+      "ordinal": 188,
+      "cliName": "translate",
+      "lifecycle": "active",
+      "listings": {
+        "floci": {
+          "keys": [
+            "translate"
+          ],
+          "via": "rule"
+        }
+      }
     }
   ]
 }
