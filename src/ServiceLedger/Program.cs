@@ -16,15 +16,28 @@ internal static class Program
     internal static int Run(
         string root, string[] args, TextWriter output, TextWriter error, Func<Uri, HttpResponseMessage>? get = null)
     {
-        if (args is not (["refresh"] or [("generate" or "verify")] or [("generate" or "verify"), _]))
+        var staging = args is ["stage-release", _, _, _];
+        var health = args is ["health-check", var source, _]
+            && (source == Generator.FlociSource.Id || source == Generator.LocalStackCurrentSource.Id);
+        var drift = args is ["drift", _];
+        if (!staging && !health && !drift && args is not (["refresh"] or [("generate" or "verify")] or [("generate" or "verify"), _]))
         {
-            error.WriteLine("Usage: ServiceLedger refresh | generate [output-directory] | verify [previous-ledger]");
+            error.WriteLine("Usage: ServiceLedger refresh | generate [output-directory] | verify [previous-ledger] "
+                + "| stage-release <tag> <previous-ledger> <new-directory> "
+                + $"| health-check <{Generator.FlociSource.Id}|{Generator.LocalStackCurrentSource.Id}> <response-file> "
+                + "| drift <previous-directory>");
             return 2;
         }
 
         try
         {
             var files = new CatalogFiles(root);
+            if (health)
+            {
+                HealthCheck.Compare(files, args[1], files.Read(args[2]));
+                output.WriteLine($"Checked {args[1]} health keys against the locked snapshot.");
+                return 0;
+            }
             if (args[0] == "refresh")
             {
                 if (get is null)
@@ -43,12 +56,23 @@ internal static class Program
             var existing = files.Exists(CatalogFiles.LedgerPath)
                 ? files.Parse<Ledger>(CatalogFiles.LedgerPath, CatalogFiles.LedgerSchema)
                 : null;
-            var verifying = args[0] == "verify";
-            var argument = args.Length == 2 ? Path.GetFullPath(args[1], root) : null;
+            var verifying = staging || drift || args[0] == "verify";
+            var argument = args switch
+            {
+                ["drift", var directory] => Path.GetFullPath(Path.Combine(directory, CatalogFiles.LedgerPath), root),
+                ["stage-release", _, var baseline, _] => Path.GetFullPath(baseline, root),
+                [_, var path] => Path.GetFullPath(path, root),
+                _ => null,
+            };
             var previous = verifying && argument is not null
                 ? files.Parse<Ledger>(argument, CatalogFiles.LedgerSchema)
                 : null;
-            var sourceLock = files.Parse<SourceLock>(CatalogFiles.LockPath, "sources-lock.schema.json");
+            var sourceLock = files.Parse<SourceLock>(CatalogFiles.LockPath, CatalogFiles.LockSchema);
+            if (staging && (!Version.TryParse(sourceLock.LedgerRelease, out var version)
+                || version.ToString() != sourceLock.LedgerRelease || args[1] != $"v{version}"))
+            {
+                throw new InvalidDataException("Release tag must match the stable ledgerRelease in the source lock.");
+            }
             var bootstrap = sourceLock.LedgerRelease == "1.0.0";
             if (previous is not null)
             {
@@ -99,6 +123,14 @@ internal static class Program
             else
             {
                 Verify(files, artifacts);
+                if (drift)
+                {
+                    Drift.Report(files, args[1], previous!, sourceLock, ledger, output);
+                }
+                if (staging)
+                {
+                    StageRelease(artifacts, Path.GetFullPath(args[3], root));
+                }
                 output.WriteLine($"Verified schemas, lock hashes and all {artifacts.Count} generated files.");
             }
 
@@ -161,6 +193,38 @@ internal static class Program
         finally
         {
             temporary.Delete(recursive: true);
+        }
+    }
+
+    private static void StageRelease(Dictionary<string, string> artifacts, string directory)
+    {
+        if (Path.Exists(directory))
+        {
+            throw new InvalidDataException("Release destination already exists.");
+        }
+
+        // Stage the verified bytes, not a second read from the working tree.
+        var pending = Path.TrimEndingDirectorySeparator(directory) + $".{Guid.NewGuid():N}";
+        Directory.CreateDirectory(pending);
+        try
+        {
+            var sums = new StringBuilder();
+            foreach (var (path, contents) in artifacts.OrderBy(pair => Path.GetFileName(pair.Key), StringComparer.Ordinal))
+            {
+                var name = Path.GetFileName(path);
+                var bytes = Encoding.UTF8.GetBytes(contents);
+                File.WriteAllBytes(Path.Combine(pending, name), bytes);
+                sums.Append(CatalogFiles.Sha256(bytes)).Append("  ").Append(name).Append('\n');
+            }
+            File.WriteAllText(Path.Combine(pending, "SHA256SUMS"), sums.ToString());
+            Directory.Move(pending, directory);
+        }
+        finally
+        {
+            if (Directory.Exists(pending))
+            {
+                Directory.Delete(pending, recursive: true);
+            }
         }
     }
 

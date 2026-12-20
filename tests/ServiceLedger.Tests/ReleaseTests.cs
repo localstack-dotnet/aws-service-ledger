@@ -1,0 +1,63 @@
+using System.Security.Cryptography;
+using Xunit;
+
+namespace ServiceLedger.Tests;
+
+public sealed class ReleaseTests
+{
+    private const string Baseline = "sources/bootstrap-ledger.json";
+
+    [Theory]
+    [InlineData("v1.1.0")]
+    [InlineData("1.0.0")]
+    [InlineData("v1.0.0\n")]
+    public void StageReleaseRejectsAMismatchedTagBeforeWriting(string tag)
+    {
+        using var fixture = new Fixture("Bootstrap-1.0.0");
+        Assert.Equal((1, "Release tag must match the stable ledgerRelease in the source lock."),
+            fixture.Run("stage-release", tag, Baseline, "bundle"));
+        Assert.False(Directory.Exists(Path.Combine(fixture.Root, "bundle")));
+    }
+
+    [Fact]
+    public void StageReleaseRefusesAnExistingDestination()
+    {
+        using var fixture = new Fixture("Bootstrap-1.0.0");
+        var existing = fixture.ReadBytes("generated/service-catalog.md");
+        Assert.Equal((1, "Release destination already exists."),
+            fixture.Run("stage-release", "v1.0.0", Baseline, "generated"));
+        Assert.Equal(existing, fixture.ReadBytes("generated/service-catalog.md"));
+        Assert.False(File.Exists(Path.Combine(fixture.Root, "generated/SHA256SUMS")));
+    }
+
+    [Fact]
+    public void StageReleaseRejectsDriftBeforeWriting()
+    {
+        using var fixture = new Fixture("Bootstrap-1.0.0");
+        fixture.WriteText("generated/service-catalog.md", "stale");
+        Assert.Equal((1, "Generated output differs: generated/service-catalog.md."),
+            fixture.Run("stage-release", "v1.0.0", Baseline, "bundle"));
+        Assert.False(Directory.Exists(Path.Combine(fixture.Root, "bundle")));
+    }
+
+    [Fact]
+    public void StageReleaseProducesOnlyVerifiedAssetsWithPortableChecksums()
+    {
+        using var fixture = new Fixture("Bootstrap-1.0.0");
+        Assert.Equal((0, ""), fixture.Run("generate"));
+        Assert.Equal((0, ""), fixture.Run("stage-release", "v1.0.0", Baseline, "bundle"));
+
+        var directory = Path.Combine(fixture.Root, "bundle");
+        string[] names = ["ledger.json", "service-catalog.json", "service-catalog.md"];
+        Assert.Equal(["SHA256SUMS", .. names], Directory.EnumerateFileSystemEntries(directory)
+            .Select(Path.GetFileName).Order(StringComparer.Ordinal).ToArray());
+        var lines = new List<string>();
+        foreach (var name in names)
+        {
+            var original = File.ReadAllBytes(Path.Combine(fixture.Root, name == "ledger.json" ? name : $"generated/{name}"));
+            Assert.Equal(original, File.ReadAllBytes(Path.Combine(directory, name)));
+            lines.Add($"{Convert.ToHexStringLower(SHA256.HashData(original))}  {name}\n");
+        }
+        Assert.Equal(string.Concat(lines), File.ReadAllText(Path.Combine(directory, "SHA256SUMS")));
+    }
+}
