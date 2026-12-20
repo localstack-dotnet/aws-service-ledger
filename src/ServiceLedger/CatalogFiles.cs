@@ -37,6 +37,13 @@ internal sealed class CatalogFiles(string root)
         },
     };
 
+    // For inputs authenticated by hash whose shape may predate the current schema: rejects duplicate
+    // members and wrong value types without validating against a schema. Callers check presence.
+    private static readonly JsonSerializerOptions StrictSerialization = new(Serialization)
+    {
+        AllowDuplicateProperties = false,
+    };
+
     private readonly Dictionary<string, JsonSchema> schemas = new(StringComparer.Ordinal);
 
     internal static string Sha256(byte[] bytes) => Convert.ToHexStringLower(SHA256.HashData(bytes));
@@ -74,6 +81,8 @@ internal sealed class CatalogFiles(string root)
     }
 
     internal T Parse<T>(string file, string schemaName) => Parse<T>(Read(file), file, schemaName);
+
+    internal static T? DeserializeStrict<T>(byte[] bytes) => JsonSerializer.Deserialize<T>(bytes, StrictSerialization);
 
     private JsonSchema Schema(string name)
     {

@@ -63,78 +63,28 @@ internal static class Drift
     private static SourceLock ReadPreviousLock(byte[] bytes)
     {
         const string invalid = "Expected a previous source lock with a ledgerRelease string and source pins containing ref and snapshotSha256.";
-        JsonDocument document;
+        SourceLock? previous;
         try
         {
-            document = JsonDocument.Parse(bytes, new JsonDocumentOptions { AllowDuplicateProperties = false });
+            previous = CatalogFiles.DeserializeStrict<SourceLock>(bytes);
         }
         catch (JsonException)
         {
             throw new InvalidDataException(invalid);
         }
 
-        using (document)
+        // Missing members deserialize to null, so presence is checked here rather than by the serializer.
+        if (previous is not { Sources: not null }
+            || string.IsNullOrWhiteSpace(previous.LedgerRelease)
+            || !previous.Sources.All(entry => !string.IsNullOrWhiteSpace(entry.Key)
+                && entry.Value is { } pin
+                && !string.IsNullOrWhiteSpace(pin.Ref)
+                && pin.SnapshotSha256 is { Length: 64 } snapshot
+                && !snapshot.AsSpan().ContainsAnyExcept(HexDigits)))
         {
-            var root = document.RootElement;
-            if (root.ValueKind != JsonValueKind.Object
-                || !TryReadRequiredString(root, "ledgerRelease", out var release)
-                || !root.TryGetProperty("sources", out var sourcesElement)
-                || sourcesElement.ValueKind != JsonValueKind.Object)
-            {
-                throw new InvalidDataException(invalid);
-            }
-
-            var sources = new Dictionary<string, SourcePin>(StringComparer.Ordinal);
-            foreach (var entry in sourcesElement.EnumerateObject())
-            {
-                if (string.IsNullOrWhiteSpace(entry.Name)
-                    || entry.Value.ValueKind != JsonValueKind.Object
-                    || !TryReadRequiredString(entry.Value, "ref", out var reference)
-                    || !TryReadRequiredString(entry.Value, "snapshotSha256", out var snapshotSha256)
-                    || snapshotSha256.Length != 64
-                    || snapshotSha256.AsSpan().ContainsAnyExcept(HexDigits))
-                {
-                    throw new InvalidDataException(invalid);
-                }
-
-                sources.Add(entry.Name, new SourcePin(
-                    reference,
-                    ReadOptionalString(entry.Value, "integrity", invalid),
-                    ReadOptionalString(entry.Value, "imageReference", invalid),
-                    ReadOptionalString(entry.Value, "generatedAt", invalid),
-                    ReadOptionalString(entry.Value, "sourceRevision", invalid),
-                    ReadOptionalString(entry.Value, "capturedAt", invalid),
-                    snapshotSha256));
-            }
-
-            return new SourceLock(release, sources);
-        }
-    }
-
-    private static bool TryReadRequiredString(JsonElement element, string name, out string value)
-    {
-        if (element.TryGetProperty(name, out var property)
-            && property.ValueKind == JsonValueKind.String
-            && property.GetString() is { } text
-            && !string.IsNullOrWhiteSpace(text))
-        {
-            value = text;
-            return true;
+            throw new InvalidDataException(invalid);
         }
 
-        value = "";
-        return false;
-    }
-
-    private static string? ReadOptionalString(JsonElement element, string name, string invalid)
-    {
-        if (!element.TryGetProperty(name, out var property))
-        {
-            return null;
-        }
-
-        return property.ValueKind == JsonValueKind.String
-            ? property.GetString()
-            : throw new InvalidDataException(invalid);
+        return previous;
     }
 }
