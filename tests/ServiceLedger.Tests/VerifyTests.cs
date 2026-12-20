@@ -230,6 +230,7 @@ public sealed class VerifyTests
     {
         using var fixture = new Fixture();
         var previous = fixture.ReadJson("ledger.json");
+        previous["sourcesLockSha256"] = new string('0', 64);
         var services = previous["services"]!.AsArray();
         services.RemoveAt(2);
         services.RemoveAt(1);
@@ -266,6 +267,7 @@ public sealed class VerifyTests
     {
         using var fixture = new Fixture();
         var previous = fixture.ReadJson("ledger.json");
+        previous["sourcesLockSha256"] = new string('0', 64);
         var earlier = previous["services"]!.AsArray();
         earlier.RemoveAt(2);
         earlier.RemoveAt(1);
@@ -286,6 +288,7 @@ public sealed class VerifyTests
     {
         using var fixture = new Fixture();
         var earlier = fixture.ReadJson("ledger.json");
+        earlier["sourcesLockSha256"] = new string('0', 64);
         var rows = earlier["services"]!.AsArray();
         rows[0]!["serviceId"] = "Earlier Alpha";
         rows[1]!["enum"]!["name"] = "EarlierBeta";
