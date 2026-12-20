@@ -1,7 +1,12 @@
+using System.Buffers;
+using System.Text.Json;
+
 namespace ServiceLedger;
 
 internal static class Drift
 {
+    private static readonly SearchValues<char> HexDigits = SearchValues.Create("0123456789abcdef");
+
     internal static void Report(CatalogFiles files, string previousDirectory, Ledger previous,
         SourceLock currentLock, Ledger current, TextWriter output)
     {
@@ -12,7 +17,8 @@ internal static class Drift
             throw new InvalidDataException("Previous source lock does not match the previous ledger.");
         }
 
-        var baseline = files.Parse<SourceLock>(bytes, path, CatalogFiles.LockSchema);
+        // The hash check authenticates the previous lock; read its shape without the current closed source set.
+        var baseline = ReadPreviousLock(bytes);
         output.WriteLine($"Ledger: {baseline.LedgerRelease} -> {currentLock.LedgerRelease}");
         foreach (var name in currentLock.Sources.Keys.Union(baseline.Sources.Keys, StringComparer.Ordinal)
             .Order(StringComparer.Ordinal))
@@ -52,5 +58,33 @@ internal static class Drift
                 output.WriteLine($"Listings: {row.ServiceId}");
             }
         }
+    }
+
+    private static SourceLock ReadPreviousLock(byte[] bytes)
+    {
+        const string invalid = "Expected a previous source lock with a ledgerRelease string and source pins containing ref and snapshotSha256.";
+        SourceLock? previous;
+        try
+        {
+            previous = CatalogFiles.DeserializeStrict<SourceLock>(bytes);
+        }
+        catch (JsonException)
+        {
+            throw new InvalidDataException(invalid);
+        }
+
+        // Missing members deserialize to null, so presence is checked here rather than by the serializer.
+        if (previous is not { Sources: not null }
+            || string.IsNullOrWhiteSpace(previous.LedgerRelease)
+            || !previous.Sources.All(entry => !string.IsNullOrWhiteSpace(entry.Key)
+                && entry.Value is { } pin
+                && !string.IsNullOrWhiteSpace(pin.Ref)
+                && pin.SnapshotSha256 is { Length: 64 } snapshot
+                && !snapshot.AsSpan().ContainsAnyExcept(HexDigits)))
+        {
+            throw new InvalidDataException(invalid);
+        }
+
+        return previous;
     }
 }

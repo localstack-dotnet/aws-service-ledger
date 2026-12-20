@@ -10,13 +10,20 @@ dotnet build --no-restore
 dotnet test --project tests/ServiceLedger.Tests/ServiceLedger.Tests.csproj --no-build
 ```
 
-After the first release, set `released_ledger` to the path of `ledger.json` from the latest release tag, not the working-tree ledger:
+Select the baseline from the highest stable release tag whose version is lower than the lock's `ledgerRelease`, or fall back to `sources/bootstrap-ledger.json` when no tag qualifies:
+
+```sh
+mapfile -t tags < <(git tag --list 'v*')
+baseline=$(dotnet run --project src/ServiceLedger --no-build -- select-baseline "${tags[@]}")
+```
+
+When `baseline` is a tag, extract `"${baseline}:ledger.json"` with `git show` into a temporary file, set `released_ledger` to that file (not the working-tree ledger), and verify against it:
 
 ```sh
 dotnet run --project src/ServiceLedger --no-build -- verify "$released_ledger"
 ```
 
-Before the first release tag, verify against the approved bootstrap import:
+When `baseline` is `none`, verify against the approved bootstrap import:
 
 ```sh
 dotnet run --project src/ServiceLedger --no-build -- verify sources/bootstrap-ledger.json

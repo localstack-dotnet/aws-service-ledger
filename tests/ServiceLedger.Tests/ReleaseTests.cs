@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Security.Cryptography;
 using Xunit;
 
@@ -108,6 +109,81 @@ public sealed class ReleaseTests
         Assert.Equal((1, "Baseline ledger path must be a file, not a directory."),
             fixture.Run("stage-release", "v1.0.0", "sources", "bundle"));
         Assert.False(Directory.Exists(Path.Combine(fixture.Root, "bundle")));
+    }
+
+    [Fact]
+    public void SelectBaselineReturnsNoneWhenOnlyTheCurrentVersionTagExists()
+    {
+        using var fixture = new Fixture();
+        SetRelease(fixture, "1.1.0");
+        using var output = new StringWriter(CultureInfo.InvariantCulture);
+
+        Assert.Equal((0, ""), fixture.Run(output, "select-baseline", "v1.1.0"));
+        Assert.Equal("none\n", output.ToString());
+    }
+
+    [Fact]
+    public void SelectBaselineReturnsTheHighestStableTagBelowTheCurrentRelease()
+    {
+        using var fixture = new Fixture();
+        SetRelease(fixture, "1.1.0");
+        using var output = new StringWriter(CultureInfo.InvariantCulture);
+
+        Assert.Equal((0, ""), fixture.Run(output, "select-baseline", "v1.1.0", "v1.0.0"));
+        Assert.Equal("v1.0.0\n", output.ToString());
+    }
+
+    [Fact]
+    public void SelectBaselineComparesVersionsNumerically()
+    {
+        using var fixture = new Fixture();
+        SetRelease(fixture, "1.11.0");
+        using var output = new StringWriter(CultureInfo.InvariantCulture);
+
+        Assert.Equal((0, ""), fixture.Run(output, "select-baseline", "v1.9.0", "v1.10.0"));
+        Assert.Equal("v1.10.0\n", output.ToString());
+    }
+
+    [Fact]
+    public void SelectBaselineIgnoresPrereleaseMalformedAndLeadingZeroTags()
+    {
+        using var fixture = new Fixture();
+        SetRelease(fixture, "1.11.0");
+        using var output = new StringWriter(CultureInfo.InvariantCulture);
+
+        Assert.Equal((0, ""), fixture.Run(output, "select-baseline",
+            "v1.10.0-rc.1", "v1.10.0-fixture", "v1.10.0+build.1", "v01.10.0", "v1.09.0",
+            "v1.9.00", "1.10.0", "V1.10.0", "v1.10", "v1.10.0.0", "not-a-tag", "v1.10.0\n", "v1.2.0"));
+        Assert.Equal("v1.2.0\n", output.ToString());
+    }
+
+    [Fact]
+    public void SelectBaselineReturnsNoneWithNoTagArguments()
+    {
+        using var fixture = new Fixture();
+        SetRelease(fixture, "1.1.0");
+        using var output = new StringWriter(CultureInfo.InvariantCulture);
+
+        Assert.Equal((0, ""), fixture.Run(output, "select-baseline"));
+        Assert.Equal("none\n", output.ToString());
+    }
+
+    [Fact]
+    public void SelectBaselineSelectsTheHighestTagBelowAHigherMajorRelease()
+    {
+        Assert.Equal("v1.10.0", Program.SelectBaseline("2.0.0", ["v1.9.0", "v2.0.0", "v1.10.0", "v2.0.0-rc.1", "v3.0.0"]));
+    }
+
+    [Fact]
+    public void SelectBaselineRejectsInvalidLocks()
+    {
+        using var fixture = new Fixture();
+        Assert.Equal((1, "Source lock ledgerRelease must be a stable major.minor.patch version."),
+            fixture.Run("select-baseline", "v1.0.0"));
+
+        SetRelease(fixture, "2.0.0");
+        Assert.Equal((1, "sources/sources.lock.json violates sources-lock.schema.json: /ledgerRelease:pattern."),
+            fixture.Run("select-baseline", "v1.0.0"));
     }
 
     private static void SetRelease(Fixture fixture, string release)

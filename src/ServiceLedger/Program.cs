@@ -20,18 +20,27 @@ internal static class Program
         var health = args is ["health-check", var source, _]
             && (source == Generator.FlociSource.Id || source == Generator.LocalStackCurrentSource.Id);
         var drift = args is ["drift", _];
-        if (!staging && !health && !drift && args is not (["refresh"] or [("generate" or "verify")] or [("generate" or "verify"), _]))
+        var selecting = args is ["select-baseline", ..];
+        if (!staging && !health && !drift && !selecting
+            && args is not (["refresh"] or [("generate" or "verify")] or [("generate" or "verify"), _]))
         {
             error.WriteLine("Usage: ServiceLedger refresh | generate [output-directory] | verify [previous-ledger] "
                 + "| stage-release <tag> <previous-ledger> <new-directory> "
                 + $"| health-check <{Generator.FlociSource.Id}|{Generator.LocalStackCurrentSource.Id}> <response-file> "
-                + "| drift <previous-directory>");
+                + "| drift <previous-directory> "
+                + "| select-baseline [tag...]");
             return 2;
         }
 
         try
         {
             var files = new CatalogFiles(root);
+            if (selecting)
+            {
+                var lockData = files.Parse<SourceLock>(CatalogFiles.LockPath, CatalogFiles.LockSchema);
+                output.WriteLine(SelectBaseline(lockData.LedgerRelease, args.AsSpan(1)) ?? "none");
+                return 0;
+            }
             if (health)
             {
                 HealthCheck.Compare(files, args[1], files.Read(args[2]));
@@ -157,6 +166,71 @@ internal static class Program
             error.WriteLine(exception.Message);
             return 1;
         }
+    }
+
+    internal static string? SelectBaseline(string ledgerRelease, ReadOnlySpan<string> tags)
+    {
+        if (!TryParseStableVersion(ledgerRelease, out var current))
+        {
+            throw new InvalidDataException("Source lock ledgerRelease must be a stable major.minor.patch version.");
+        }
+
+        string? selected = null;
+        (int Major, int Minor, int Patch) best = default;
+        foreach (var tag in tags)
+        {
+            if (tag.Length > 1 && tag[0] == 'v'
+                && TryParseStableVersion(tag.AsSpan(1), out var candidate)
+                && candidate.CompareTo(current) < 0
+                && (selected is null || candidate.CompareTo(best) > 0))
+            {
+                selected = tag;
+                best = candidate;
+            }
+        }
+
+        return selected;
+    }
+
+    private static bool TryParseStableVersion(ReadOnlySpan<char> value, out (int Major, int Minor, int Patch) version)
+    {
+        version = default;
+        var firstDot = value.IndexOf('.');
+        if (firstDot <= 0)
+        {
+            return false;
+        }
+
+        var rest = value[(firstDot + 1)..];
+        var secondDot = rest.IndexOf('.');
+        if (secondDot <= 0)
+        {
+            return false;
+        }
+
+        var majorPart = value[..firstDot];
+        var minorPart = rest[..secondDot];
+        var patchPart = rest[(secondDot + 1)..];
+        if (TryParseVersionPart(majorPart, out var major)
+            && TryParseVersionPart(minorPart, out var minor)
+            && TryParseVersionPart(patchPart, out var patch))
+        {
+            version = (major, minor, patch);
+            return true;
+        }
+
+        return false;
+    }
+
+    private static bool TryParseVersionPart(ReadOnlySpan<char> part, out int value)
+    {
+        if (part.IsEmpty || (part.Length > 1 && part[0] == '0'))
+        {
+            value = 0;
+            return false;
+        }
+
+        return int.TryParse(part, NumberStyles.None, CultureInfo.InvariantCulture, out value);
     }
 
     private static void CheckBootstrapFingerprint(Ledger imported)
