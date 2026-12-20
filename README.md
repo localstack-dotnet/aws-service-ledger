@@ -23,9 +23,24 @@ The `v1.0.0` bootstrap contains the 133 existing LocalStack.Client service ident
 
 ## Consumer contract
 
-Consumers check in byte-identical `catalog/ledger.json` and a `catalog.lock.json` with the repository, release tag, resolved commit, schema version, and SHA-256 hash. A Cake update target resolves the tag, downloads the ledger at the immutable commit, and checks the hash against the release's `SHA256SUMS`. Builds and pull request verification use the vendored bytes. Each consumer generates its own code and checks the lock hash and schema version locally.
+The contract for each consumer is a byte-identical `catalog/ledger.json` and a `catalog.lock.json` with the repository, release tag, resolved commit, schema version and SHA-256 hash. At update time, resolve the tag to its commit, download the ledger from that immutable revision and check its hash against the release's `SHA256SUMS`. Builds and pull request verification use the vendored bytes. Each consumer implements its own offline generation and verification in its own build tooling. A locally staged bundle is not a released pin.
 
-An enum name, ordinal, and `serviceId` stay fixed once released. A consumer may apply product-specific CLI name holds, omit entries from its output, and add presentation. Vendor listings and catalog identity come from the ledger. Use the keys under `listings.<vendor>.keys` for emulator configuration and health checks. Use `cliName` for the AWS CLI. In Client 3.1, listings can appear in generated XML documentation. The public API has no `ListedBy` member.
+An enum name, ordinal and `serviceId` stay fixed once released. A consumer may apply product-specific CLI name holds, select a subset for a view and add presentation. Never renumber the selected rows. Use `cliName` for the AWS CLI.
+
+| Lock field | Required check |
+| --- | --- |
+| `repository` | `localstack-dotnet/aws-service-ledger` |
+| `tag`, `commit` | At update, resolve the stable release tag to its full commit ID, peeling an annotated tag. Do not follow the branch tip. |
+| `schemaVersion` | Matches the data file. Check the compatibility rules below separately from the release number. |
+| `files["ledger.json"]` | SHA-256 of the exact bytes. Check locally on every build that consumes a new pin. Reject a missing or conflicting checksum at update. |
+
+Before replacing the last good pin, verify the candidate and regenerate into a temporary location. A local override must have a reason and match a real row. Reject unused entries, invented services, changed identities and edits to vendor facts. Fix an incorrect mapping here rather than patching it independently in each product.
+
+### From listing to readiness
+
+`listings.<vendor>.keys` contains external service keys. Several identities can share a key. Floci's optional `configKey` identifies a different configuration switch; it does not say whether the external key appears in health. For example, `sts` uses the `iam` switch but is absent from the pinned status response.
+
+Consumers that need Floci status visibility must also verify `sources/sources.lock.json` against `sourcesLockSha256` and `snapshots/floci.json` against the lock's `sources.floci.snapshotSha256` at the same commit. Use `includeInStatus` from that snapshot. Keep enough verified input to repeat the check offline. Do not substitute a configuration switch or CLI name for an absent health key.
 
 ### Compatibility
 
