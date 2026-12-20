@@ -86,11 +86,6 @@ public sealed class DriftTests
     {
         using var fixture = new Fixture();
         using var previous = new Fixture();
-        const string schemaPath = "schema/sources-lock.schema.json";
-        var schema = fixture.ReadJson(schemaPath);
-        schema["properties"]!["sources"]!["additionalProperties"] = true;
-        fixture.WriteJson(schemaPath, schema);
-
         var previousLock = previous.ReadJson(LockPath);
         previousLock["sources"]!["retired-source"] = JsonNode.Parse(
             $$"""{"ref":"0.1.0-retired","snapshotSha256":"{{new string('0', 64)}}"}""");
@@ -106,5 +101,50 @@ public sealed class DriftTests
             "Source: retired-source: 0.1.0-retired -> (removed)",
             "Verified schemas, lock hashes and all 3 generated files.",
             ""), output.ToString());
+    }
+
+    [Fact]
+    public void DriftReportsANewSourceAbsentFromThePreviousLock()
+    {
+        using var fixture = new Fixture();
+        using var previous = new Fixture();
+        var previousLock = previous.ReadJson(LockPath);
+        previousLock["sources"]!.AsObject().Remove("floci-matrix");
+        previous.WriteJson(LockPath, previousLock);
+        var baseline = previous.ReadJson("ledger.json");
+        baseline["sourcesLockSha256"] = Convert.ToHexStringLower(SHA256.HashData(previous.ReadBytes(LockPath)));
+        previous.WriteJson("ledger.json", baseline);
+        var currentPin = fixture.ReadJson(LockPath)["sources"]!["floci-matrix"]!;
+        var currentRef = currentPin["ref"]!.GetValue<string>();
+        var currentSha = currentPin["snapshotSha256"]!.GetValue<string>();
+
+        using var output = new StringWriter(CultureInfo.InvariantCulture);
+        Assert.Equal((0, ""), fixture.Run(output, "drift", previous.Root));
+        Assert.Equal(string.Join('\n',
+            "Ledger: 1.0.0-fixture -> 1.0.0-fixture",
+            $"Source: floci-matrix: (new) -> {currentRef}; snapshot {currentSha}",
+            "Verified schemas, lock hashes and all 3 generated files.",
+            ""), output.ToString());
+    }
+
+    [Theory]
+    [InlineData("{")]
+    [InlineData("""{"sources":{}}""")]
+    [InlineData("""{"ledgerRelease":"1.0.0","sources":{"aws-sdk-net":{"snapshotSha256":"0000000000000000000000000000000000000000000000000000000000000000"}}}""")]
+    [InlineData("""{"ledgerRelease":"1.0.0","sources":{"aws-sdk-net":{"ref":"1.0.0","snapshotSha256":"not-a-hash"}}}""")]
+    [InlineData("""{"ledgerRelease":"1.0.0","sources":{"aws-sdk-net":{"ref":"1.0.0","integrity":123,"snapshotSha256":"0000000000000000000000000000000000000000000000000000000000000000"}}}""")]
+    [InlineData("""{"ledgerRelease":"1.0.0","sources":{"aws-sdk-net":{"ref":"1.0.0","snapshotSha256":"0000000000000000000000000000000000000000000000000000000000000000"},"aws-sdk-net":{"ref":"2.0.0","snapshotSha256":"0000000000000000000000000000000000000000000000000000000000000000"}}}""")]
+    public void DriftRejectsAMalformedPreviousLock(string contents)
+    {
+        using var fixture = new Fixture();
+        using var previous = new Fixture();
+        previous.WriteText(LockPath, contents);
+        var baseline = previous.ReadJson("ledger.json");
+        baseline["sourcesLockSha256"] = Convert.ToHexStringLower(SHA256.HashData(previous.ReadBytes(LockPath)));
+        previous.WriteJson("ledger.json", baseline);
+
+        Assert.Equal(
+            (1, "Expected a previous source lock with a ledgerRelease string and source pins containing ref and snapshotSha256."),
+            fixture.Run("drift", previous.Root));
     }
 }
