@@ -13,7 +13,7 @@ Floci must report exactly the registry keys with `includeInStatus: true`. Curren
 
 ## Review drift offline
 
-After updating the pins, refreshing snapshots and regenerating, run `dotnet run --project src/ServiceLedger -- drift ../previous-release` from the candidate checkout. Supply a trusted directory with the previous `ledger.json` and matching `sources/sources.lock.json`. The command verifies the current artifacts against that ledger, checks the previous lock hash, and reports changed sources, added identities, lifecycle transitions, CLI names and listing changes. An unresolved join fails verification; review the named decision in `aliases.json`. Drift reads local files only and does not select upstream versions or open a pull request.
+After updating the pins, refreshing snapshots and regenerating, run `dotnet run --project src/ServiceLedger -- drift ../previous-release` from the candidate checkout. Supply a trusted directory with the previous `ledger.json` and matching `sources/sources.lock.json`. The command verifies the current artifacts against that ledger, checks the previous lock hash, reads the previous lock without requiring the current source set, and reports changed, added and removed sources, added identities, lifecycle transitions, CLI names and listing changes. An unresolved join fails verification; review the named decision in `aliases.json`. Drift reads local files only and does not select upstream versions or open a pull request.
 
 ## Generate and verify
 
@@ -25,13 +25,20 @@ Generate from the repository root after changing fixtures, pins, or aliases.
 dotnet run --project src/ServiceLedger --no-build -- generate
 ```
 
-After the first release, verify against `ledger.json` from the latest release tag. Set `released_ledger` to the path of that file, not the working-tree ledger:
+Select the baseline with `select-baseline`: it picks the highest stable `v<major>.<minor>.<patch>` release tag whose version is lower than the lock's `ledgerRelease`, or prints `none` when no tag qualifies:
+
+```sh
+mapfile -t tags < <(git tag --list 'v*')
+baseline=$(dotnet run --project src/ServiceLedger --no-build -- select-baseline "${tags[@]}")
+```
+
+When `baseline` is a tag, extract `"${baseline}:ledger.json"` with `git show` into a temporary file, set `released_ledger` to that file (not the working-tree ledger), and verify against it:
 
 ```sh
 dotnet run --project src/ServiceLedger --no-build -- verify "$released_ledger"
 ```
 
-Before the first release tag, use the approved import as the baseline:
+When `baseline` is `none`, use the approved import as the baseline:
 
 ```sh
 dotnet run --project src/ServiceLedger --no-build -- verify sources/bootstrap-ledger.json
@@ -39,9 +46,9 @@ dotnet run --project src/ServiceLedger --no-build -- verify sources/bootstrap-le
 
 `generate` validates the normalized inputs and writes `ledger.json` and both files in `generated/`. It reads any existing ledger to preserve service IDs, enum names, ordinals, and first-release versions. Give `generate` an output directory to write elsewhere with the same inputs.
 
-`verify` validates the schemas, checks the raw snapshot bytes against `sources/sources.lock.json`, generates into a temporary directory, and compares all three artifacts byte for byte. The ledger records the SHA-256 of the lock file. After bootstrap, verify derives membership and new ordinals from the pinned inputs and the supplied release ledger. CI supplies the ledger from the latest local `v1.*` release tag when one exists; otherwise it supplies the bootstrap import.
+`verify` validates the schemas, checks the raw snapshot bytes against `sources/sources.lock.json`, generates into a temporary directory, and compares all three artifacts byte for byte. The ledger records the SHA-256 of the lock file. After bootstrap, verify derives membership and new ordinals from the pinned inputs and the supplied release ledger. CI passes the repository's `v*` tags to `select-baseline` and supplies `ledger.json` from the returned tag, or the bootstrap import when `select-baseline` prints `none`.
 
-On a schema major bump, update the `v1.*` release tag selection (including its version regex) and the `release/1.0` branch triggers in [`verify.yml`](../.github/workflows/verify.yml).
+On a schema major bump, update the `release/1.0` branch triggers in [`verify.yml`](../.github/workflows/verify.yml) and the `ledgerRelease` major pattern in [`sources-lock.schema.json`](../schema/sources-lock.schema.json).
 
 ## Review source and alias changes
 
@@ -71,7 +78,7 @@ When generation or verification uses the import, it checks the approved SHA-256 
 
 For a release, record new rows, lifecycle transitions, listing changes, and pin moves in the changelog. After verification, publish `ledger.json`, both matrix views, and `SHA256SUMS` at the release tag. [Versioning and compatibility](../README.md#compatibility)
 
-The first public candidate uses `v1.1.0` so the original rows keep `addedIn: 1.0.0` and the appended rows record `1.1.0`. The bootstrap needs no separate tag. Until the first release, verify against the approved import as CI does. To stage the candidate locally, choose a new output directory.
+The first public candidate uses `v1.1.0` so the original rows keep `addedIn: 1.0.0` and the appended rows record `1.1.0`. The bootstrap needs no separate tag. Until a stable release tag lower than the lock's `ledgerRelease` exists, verify against the approved import as CI does. To stage the candidate locally, choose a new output directory.
 
 ```sh
 dotnet run --project src/ServiceLedger --no-build -- stage-release v1.1.0 sources/bootstrap-ledger.json ../ledger-candidate
