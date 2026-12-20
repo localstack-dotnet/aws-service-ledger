@@ -64,10 +64,22 @@ internal static class Program
                 [_, var path] => Path.GetFullPath(path, root),
                 _ => null,
             };
+            if (verifying && argument is not null)
+            {
+                if (argument == Path.GetFullPath(CatalogFiles.LedgerPath, root))
+                {
+                    throw new InvalidDataException("Baseline ledger cannot be the working-tree ledger.");
+                }
+                if (Directory.Exists(argument))
+                {
+                    throw new InvalidDataException("Baseline ledger path must be a file, not a directory.");
+                }
+            }
             var previous = verifying && argument is not null
                 ? files.Parse<Ledger>(argument, CatalogFiles.LedgerSchema)
                 : null;
-            var sourceLock = files.Parse<SourceLock>(CatalogFiles.LockPath, CatalogFiles.LockSchema);
+            var lockBytes = files.Read(CatalogFiles.LockPath);
+            var sourceLock = files.Parse<SourceLock>(lockBytes, CatalogFiles.LockPath, CatalogFiles.LockSchema);
             if (staging && (!Version.TryParse(sourceLock.LedgerRelease, out var version)
                 || version.ToString() != sourceLock.LedgerRelease || args[1] != $"v{version}"))
             {
@@ -76,6 +88,10 @@ internal static class Program
             var bootstrap = sourceLock.LedgerRelease == "1.0.0";
             if (previous is not null)
             {
+                if (!bootstrap && previous.SourcesLockSha256 == CatalogFiles.Sha256(lockBytes))
+                {
+                    throw new InvalidDataException("Baseline ledger cannot match the current source lock.");
+                }
                 LedgerIdentity.Check(previous);
                 if (!bootstrap && argument == Path.GetFullPath(BootstrapPath, root))
                 {

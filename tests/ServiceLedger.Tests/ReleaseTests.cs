@@ -60,4 +60,61 @@ public sealed class ReleaseTests
         }
         Assert.Equal(string.Concat(lines), File.ReadAllText(Path.Combine(directory, "SHA256SUMS")));
     }
+
+    [Fact]
+    public void StageReleaseRefusesTheWorkingTreeLedgerAsBaseline()
+    {
+        using var fixture = new Fixture("Bootstrap-1.0.0");
+        Assert.Equal((1, "Baseline ledger cannot be the working-tree ledger."),
+            fixture.Run("stage-release", "v1.0.0", "ledger.json", "bundle"));
+        Assert.False(Directory.Exists(Path.Combine(fixture.Root, "bundle")));
+    }
+
+    [Fact]
+    public void StageReleaseAndVerifyRefuseACopyOfTheCandidateWithTheCurrentLockHash()
+    {
+        using var fixture = new Fixture();
+        SetRelease(fixture, "1.1.0");
+        Assert.Equal((0, ""), fixture.Run("generate"));
+        fixture.WriteText("candidate-copy.json", fixture.ReadText("ledger.json"));
+
+        Assert.Equal((1, "Baseline ledger cannot match the current source lock."),
+            fixture.Run("stage-release", "v1.1.0", "candidate-copy.json", "bundle"));
+        Assert.False(Directory.Exists(Path.Combine(fixture.Root, "bundle")));
+        Assert.Equal((1, "Baseline ledger cannot match the current source lock."),
+            fixture.Run("verify", "candidate-copy.json"));
+    }
+
+    [Fact]
+    public void StageReleaseRejectsChangedReleasedIdentityInNonBootstrapMode()
+    {
+        using var fixture = new Fixture();
+        fixture.WriteText("previous.json", fixture.ReadText("ledger.json"));
+        SetRelease(fixture, "1.1.0");
+        var ledger = fixture.ReadJson("ledger.json");
+        ledger["services"]![0]!["enum"]!["ordinal"] = 99;
+        fixture.WriteJson("ledger.json", ledger);
+        Assert.Equal((0, ""), fixture.Run("generate"));
+
+        Assert.Equal((1, "Changed released enum identity for 'Alpha Store' from AlphaStore=0 to AlphaStore=99."),
+            fixture.Run("stage-release", "v1.1.0", "previous.json", "bundle"));
+        Assert.False(Directory.Exists(Path.Combine(fixture.Root, "bundle")));
+    }
+
+    [Fact]
+    public void StageReleaseRefusesADirectoryAsBaseline()
+    {
+        using var fixture = new Fixture("Bootstrap-1.0.0");
+        Assert.Equal((1, "Baseline ledger path must be a file, not a directory."),
+            fixture.Run("stage-release", "v1.0.0", "sources", "bundle"));
+        Assert.False(Directory.Exists(Path.Combine(fixture.Root, "bundle")));
+    }
+
+    private static void SetRelease(Fixture fixture, string release)
+    {
+        const string lockPath = "sources/sources.lock.json";
+        var sourceLock = fixture.ReadJson(lockPath);
+        sourceLock["ledgerRelease"] = release;
+        fixture.WriteJson(lockPath, sourceLock);
+    }
 }

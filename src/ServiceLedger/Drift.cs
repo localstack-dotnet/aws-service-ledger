@@ -14,11 +14,18 @@ internal static class Drift
 
         var baseline = files.Parse<SourceLock>(bytes, path, CatalogFiles.LockSchema);
         output.WriteLine($"Ledger: {baseline.LedgerRelease} -> {currentLock.LedgerRelease}");
-        foreach (var (name, pin) in currentLock.Sources.OrderBy(pair => pair.Key, StringComparer.Ordinal))
+        foreach (var name in currentLock.Sources.Keys.Union(baseline.Sources.Keys, StringComparer.Ordinal)
+            .Order(StringComparer.Ordinal))
         {
-            if (!baseline.Sources.TryGetValue(name, out var oldPin) || oldPin != pin)
+            var hasOld = baseline.Sources.TryGetValue(name, out var oldPin);
+            var hasNew = currentLock.Sources.TryGetValue(name, out var pin);
+            if (!hasNew)
             {
-                output.WriteLine($"Source: {name}: {oldPin?.Ref ?? "(new)"} -> {pin.Ref}; snapshot {pin.SnapshotSha256}");
+                output.WriteLine($"Source: {name}: {oldPin!.Ref} -> (removed)");
+            }
+            else if (!hasOld || oldPin != pin)
+            {
+                output.WriteLine($"Source: {name}: {oldPin?.Ref ?? "(new)"} -> {pin!.Ref}; snapshot {pin.SnapshotSha256}");
             }
         }
 
