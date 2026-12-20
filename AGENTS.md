@@ -2,6 +2,7 @@
 
 - Check Git status before edits and preserve work you did not make.
 - Create feature branches from `release/1.0`. Target every pull request at `release/1.0`. Never commit, push, or open a pull request against `master`.
+- Commit, push, open pull requests and dispatch CI without asking. Merge a pull request into `release/1.0` once CI is green and an independent review found nothing blocking. The maintainer decides release tags and GitHub releases, anything on `master`, repository settings and secrets, and posts outside the `localstack-dotnet` organization.
 - Declare `permissions:` in every workflow. Use `contents: read` for verification and grant write permissions only to the job that needs them. Pin each action to its full commit SHA and include the version in a comment.
 - Never print, log, or interpolate secrets. Catalog verification uses committed inputs and needs no secrets.
 - Keep released service IDs, enum names, and ordinals immutable. Record alias decisions with a reason and the deciding pull request.
