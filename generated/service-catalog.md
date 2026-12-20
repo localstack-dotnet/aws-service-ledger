@@ -134,6 +134,62 @@ Generated from the pinned snapshots. A listing records a vendor key at that snap
 | Textract | Textract | textract | active | textract | textract (minimum plans: Ultimate) | — |
 | Lambda Web | LambdaWeb | lambda-web | active | lambda | lambda-web (minimum plans: Hobby) | — |
 | S3Files | S3Files | s3files | active | — | s3files (minimum plans: Ultimate) | — |
+| AccessAnalyzer | AccessAnalyzer | accessanalyzer | active | access-analyzer | — | — |
+| amp | Amp | amp | active | aps | — | — |
+| AppIntegrations | AppIntegrations | appintegrations | active | app-integrations | — | — |
+| BCM Data Exports | BcmDataExports | bcm-data-exports | active | bcm-data-exports | — | — |
+| BCM Pricing Calculator | BcmPricingCalculator | bcm-pricing-calculator | active | bcm-pricing-calculator | — | — |
+| Bedrock AgentCore | BedrockAgentCore | bedrock-agentcore | active | bedrock-agentcore | bedrock-agentcore | — |
+| Bedrock AgentCore Control | BedrockAgentCoreControl | bedrock-agentcore-control | active | bedrock-agentcore-control | bedrock-agentcore-control | — |
+| Budgets | Budgets | budgets | active | budgets | — | — |
+| CloudFront KeyValueStore | CloudFrontKeyValueStore | cloudfront-keyvaluestore | active | cloudfront-keyvaluestore | cloudfront-keyvaluestore | — |
+| CloudHSM V2 | CloudHSMV2 | cloudhsmv2 | active | cloudhsmv2 | — | — |
+| CodeGuru Reviewer | CodeGuruReviewer | codeguru-reviewer | active | codeguru-reviewer | — | — |
+| CodeStar connections | CodeStarConnections | codestar-connections | active | — | codestar-connections | — |
+| Comprehend | Comprehend | comprehend | active | comprehend | — | — |
+| Connect | Connect | connect | active | connect | — | — |
+| ControlCatalog | ControlCatalog | controlcatalog | active | controlcatalog | — | — |
+| ControlTower | ControlTower | controltower | active | controltower | — | — |
+| Cost and Usage Report Service | CostAndUsageReportService | cur | active | cur | — | — |
+| DataSync | DataSync | datasync | active | datasync | — | — |
+| Detective | Detective | detective | active | detective | — | — |
+| DLM | Dlm | dlm | active | dlm | — | — |
+| EC2 Instance Connect | Ec2InstanceConnect | ec2-instance-connect | active | ec2-instance-connect | — | — |
+| EKS Auth | EksAuth | eks-auth | active | — | eks-auth | — |
+| EventBridgeV2 | EventBridgeV2 | eventbridgev2 | active | eventsv2 | eventbridgev2 (minimum plans: Ultimate) | — |
+| Global Accelerator | GlobalAccelerator | globalaccelerator | active | globalaccelerator | — | — |
+| GuardDuty | GuardDuty | guardduty | active | guardduty | — | — |
+| Inspector2 | Inspector2 | inspector2 | active | inspector2 | — | — |
+| Lambda Core | LambdaCore | lambda-core | active | lambda | lambda-core (minimum plans: Hobby) | — |
+| Lambda Microvms | LambdaMicrovms | lambda-microvms | active | lambda | lambda-microvms (minimum plans: Base) | — |
+| Lightsail | Lightsail | lightsail | active | lightsail | — | — |
+| Macie2 | Macie2 | macie2 | active | macie2 | — | — |
+| Marketplace Agreement | MarketplaceAgreement | marketplace-agreement | active | marketplace | — | — |
+| Marketplace Catalog | MarketplaceCatalog | marketplace-catalog | active | marketplace | — | — |
+| Marketplace Deployment | MarketplaceDeployment | marketplace-deployment | active | marketplace | — | — |
+| Marketplace Discovery | MarketplaceDiscovery | marketplace-discovery | active | marketplace | — | — |
+| Marketplace Entitlement Service | MarketplaceEntitlementService | marketplace-entitlement | active | marketplace | — | — |
+| Marketplace Reporting | MarketplaceReporting | marketplace-reporting | active | marketplace | — | — |
+| Network Firewall | NetworkFirewall | network-firewall | active | network-firewall | — | — |
+| OAM | Oam | oam | active | oam | — | — |
+| Payment Cryptography | PaymentCryptography | payment-cryptography | active | paymentcryptography | — | — |
+| Payment Cryptography Data | PaymentCryptographyData | payment-cryptography-data | active | payment-cryptography-data | — | — |
+| Pricing | Pricing | pricing | active | pricing | — | — |
+| QuickSight | QuickSight | quicksight | active | quicksight | — | — |
+| Redshift Serverless | RedshiftServerless | redshift-serverless | active | redshift-serverless | — | — |
+| Rekognition | Rekognition | rekognition | active | rekognition | — | — |
+| Resource Explorer 2 | ResourceExplorer2 | resource-explorer-2 | active | resource-explorer-2 | — | — |
+| RUM | Rum | rum | active | rum | — | — |
+| S3Vectors | S3Vectors | s3vectors | active | s3vectors | — | — |
+| SecurityHub | SecurityHub | securityhub | active | securityhub | — | — |
+| Service Catalog | ServiceCatalog | servicecatalog | active | servicecatalog | — | — |
+| Service Quotas | ServiceQuotas | service-quotas | active | servicequotas | — | — |
+| signer | Signer | signer | active | signer | — | — |
+| Signin | Signin | signin | active | signin | — | — |
+| SSO | Sso | sso | active | sso | — | — |
+| SSO OIDC | SsoOidc | sso-oidc | active | sso-oidc | — | — |
+| Timestream InfluxDB | TimestreamInfluxDB | timestream-influxdb | active | timestream-influxdb | — | — |
+| Translate | Translate | translate | active | translate | — | — |
 
 ## Removed from the AWS SDK
 

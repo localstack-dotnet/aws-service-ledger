@@ -205,14 +205,30 @@ public sealed class BootstrapTests
         }
     }
 
+    [Fact]
+    public void BootstrapInputsIncludesTheLiveRepository()
+    {
+        using var fixture = new Fixture(Frozen);
+        Assert.Equal(2, BootstrapInputs(fixture).Count());
+    }
+
     private static IEnumerable<CatalogFiles> BootstrapInputs(Fixture fixture)
     {
-        yield return new CatalogFiles(fixture.Root);
+        var frozen = new CatalogFiles(fixture.Root);
+        yield return frozen;
         var live = new CatalogFiles(Fixture.Repository);
-        if (live.Parse<SourceLock>(CatalogFiles.LockPath, "sources-lock.schema.json").LedgerRelease == "1.0.0")
+        if (PinsMatch(live, frozen))
         {
             yield return live;
         }
+    }
+
+    private static bool PinsMatch(CatalogFiles live, CatalogFiles frozen)
+    {
+        var livePins = live.Parse<SourceLock>(CatalogFiles.LockPath, CatalogFiles.LockSchema).Sources;
+        var frozenPins = frozen.Parse<SourceLock>(CatalogFiles.LockPath, CatalogFiles.LockSchema).Sources;
+        return livePins.Count == frozenPins.Count
+            && livePins.All(pair => frozenPins.TryGetValue(pair.Key, out var pin) && pin == pair.Value);
     }
 
     [Fact]
