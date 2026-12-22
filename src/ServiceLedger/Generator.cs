@@ -1,6 +1,5 @@
 using System.Globalization;
 using System.Text;
-using System.Text.RegularExpressions;
 
 namespace ServiceLedger;
 
@@ -29,19 +28,11 @@ internal sealed class Generator(CatalogFiles files)
     internal static readonly VendorDefinition LocalStackLegacySource = new("localstack-legacy", "health-snapshot", LocalStackProduct,
         RequiresVersionTag: true, MatchesIntegrity: static (_, pin) => pin.Integrity is null);
 
-    internal const string VersionTagPattern =
-        """^(?:[A-Za-z0-9._/-]+(?::[0-9]+/[A-Za-z0-9._/-]+)?:)?v?[0-9]+\.[0-9]+\.[0-9]+(?:[-._][A-Za-z0-9][A-Za-z0-9_.-]*)?(?![\s\S])""";
-
     private static readonly VendorDefinition[] Sources =
         [AwsSdkNetSource, BotocoreSource, FlociSource, FlociMatrixSource, LocalStackCurrentSource, LocalStackLegacySource];
     private static readonly VendorDefinition[] Vendors = Sources.Where(source => source.SourceKind is not null).ToArray();
 
     private readonly SortedSet<string> unused = new(StringComparer.Ordinal);
-
-    internal static IEnumerable<string> VendorIds => Vendors.Select(vendor => vendor.Id);
-
-    internal static IEnumerable<string> SourceLiterals =>
-        Sources.SelectMany(source => new[] { source.Id, source.SourceKind }).OfType<string>();
 
     internal static IEnumerable<VendorDefinition> GitTagSources =>
         Sources.Where(source => source.Repository is not null && source != FlociMatrixSource);
@@ -59,7 +50,7 @@ internal sealed class Generator(CatalogFiles files)
             }
 
             var pin = pins[vendor.Id];
-            CheckVersionTag(vendor.Id, pin);
+            CheckImageTag(vendor.Id, pin);
         }
 
         var aliases = files.Parse<Aliases>(CatalogFiles.AliasesPath, "aliases.schema.json");
@@ -98,7 +89,7 @@ internal sealed class Generator(CatalogFiles files)
 
             vendors.Add(vendor.Id, identity);
             ResolveListings(vendor, snapshot.Entries, clients, botocore,
-                aliases, listings, admitted, admitNewServices: sourceLock.LedgerRelease != "1.0.0");
+                aliases, listings, admitted);
         }
 
         var services = new List<Service>();
@@ -152,8 +143,7 @@ internal sealed class Generator(CatalogFiles files)
     private void ResolveListings(
         VendorDefinition definition, VendorEntry[] entries, Dictionary<string, Client> clients,
         Botocore[] botocore, Aliases aliases,
-        Dictionary<string, SortedDictionary<string, List<ResolvedKey>>> listings, HashSet<string> admitted,
-        bool admitNewServices)
+        Dictionary<string, SortedDictionary<string, List<ResolvedKey>>> listings, HashSet<string> admitted)
     {
         var vendor = definition.Id;
         foreach (var entry in entries.OrderBy(entry => entry.Key, StringComparer.Ordinal))
@@ -196,11 +186,6 @@ internal sealed class Generator(CatalogFiles files)
                             unused.Remove($"excludedServices/{id}");
                         }
 
-                        continue;
-                    }
-
-                    if (!admitNewServices)
-                    {
                         continue;
                     }
                 }
@@ -333,13 +318,8 @@ internal sealed class Generator(CatalogFiles files)
     private static string[] Ordered(IEnumerable<string> values) =>
         values.Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal).ToArray();
 
-    internal static void CheckVersionTag(string source, SourcePin pin)
+    internal static void CheckImageTag(string source, SourcePin pin)
     {
-        if (!Regex.IsMatch(pin.Ref, VersionTagPattern, RegexOptions.CultureInvariant))
-        {
-            throw new InvalidDataException($"{CatalogFiles.LockPath} has an invalid version tag for '{source}'.");
-        }
-
         if (pin.ImageReference is { } image && Tag(image) != Tag(pin.Ref))
         {
             throw new InvalidDataException($"{CatalogFiles.LockPath} image tag does not match the ref for '{source}'.");

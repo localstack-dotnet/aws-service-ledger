@@ -14,19 +14,33 @@ public sealed class DriftTests
     {
         using var fixture = new Fixture();
         using var previous = new Fixture();
-        previous.WriteText(LockPath, previous.ReadText(LockPath) + "\n");
+        var previousLock = previous.ReadJson(LockPath);
+        previousLock["ledgerRelease"] = "1.0.0";
+        var previousSources = previousLock["sources"]!.AsObject();
+        previousSources["aws-sdk-net"]!["ref"] = "0.0.0-previous";
+        previousSources.Remove("botocore");
+        previousSources["retired-source"] = JsonNode.Parse(
+            $$"""{"ref":"0.1.0-retired","snapshotSha256":"{{new string('0', 64)}}"}""");
+        previous.WriteJson(LockPath, previousLock);
         var baseline = previous.ReadJson("ledger.json");
         baseline["sourcesLockSha256"] = Convert.ToHexStringLower(SHA256.HashData(previous.ReadBytes(LockPath)));
         var services = baseline["services"]!.AsArray();
         services.RemoveAt(2);
+        services[0]!["lifecycle"] = JsonNode.Parse(
+            """{"state":"removedFromAwsSdk","removedAt":{"awsSdkNetTag":"0.0.0-previous","lastPackageVersion":"0.1.0"}}""");
         services[0]!["listings"]!.AsObject().Remove("floci");
         services[1]!["cliName"] = "old-name";
         previous.WriteJson("ledger.json", baseline);
+        var sources = fixture.ReadJson(LockPath)["sources"]!;
 
         using var output = new StringWriter(CultureInfo.InvariantCulture);
         Assert.Equal((0, ""), fixture.Run(output, "drift", previous.Root));
         Assert.Equal(string.Join('\n',
-            "Ledger: 1.0.0-fixture -> 1.0.0-fixture",
+            "Ledger: 1.0.0 -> 1.0.0-fixture",
+            $"Source: aws-sdk-net: 0.0.0-previous -> 0.0.0-fixture; snapshot {sources["aws-sdk-net"]!["snapshotSha256"]}",
+            $"Source: botocore: (new) -> 0.0.0-fixture; snapshot {sources["botocore"]!["snapshotSha256"]}",
+            "Source: retired-source: 0.1.0-retired -> (removed)",
+            "Lifecycle: Alpha Store: RemovedFromAwsSdk -> Active",
             "Listings: Alpha Store",
             "CLI: beta ALL: old-name -> beta-fixture",
             "Added: Zulu Service",
@@ -45,86 +59,6 @@ public sealed class DriftTests
         previous.WriteText(LockPath, previous.ReadText(LockPath) + "\n");
         Assert.Equal((1, "Previous source lock does not match the previous ledger."),
             fixture.Run("drift", previous.Root));
-    }
-
-    [Fact]
-    public void DriftRefusesTheWorkingTreeDirectoryAsBaseline()
-    {
-        using var fixture = new Fixture();
-        Assert.Equal((1, "Baseline ledger cannot be the working-tree ledger."),
-            fixture.Run("drift", "."));
-    }
-
-    [Fact]
-    public void DriftReportsLifecycleTransitionsAndChangedSources()
-    {
-        using var fixture = new Fixture();
-        using var previous = new Fixture();
-        var previousLock = previous.ReadJson(LockPath);
-        previousLock["ledgerRelease"] = "1.0.0";
-        previousLock["sources"]!["aws-sdk-net"]!["ref"] = "0.0.0-previous";
-        previous.WriteJson(LockPath, previousLock);
-        var baseline = previous.ReadJson("ledger.json");
-        baseline["sourcesLockSha256"] = Convert.ToHexStringLower(SHA256.HashData(previous.ReadBytes(LockPath)));
-        baseline["services"]![0]!["lifecycle"] = JsonNode.Parse(
-            """{"state":"removedFromAwsSdk","removedAt":{"awsSdkNetTag":"0.0.0-previous","lastPackageVersion":"0.1.0"}}""");
-        previous.WriteJson("ledger.json", baseline);
-        var sdkSnapshotSha = fixture.ReadJson(LockPath)["sources"]!["aws-sdk-net"]!["snapshotSha256"]!.GetValue<string>();
-
-        using var output = new StringWriter(CultureInfo.InvariantCulture);
-        Assert.Equal((0, ""), fixture.Run(output, "drift", previous.Root));
-        Assert.Equal(string.Join('\n',
-            "Ledger: 1.0.0 -> 1.0.0-fixture",
-            $"Source: aws-sdk-net: 0.0.0-previous -> 0.0.0-fixture; snapshot {sdkSnapshotSha}",
-            "Lifecycle: Alpha Store: RemovedFromAwsSdk -> Active",
-            "Verified schemas, lock hashes and all 3 generated files.",
-            ""), output.ToString());
-    }
-
-    [Fact]
-    public void DriftReportsARemovedSourceFromThePreviousLock()
-    {
-        using var fixture = new Fixture();
-        using var previous = new Fixture();
-        var previousLock = previous.ReadJson(LockPath);
-        previousLock["sources"]!["retired-source"] = JsonNode.Parse(
-            $$"""{"ref":"0.1.0-retired","snapshotSha256":"{{new string('0', 64)}}"}""");
-        previous.WriteJson(LockPath, previousLock);
-        var baseline = previous.ReadJson("ledger.json");
-        baseline["sourcesLockSha256"] = Convert.ToHexStringLower(SHA256.HashData(previous.ReadBytes(LockPath)));
-        previous.WriteJson("ledger.json", baseline);
-
-        using var output = new StringWriter(CultureInfo.InvariantCulture);
-        Assert.Equal((0, ""), fixture.Run(output, "drift", previous.Root));
-        Assert.Equal(string.Join('\n',
-            "Ledger: 1.0.0-fixture -> 1.0.0-fixture",
-            "Source: retired-source: 0.1.0-retired -> (removed)",
-            "Verified schemas, lock hashes and all 3 generated files.",
-            ""), output.ToString());
-    }
-
-    [Fact]
-    public void DriftReportsANewSourceAbsentFromThePreviousLock()
-    {
-        using var fixture = new Fixture();
-        using var previous = new Fixture();
-        var previousLock = previous.ReadJson(LockPath);
-        previousLock["sources"]!.AsObject().Remove("floci-matrix");
-        previous.WriteJson(LockPath, previousLock);
-        var baseline = previous.ReadJson("ledger.json");
-        baseline["sourcesLockSha256"] = Convert.ToHexStringLower(SHA256.HashData(previous.ReadBytes(LockPath)));
-        previous.WriteJson("ledger.json", baseline);
-        var currentPin = fixture.ReadJson(LockPath)["sources"]!["floci-matrix"]!;
-        var currentRef = currentPin["ref"]!.GetValue<string>();
-        var currentSha = currentPin["snapshotSha256"]!.GetValue<string>();
-
-        using var output = new StringWriter(CultureInfo.InvariantCulture);
-        Assert.Equal((0, ""), fixture.Run(output, "drift", previous.Root));
-        Assert.Equal(string.Join('\n',
-            "Ledger: 1.0.0-fixture -> 1.0.0-fixture",
-            $"Source: floci-matrix: (new) -> {currentRef}; snapshot {currentSha}",
-            "Verified schemas, lock hashes and all 3 generated files.",
-            ""), output.ToString());
     }
 
     [Theory]

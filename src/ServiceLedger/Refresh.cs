@@ -34,7 +34,7 @@ internal static class Refresh
 
         var legacySource = LocalStackLegacySource.Id;
         var legacyPin = pins[legacySource];
-        CheckVersionTag(legacySource, legacyPin);
+        CheckImageTag(legacySource, legacyPin);
         var legacy = files.LoadSnapshot<VendorEntry>(legacySource, legacyPin);
         var legacyVendor = legacy.Vendor!;
         if (legacyVendor.CapturedAt != legacy.CapturedAt

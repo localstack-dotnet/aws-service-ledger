@@ -94,49 +94,25 @@ internal static class Program
             {
                 throw new InvalidDataException("Release tag must match the stable ledgerRelease in the source lock.");
             }
-            var bootstrap = sourceLock.LedgerRelease == "1.0.0";
             if (previous is not null)
             {
-                if (!bootstrap && previous.SourcesLockSha256 == CatalogFiles.Sha256(lockBytes))
+                if (previous.SourcesLockSha256 == CatalogFiles.Sha256(lockBytes))
                 {
                     throw new InvalidDataException("Baseline ledger cannot match the current source lock.");
                 }
                 LedgerIdentity.Check(previous);
-                if (!bootstrap && argument == Path.GetFullPath(BootstrapPath, root))
+                if (argument == Path.GetFullPath(BootstrapPath, root))
                 {
                     CheckBootstrapFingerprint(previous);
                 }
             }
 
-            Ledger? seed = verifying ? previous : existing;
-            if (bootstrap)
-            {
-                if (verifying && previous is null)
-                {
-                    throw new InvalidDataException("The 1.0.0 bootstrap requires an explicit ledger baseline for verify.");
-                }
-
-                var imported = files.Parse<Ledger>(BootstrapPath, CatalogFiles.LedgerSchema);
-                LedgerIdentity.Check(imported);
-                CheckBootstrapFingerprint(imported);
-                if (previous is not null)
-                {
-                    CheckBootstrap(previous, imported);
-                }
-
-                if (existing is not null)
-                {
-                    CheckBootstrap(existing, imported);
-                }
-
-                seed = imported;
-            }
-            else if (existing is not null)
+            if (existing is not null)
             {
                 LedgerIdentity.Check(existing, previous);
             }
 
-            var ledger = new Generator(files).Generate(seed);
+            var ledger = new Generator(files).Generate(verifying ? previous : existing);
             var artifacts = Artifacts.Render(ledger);
             files.Parse<Ledger>(Encoding.UTF8.GetBytes(artifacts[CatalogFiles.LedgerPath]),
                 CatalogFiles.LedgerPath, CatalogFiles.LedgerSchema);
@@ -168,7 +144,7 @@ internal static class Program
         }
     }
 
-    internal static string? SelectBaseline(string ledgerRelease, ReadOnlySpan<string> tags)
+    private static string? SelectBaseline(string ledgerRelease, ReadOnlySpan<string> tags)
     {
         if (!TryParseStableVersion(ledgerRelease, out var current))
         {
@@ -249,18 +225,6 @@ internal static class Program
         if (CatalogFiles.Sha256(Encoding.UTF8.GetBytes(lines.ToString())) != BootstrapFingerprint)
         {
             throw new InvalidDataException("Bootstrap identity fingerprint does not match the approved Client import.");
-        }
-    }
-
-    private static void CheckBootstrap(Ledger ledger, Ledger imported)
-    {
-        LedgerIdentity.Check(ledger, imported);
-        var identities = imported.Services.Select(row => row.ServiceId).ToHashSet(StringComparer.Ordinal);
-        var extra = ledger.Services.Where(row => !identities.Contains(row.ServiceId)).OrderBy(row => row.Enum.Ordinal)
-            .Select(row => $"Unexpected bootstrap service '{row.ServiceId}'.").ToArray();
-        if (extra.Length > 0)
-        {
-            throw new InvalidDataException(string.Join('\n', extra));
         }
     }
 

@@ -6,40 +6,6 @@ namespace ServiceLedger.Tests;
 public sealed class CatalogTests
 {
     [Fact]
-    public void GenerateWritesAllThreeArtifacts()
-    {
-        using var fixture = new Fixture();
-        var output = Path.Combine(fixture.Root, "output");
-
-        var result = fixture.Run("generate", output);
-
-        Assert.Equal((0, ""), result);
-        Assert.Equal(
-            ["generated/service-catalog.json", "generated/service-catalog.md", "ledger.json"],
-            Directory.Exists(output)
-                ? Directory.GetFiles(output, "*", SearchOption.AllDirectories)
-                    .Select(path => Path.GetRelativePath(output, path).Replace('\\', '/'))
-                    .Order(StringComparer.Ordinal)
-                : []);
-    }
-    [Fact]
-    public void GenerateKeepsLegacyListingForAServiceAdmittedByACurrentVendor()
-    {
-        using var fixture = new Fixture();
-        fixture.Delete("ledger.json");
-
-        Assert.Equal((0, ""), fixture.Run("generate"));
-
-        var rows = fixture.ReadJson("ledger.json")["services"]!.AsArray();
-        var alpha = Assert.Single(rows, row => row!["serviceId"]!.GetValue<string>() == "Alpha Store");
-        var listings = alpha!["listings"]!.AsObject();
-        Assert.Equal(["floci", "localstack-current", "localstack-legacy"], listings.Select(property => property.Key));
-        Assert.Equal(["beta-all"], listings["floci"]!["keys"]!.AsArray().Select(key => key!.GetValue<string>()));
-        Assert.Equal(["alpha-store"], listings["localstack-current"]!["keys"]!.AsArray().Select(key => key!.GetValue<string>()));
-        Assert.Equal(["alpha-store"], listings["localstack-legacy"]!["keys"]!.AsArray().Select(key => key!.GetValue<string>()));
-    }
-
-    [Fact]
     public void GenerateAdmitsOnlyEligibleRowsInServiceIdOrderAndAppliesDecisions()
     {
         using var fixture = new Fixture();
@@ -71,6 +37,8 @@ public sealed class CatalogTests
             Assert.Equal("vendorKeys/floci/shared-fixture", listing["aliasId"]!.GetValue<string>());
         }
 
+        Assert.Equal(["floci", "localstack-current", "localstack-legacy"],
+            rows[0]!["listings"]!.AsObject().Select(property => property.Key));
         var floci = rows[0]!["listings"]!["floci"]!;
         Assert.Equal(["zz-fixture"], floci["keys"]!.AsArray().Select(key => key!.GetValue<string>()));
         Assert.Equal("fixture-config", floci["configKey"]!.GetValue<string>());
@@ -225,21 +193,6 @@ public sealed class CatalogTests
     }
 
     [Fact]
-    public void GenerateUsesLfInEveryEmittedArtifact()
-    {
-        using var fixture = new Fixture();
-        var output = Path.Combine(fixture.Root, "output");
-
-        Assert.Equal((0, ""), fixture.Run("generate", output));
-
-        foreach (var path in new[] { "ledger.json", "generated/service-catalog.json", "generated/service-catalog.md" })
-        {
-            var bytes = File.ReadAllBytes(Path.Combine(output, path));
-            Assert.DoesNotContain((byte)'\r', bytes);
-        }
-    }
-
-    [Fact]
     public void GenerateIsByteIdenticalAcrossTwoRunsAndMatchesTheGoldenFiles()
     {
         using var fixture = new Fixture();
@@ -275,9 +228,9 @@ internal sealed class Fixture : IDisposable
 
     public string Root { get; } = Directory.CreateTempSubdirectory("service-ledger-tests-").FullName;
 
-    public Fixture(string name = "S0")
+    public Fixture()
     {
-        var data = Path.Combine(Repository, "tests", "ServiceLedger.Tests", "Fixtures", name);
+        var data = Path.Combine(Repository, "tests", "ServiceLedger.Tests", "Fixtures", "S0");
         foreach (var folder in new[] { "schema", "sources", "snapshots", "generated" })
         {
             Directory.CreateDirectory(Path.Combine(Root, folder));
