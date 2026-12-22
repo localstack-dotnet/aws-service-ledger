@@ -151,6 +151,24 @@ public sealed class RefreshTests
     }
 
     [Fact]
+    public void RefreshRecordsTheLastStableVersionOfEveryClientThatLeftTheSdk()
+    {
+        using var fixture = new Fixture();
+        SetDates(fixture);
+        fixture.ChangeSnapshot("aws-sdk-net", snapshot =>
+        {
+            snapshot["entries"] = JsonNode.Parse("""[{"serviceId":"Alpha Store","sdkPackage":"AWSSDK.Alpha"}]""");
+            snapshot["removed"]!["S3"] = "0.1.0";
+        });
+
+        Assert.Equal((0, ""), Run(fixture, uri => uri.AbsoluteUri == "https://api.nuget.org/v3-flatcontainer/awssdk.alpha/index.json"
+            ? Response("""{"versions":["4.0.2.9","4.0.2.10","5.0.0-preview.1"]}""") : Source(uri)));
+
+        Assert.Equal("""{"Alpha Store":"4.0.2.10","Retired Fixture":"0.9.0"}""",
+            fixture.ReadJson("snapshots/aws-sdk-net.json")["removed"]?.ToJsonString());
+    }
+
+    [Fact]
     public void BotocoreKeepsNewestModelPerDirectory()
     {
         using var fixture = new Fixture();
@@ -261,6 +279,7 @@ public sealed class RefreshTests
             Response("""{"object":{"type":"tag","sha":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}}"""),
         "api.github.com" => Tag(uri),
         "docs.localstack.cloud" => Response(Coverage),
+        "api.nuget.org" => Response("""{"versions":["1.0.0"]}"""),
         "codeload.github.com" when uri.AbsolutePath.StartsWith("/aws/", StringComparison.Ordinal) =>
             Archive(
                 ("sdk/src/Services/S3/Generated/AmazonS3Config.cs", """base.ServiceId = "S3";"""),
