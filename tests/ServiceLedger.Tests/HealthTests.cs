@@ -24,7 +24,7 @@ public sealed class HealthTests
         Assert.Equal((0, ""), fixture.Run("health-check", "floci", Capture));
 
         fixture.WriteText(Capture, """{"services":{"shared-fixture":"running","pinpoint":"available","beta-all":"available"}}""");
-        Assert.Equal((1, "floci health drift: 2 unexpected, 2 missing."),
+        Assert.Equal((1, "floci health drift: unexpected beta-all, pinpoint; missing excluded-sample, fixture-ignore."),
             fixture.Run("health-check", "floci", Capture));
     }
 
@@ -44,7 +44,7 @@ public sealed class HealthTests
     {
         using var fixture = new Fixture();
         fixture.WriteText(Capture, """{"services":{"other":"available"}}""");
-        Assert.Equal((1, "localstack-current health drift: 1 unexpected, 0 missing."),
+        Assert.Equal((1, "localstack-current health drift: unexpected other; missing none."),
             fixture.Run("health-check", "localstack-current", Capture));
     }
 
