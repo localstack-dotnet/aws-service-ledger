@@ -26,18 +26,19 @@ internal static class HealthCheck
             expected.Add("pinpoint");
         }
 
-        int unexpected = actual.Count(key => !expected.Contains(key));
-        int missing = exact ? expected.Count(key => !actual.Contains(key)) : 0;
-        if (unexpected != 0 || missing != 0)
+        var unexpected = actual.Except(expected).Order(StringComparer.Ordinal).ToArray();
+        var missing = exact ? expected.Except(actual).Order(StringComparer.Ordinal).ToArray() : [];
+        if (unexpected.Length > 0 || missing.Length > 0)
         {
-            throw new InvalidDataException(FormattableString.Invariant(
-                $"{source} health drift: {unexpected} unexpected, {missing} missing."));
+            throw new InvalidDataException($"{source} health drift: unexpected {Names(unexpected)}; missing {Names(missing)}.");
         }
         if (!exact && !actual.Overlaps(coverage))
         {
             throw new InvalidDataException($"{source} health capture must contain at least one coverage key.");
         }
     }
+
+    private static string Names(string[] keys) => keys.Length == 0 ? "none" : string.Join(", ", keys);
 
     private static HashSet<string> ReadKeys(byte[] response)
     {

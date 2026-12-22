@@ -41,3 +41,13 @@ jobs:
             git show "${baseline}:ledger.json" > "$previous"
           fi
           dotnet run --project src/ServiceLedger -c Release --no-build -- verify "$previous"
+      # select-baseline only looks below ledgerRelease, so a published release needs its own check until the next bump.
+      - name: Check the published release is unchanged
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="v$(jq -r .ledgerRelease sources/sources.lock.json)"
+          if [[ -n "$(git tag --list "$tag")" ]] && ! git show "${tag}:ledger.json" | cmp - ledger.json; then
+            echo "::error::ledger.json differs from the published ${tag}. Raise ledgerRelease in sources/sources.lock.json and regenerate."
+            exit 1
+          fi

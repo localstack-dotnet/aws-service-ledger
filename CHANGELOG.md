@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- `refresh` records the last package version of a client that left the AWS SDK, so `generate` can record its removal.
+- `health-check` names the unexpected and missing keys.
+- CI rejects a `ledger.json` that differs from the published tag of the same `ledgerRelease`.
+
 ## 1.1.0
 
 - Add offline release staging with checksums, baseline drift reports, and health capture checks for Floci and current LocalStack.

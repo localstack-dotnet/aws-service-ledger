@@ -34,7 +34,7 @@ internal static class Refresh
 
         var legacySource = LocalStackLegacySource.Id;
         var legacyPin = pins[legacySource];
-        CheckVersionTag(legacySource, legacyPin);
+        CheckImageTag(legacySource, legacyPin);
         var legacy = files.LoadSnapshot<VendorEntry>(legacySource, legacyPin);
         var legacyVendor = legacy.Vendor!;
         if (legacyVendor.CapturedAt != legacy.CapturedAt
@@ -59,7 +59,7 @@ internal static class Refresh
         var current = ReadContent(coverageSource, () => EmulatorSourceReaders.Coverage(
             coverage.Content.ReadAsByteArrayAsync().GetAwaiter().GetResult(), pins[coverageSource], coverageUrl));
         Stage(files, pins, staged, current);
-        ReadArchive(AwsSdkNetSource, AwsSourceReaders.Sdk);
+        ReadArchive(AwsSdkNetSource, AwsSourceReaders.Sdk, entries => RemovedClients(files, get, entries));
         ReadArchive(BotocoreSource, AwsSourceReaders.Botocore);
         var registryUrl = FlociSource.FetchUrl(floci.Integrity);
         using var registryResponse = Read(get, registryUrl, FlociSource.Id);
@@ -80,7 +80,8 @@ internal static class Refresh
 
         files.Write(CatalogFiles.LockPath, lockContents);
 
-        void ReadArchive<T>(VendorDefinition source, Func<Stream, T[]> parse)
+        void ReadArchive<T>(VendorDefinition source, Func<Stream, T[]> parse,
+            Func<T[], Dictionary<string, string>?>? removed = null)
         {
             var pin = pins[source.Id];
             using var response = Read(get, source.FetchUrl(pin.Integrity), source.Id);
@@ -89,9 +90,35 @@ internal static class Refresh
                 using var body = response.Content.ReadAsStream();
                 return parse(body);
             });
-            var snapshot = new Snapshot<T>(source.Id, pin.Ref, pin.Integrity, pin.CapturedAt!, null, entries, null);
+            var snapshot = new Snapshot<T>(source.Id, pin.Ref, pin.Integrity, pin.CapturedAt!, null, entries, removed?.Invoke(entries));
             Stage(files, pins, staged, snapshot);
         }
+    }
+
+    // Verify needs the last version for as long as the release baseline lists the client as active, so entries carry forward.
+    private static Dictionary<string, string>? RemovedClients(
+        CatalogFiles files, Func<Uri, HttpResponseMessage> get, Client[] entries)
+    {
+        var previous = files.Parse<Snapshot<Client>>(CatalogFiles.SnapshotPath(AwsSdkNetSource.Id), CatalogFiles.SnapshotSchema);
+        var current = entries.Select(client => client.ServiceId).ToHashSet(StringComparer.Ordinal);
+        var removed = new SortedDictionary<string, string>(previous.Removed ?? [], StringComparer.Ordinal);
+        foreach (var client in previous.Entries.Where(client => !current.Contains(client.ServiceId)))
+        {
+            removed[client.ServiceId] = LastPackageVersion(get, client.SdkPackage);
+        }
+
+        var remaining = removed.Where(pair => !current.Contains(pair.Key)).ToDictionary(StringComparer.Ordinal);
+        return remaining.Count == 0 ? null : remaining;
+    }
+
+    private static string LastPackageVersion(Func<Uri, HttpResponseMessage> get, string package)
+    {
+        var source = $"{package} NuGet versions";
+        using var response = Read(get, $"https://api.nuget.org/v3-flatcontainer/{package.ToLowerInvariant()}/index.json", source);
+        // NuGet lists versions in ascending order.
+        return ReadContent(source, () => JsonNode.Parse(ReadText(source, response))?["versions"]?.AsArray()
+                .Select(version => version!.GetValue<string>()).LastOrDefault(version => !version.Contains('-', StringComparison.Ordinal)))
+            ?? throw new InvalidDataException($"{source} contain no stable version.");
     }
 
     private static string ReadText(string source, HttpResponseMessage response) =>

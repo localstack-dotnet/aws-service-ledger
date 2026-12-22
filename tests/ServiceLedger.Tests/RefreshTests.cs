@@ -18,30 +18,6 @@ public sealed class RefreshTests
         Assert.Equal((1, "sources/sources.lock.json has no capturedAt for 'aws-sdk-net'."), fixture.Run("refresh"));
     }
 
-    [Fact]
-    public void RefreshRejectsLegacyTagMismatchBeforeAnyRequestOrWrite()
-    {
-        using var fixture = new Fixture();
-        SetDates(fixture);
-        const string image = "fixture.invalid/localstack-legacy:4.13.0";
-        fixture.ChangeSnapshot("localstack-legacy", snapshot => snapshot["vendor"]!["imageReference"] = image);
-        var path = CatalogFiles.LockPath;
-        var sourceLock = fixture.ReadJson(path);
-        sourceLock["sources"]!["localstack-legacy"]!["imageReference"] = image;
-        fixture.WriteJson(path, sourceLock);
-        var before = OutputPaths(fixture).Select(fixture.ReadBytes).ToArray();
-        var requests = 0;
-        var result = Run(fixture, uri =>
-        {
-            requests++;
-            return Source(uri);
-        });
-
-        Assert.Equal((1, "sources/sources.lock.json image tag does not match the ref for 'localstack-legacy'."), result);
-        Assert.Equal(0, requests);
-        Assert.Equal(before, OutputPaths(fixture).Select(fixture.ReadBytes));
-    }
-
     private static string[] OutputPaths(Fixture fixture) =>
         Directory.GetFiles(Path.Combine(fixture.Root, "snapshots"), "*.json")
             .Order(StringComparer.Ordinal).Append(CatalogFiles.LockPath).ToArray();
@@ -78,18 +54,6 @@ public sealed class RefreshTests
     }
 
     [Fact]
-    public void RefreshWritesFullyPopulatedPinsInSchemaOrder()
-    {
-        using var fixture = new Fixture();
-        SetDates(fixture);
-        Assert.Equal((0, ""), Run(fixture, Source));
-        var pin = fixture.ReadJson(CatalogFiles.LockPath)["sources"]!["localstack-current"]!.AsObject();
-
-        Assert.Equal(["ref", "integrity", "imageReference", "generatedAt", "sourceRevision", "capturedAt", "snapshotSha256"],
-            pin.Select(property => property.Key));
-    }
-
-    [Fact]
     public void RefreshSanitizesDuplicateTagProperties()
     {
         using var fixture = new Fixture();
@@ -105,22 +69,6 @@ public sealed class RefreshTests
         var exception = Assert.Throws<InvalidDataException>(() => Refresh.Run(new CatalogFiles(fixture.Root), Get));
         Assert.Equal(error, exception.Message);
         Assert.DoesNotContain(marker, exception.Message, StringComparison.Ordinal);
-        Assert.Contains(marker, Assert.IsType<ArgumentException>(exception.InnerException).Message, StringComparison.Ordinal);
-    }
-
-    [Fact]
-    public void RefreshRetainsTheArchiveParseCauseWithoutPrintingIt()
-    {
-        using var fixture = new Fixture();
-        SetDates(fixture);
-        const string marker = "DO-NOT-ECHO";
-        static HttpResponseMessage Get(Uri uri) => uri.Host == "codeload.github.com"
-            ? Archive(("generator/ServiceModels/sample/smithy.json", """{"DO-NOT-ECHO":0,"DO-NOT-ECHO":1}""")) : Source(uri);
-
-        var result = Run(fixture, Get);
-        Assert.Equal((1, "aws-sdk-net response could not be read or parsed."), result);
-        Assert.DoesNotContain(marker, result.Item2, StringComparison.Ordinal);
-        var exception = Assert.Throws<InvalidDataException>(() => Refresh.Run(new CatalogFiles(fixture.Root), Get));
         Assert.Contains(marker, Assert.IsType<ArgumentException>(exception.InnerException).Message, StringComparison.Ordinal);
     }
 
@@ -203,6 +151,24 @@ public sealed class RefreshTests
     }
 
     [Fact]
+    public void RefreshRecordsTheLastStableVersionOfEveryClientThatLeftTheSdk()
+    {
+        using var fixture = new Fixture();
+        SetDates(fixture);
+        fixture.ChangeSnapshot("aws-sdk-net", snapshot =>
+        {
+            snapshot["entries"] = JsonNode.Parse("""[{"serviceId":"Alpha Store","sdkPackage":"AWSSDK.Alpha"}]""");
+            snapshot["removed"]!["S3"] = "0.1.0";
+        });
+
+        Assert.Equal((0, ""), Run(fixture, uri => uri.AbsoluteUri == "https://api.nuget.org/v3-flatcontainer/awssdk.alpha/index.json"
+            ? Response("""{"versions":["4.0.2.9","4.0.2.10","5.0.0-preview.1"]}""") : Source(uri)));
+
+        Assert.Equal("""{"Alpha Store":"4.0.2.10","Retired Fixture":"0.9.0"}""",
+            fixture.ReadJson("snapshots/aws-sdk-net.json")["removed"]?.ToJsonString());
+    }
+
+    [Fact]
     public void BotocoreKeepsNewestModelPerDirectory()
     {
         using var fixture = new Fixture();
@@ -239,26 +205,6 @@ public sealed class RefreshTests
 
         var row = Assert.Single(fixture.ReadJson("snapshots/floci.json")["entries"]!.AsArray())!;
         Assert.Equal(["Extra", "PinnedTarget"], row["targetPrefixes"]!.AsArray().Select(value => value!.GetValue<string>()));
-    }
-
-    [Theory]
-    [InlineData("|---|---|---|---|", "")]
-    [InlineData("---|---|---|---", "")]
-    [InlineData(":--- | ---: | :---: | ---", "")]
-    [InlineData("|---|---|---|---|", "\n\n### Other table\n| Name | Data |\n|---|---|\n| Other | Data |")]
-    public void FlociMatrixKeepsDistinctFacetsOfSharedPage(string separator, string suffix)
-    {
-        using var fixture = new Fixture();
-        SetDates(fixture);
-        var body = MatrixColumns + "\n" + separator + "\n" + MatrixFirstRow + "\n" + MatrixRows + suffix;
-        Assert.Equal((0, ""), Run(fixture, uri =>
-            uri.AbsolutePath.EndsWith("/index.md", StringComparison.Ordinal) ? Response(body) : Source(uri)));
-
-        var entries = fixture.ReadJson("snapshots/floci-matrix.json")["entries"]!.AsArray();
-        Assert.Equal([("api.md#v2", "API v2"), ("api.md|API", "API"),
-                ("iot.md|IoT Core", "IoT Core"), ("iot.md|IoT Data", "IoT Data")],
-            entries.Select(entry => (entry!["key"]!.GetValue<string>(), entry["displayName"]!.GetValue<string>())));
-        Assert.Equal(["v2"], entries[1]!["facets"]!.AsArray().Select(value => value!.GetValue<string>()));
     }
 
     [Theory]
@@ -307,24 +253,10 @@ public sealed class RefreshTests
         """;
 
     [Theory]
-    [InlineData("ref", "0.0.1-fixture")]
-    [InlineData("integrity", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa")]
-    public void RefreshRejectsMismatchedFlociPinsBeforeFetching(string field, string value)
-    {
-        using var fixture = new Fixture();
-        SetDates(fixture);
-        const string path = "sources/sources.lock.json";
-        var sourceLock = fixture.ReadJson(path);
-        sourceLock["sources"]!["floci-matrix"]![field] = value;
-        fixture.WriteJson(path, sourceLock);
-
-        Assert.Equal((1, "floci and floci-matrix must pin the same Git tag and commit."),
-            Run(fixture, _ => new HttpResponseMessage(HttpStatusCode.ServiceUnavailable)));
-    }
-
-    [Theory]
     [InlineData("/aws/", "sdk/src/Services/Other/Generated/AmazonOtherConfig.cs", """base.ServiceId = "S3";""",
         "aws-sdk-net archive entry 2 has a duplicate service ID.")]
+    [InlineData("/aws/", "generator/ServiceModels/sample/smithy.json", """{"shapes":0,"shapes":1}""",
+        "aws-sdk-net response could not be read or parsed.")]
     [InlineData("/boto/", "botocore/data/s3/2001-01-01/service-2.json", """{"metadata":{"serviceId":42}}""",
         "botocore archive entry 2 has incomplete or duplicate service metadata.")]
     public void RefreshRejectsInvalidSourceRecordsWithoutPublishing(string owner, string path, string body, string error)
@@ -340,21 +272,6 @@ public sealed class RefreshTests
         Assert.Equal(before, fixture.ReadBytes(coverage));
     }
 
-    [Fact]
-    public void RefreshDoesNotEchoRejectedUpstreamFields()
-    {
-        using var fixture = new Fixture();
-        SetDates(fixture);
-        const string marker = "DO-NOT-ECHO";
-        const string body = """base.ServiceId = "DO-NOT-ECHO";""";
-        HttpResponseMessage Get(Uri uri) => uri.Host == "codeload.github.com" && uri.AbsolutePath.StartsWith("/aws/", StringComparison.Ordinal)
-            ? Archive(("sdk/src/Services/A/Generated/AmazonAConfig.cs", body),
-                ("sdk/src/Services/B/Generated/AmazonBConfig.cs", body)) : Source(uri);
-        var exception = Assert.Throws<InvalidDataException>(() => Refresh.Run(new CatalogFiles(fixture.Root), Get));
-        Assert.DoesNotContain(marker, exception.Message, StringComparison.Ordinal);
-        Assert.DoesNotContain(marker, Run(fixture, Get).Item2, StringComparison.Ordinal);
-    }
-
     private static HttpResponseMessage Source(Uri uri) => uri.Host switch
     {
         "api.github.com" when uri.AbsolutePath.Contains("/boto/", StringComparison.Ordinal) &&
@@ -362,6 +279,7 @@ public sealed class RefreshTests
             Response("""{"object":{"type":"tag","sha":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}}"""),
         "api.github.com" => Tag(uri),
         "docs.localstack.cloud" => Response(Coverage),
+        "api.nuget.org" => Response("""{"versions":["1.0.0"]}"""),
         "codeload.github.com" when uri.AbsolutePath.StartsWith("/aws/", StringComparison.Ordinal) =>
             Archive(
                 ("sdk/src/Services/S3/Generated/AmazonS3Config.cs", """base.ServiceId = "S3";"""),

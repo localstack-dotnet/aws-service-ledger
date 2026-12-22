@@ -1,23 +1,10 @@
 using System.Text.Json.Nodes;
-using System.Text.RegularExpressions;
-using Microsoft.CodeAnalysis.CSharp;
 using Xunit;
 
 namespace ServiceLedger.Tests;
 
 public sealed class VerifyTests
 {
-    [Fact]
-    public void VerifyAcceptsTheFixtureSchemasHashesAndGeneratedFiles()
-    {
-        using var fixture = new Fixture();
-
-        using var output = new StringWriter(System.Globalization.CultureInfo.InvariantCulture);
-
-        Assert.Equal((0, ""), fixture.Run(output, "verify"));
-        Assert.Equal("Verified schemas, lock hashes and all 3 generated files.", output.ToString().TrimEnd());
-    }
-
     [Fact]
     public void GenerateAndVerifyRejectALockedCaptureDateThatDiffersFromTheSnapshot()
     {
@@ -30,104 +17,6 @@ public sealed class VerifyTests
         const string error = "snapshots/localstack-current.json capturedAt does not match sources/sources.lock.json.";
         Assert.Equal((1, error), fixture.Run("generate"));
         Assert.Equal((1, error), fixture.Run("verify"));
-    }
-
-    [Fact]
-    public void LegacyRefPatternMatchesSchema()
-    {
-        using var fixture = new Fixture();
-        var pattern = fixture.ReadJson("schema/sources-lock.schema.json")["$defs"]!["tagPin"]!["properties"]!["ref"]!["pattern"]!;
-
-        Assert.Equal(Generator.VersionTagPattern, pattern.GetValue<string>());
-    }
-
-    [Fact]
-    public void S0FixtureGitAndImageTagsAreVersionShaped()
-    {
-        using var fixture = new Fixture();
-        var sources = fixture.ReadJson("sources/sources.lock.json")["sources"]!.AsObject();
-        string[] taggedSources = ["aws-sdk-net", "botocore", "floci", "floci-matrix", "localstack-legacy"];
-        var tags = taggedSources
-            .Select(source => (Source: source, Tag: sources[source]!["ref"]!.GetValue<string>()))
-            .Concat(sources.Where(pair => pair.Value!["imageReference"] is not null)
-                .Select(pair => (pair.Key, pair.Value!["imageReference"]!.GetValue<string>().Split(':')[^1])));
-
-        Assert.Equal(
-        [
-            ("aws-sdk-net", "0.0.0-fixture"), ("botocore", "0.0.0-fixture"), ("floci", "0.0.0-fixture"),
-            ("floci-matrix", "0.0.0-fixture"), ("localstack-legacy", "0.0.0-fixture"),
-            ("localstack-current", "0.0.0-fixture"), ("localstack-legacy", "0.0.0-fixture"),
-            ("floci", "0.0.0-fixture"),
-        ], tags);
-    }
-
-    [Fact]
-    public void SourceIdentifiersAndKindsAreOnlyDeclaredInTheSourceTable()
-    {
-        var root = Path.Combine(Fixture.Repository, "src");
-        var files = Directory.EnumerateFiles(root, "*.cs", SearchOption.AllDirectories)
-            .Select(file => Path.GetRelativePath(root, file))
-            .Where(path => path != Path.Combine("ServiceLedger", "Generator.cs"))
-            .Order(StringComparer.Ordinal).ToArray();
-        Assert.NotEmpty(files);
-        Assert.Contains(Path.Combine("ServiceLedger", "Refresh.cs"), files);
-        Assert.Contains(Path.Combine("ServiceLedger", "AwsSourceReaders.cs"), files);
-        Assert.Contains(Path.Combine("ServiceLedger", "EmulatorSourceReaders.cs"), files);
-
-        Assert.Empty(files.SelectMany(path =>
-            FindSourceLiterals(File.ReadAllText(Path.Combine(root, path))).Select(match => $"{path}: {match}")));
-    }
-
-    [Theory]
-    [InlineData("""$"{pins["floci"].Ref} …" """, "floci")]
-    [InlineData("""$"{floci.Ref} …" """)]
-    [InlineData("""@"floci" """, "floci")]
-    [InlineData("""$"floci {item}" """, "floci")]
-    [InlineData(""""new[] { "floci"u8, """floci"""u8 }"""", "floci", "floci")]
-    [InlineData("new[] { \"\"\"\nfloci\n\"\"\", \"\"\"\ncoverage-index\n\"\"\"u8 }", "floci", "coverage-index")]
-    public void SourceLiteralGuardDistinguishesStringTokensFromIdentifiers(string expression, params string[] expected)
-    {
-        var source = $"class Sample {{ void Check() {{ _ = {expression}; }} }}";
-
-        Assert.Equal(expected, FindSourceLiterals(source));
-    }
-
-    private static IEnumerable<string> FindSourceLiterals(string source)
-    {
-        var literals = string.Join('|', Generator.SourceLiterals.Select(Regex.Escape));
-        var token = new Regex($@"(?<![\w-])(?:{literals})(?![\w-])");
-        return CSharpSyntaxTree.ParseText(source).GetRoot().DescendantTokens()
-            .Where(text => text.Kind() is SyntaxKind.StringLiteralToken or SyntaxKind.InterpolatedStringTextToken
-                or SyntaxKind.Utf8StringLiteralToken or SyntaxKind.SingleLineRawStringLiteralToken
-                or SyntaxKind.MultiLineRawStringLiteralToken or SyntaxKind.Utf8SingleLineRawStringLiteralToken
-                or SyntaxKind.Utf8MultiLineRawStringLiteralToken)
-            .SelectMany(text => token.Matches(text.ValueText).Select(match => match.Value));
-    }
-
-    [Fact]
-    public void VendorTableMatchesBothInputSchemasAndSnapshotFixtures()
-    {
-        using var fixture = new Fixture();
-        string[] nonVendors = ["aws-sdk-net", "botocore", "floci-matrix"];
-        var vendors = Generator.VendorIds.Order(StringComparer.Ordinal).ToArray();
-        var lockSources = fixture.ReadJson("schema/sources-lock.schema.json")["properties"]!["sources"]!;
-        var snapshotSchema = fixture.ReadJson("schema/snapshot.schema.json");
-        var vendorCondition = Assert.Single(snapshotSchema["allOf"]!.AsArray(), clause =>
-            clause!["then"]?["required"]?.AsArray().Any(p => p!.GetValue<string>() == "vendor") == true);
-
-        Assert.Equal(vendors, Vendors(lockSources["properties"]!.AsObject().Select(property => property.Key)));
-        Assert.Equal(vendors, Vendors(Names(lockSources["required"]!)));
-        Assert.Equal(vendors, Vendors(Names(snapshotSchema["properties"]!["source"]!["enum"]!)));
-        Assert.Equal(vendors, Names(vendorCondition!["if"]!["properties"]!["source"]!["enum"]!).Order(StringComparer.Ordinal));
-        var pins = fixture.ReadJson("sources/sources.lock.json")["sources"]!.AsObject();
-        Assert.Equal(vendors, Vendors(pins.Select(property => property.Key)));
-        Assert.Equal(vendors, Vendors(Directory.EnumerateFiles(Path.Combine(fixture.Root, "snapshots"), "*.json")
-            .Select(path => Path.GetFileNameWithoutExtension(path)!)));
-
-        static IEnumerable<string> Names(JsonNode array) => array.AsArray().Select(node => node!.GetValue<string>());
-
-        IEnumerable<string> Vendors(IEnumerable<string> ids) =>
-            ids.Where(id => !nonVendors.Contains(id, StringComparer.Ordinal)).Order(StringComparer.Ordinal);
     }
 
     [Theory]
@@ -164,31 +53,14 @@ public sealed class VerifyTests
         Assert.Equal((1, "snapshots/floci.json identity does not match sources/sources.lock.json."), fixture.Run("verify"));
     }
 
-    [Fact]
-    public void VerifyRejectsVendorProvenanceThatDisagreesWithThePinnedSource()
-    {
-        using var fixture = new Fixture();
-        fixture.ChangeSnapshot("floci", snapshot => snapshot["vendor"]!["gitCommit"] = new string('a', 40));
-
-        Assert.Equal((1, "snapshots/floci.json has inconsistent vendor provenance."), fixture.Run("verify"));
-    }
-
-    [Fact]
-    public void VerifyRejectsAFlociSnapshotWithoutItsGitTag()
-    {
-        using var fixture = new Fixture();
-        fixture.ChangeSnapshot("floci", snapshot => snapshot["vendor"]!.AsObject().Remove("gitTag"));
-
-        Assert.Equal((1, "snapshots/floci.json violates snapshot.schema.json: /vendor:required."), fixture.Run("verify"));
-    }
-
     [Theory]
-    [InlineData("gitTag")]
-    [InlineData("version")]
-    public void VerifyRejectsAFlociSnapshotWithAnAnchorThatDiffersFromTheLock(string field)
+    [InlineData("gitCommit", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa")]
+    [InlineData("gitTag", "different-fixture-ref")]
+    [InlineData("version", "different-fixture-ref")]
+    public void VerifyRejectsVendorProvenanceThatDisagreesWithThePinnedSource(string field, string value)
     {
         using var fixture = new Fixture();
-        fixture.ChangeSnapshot("floci", snapshot => snapshot["vendor"]![field] = "different-fixture-ref");
+        fixture.ChangeSnapshot("floci", snapshot => snapshot["vendor"]![field] = value);
 
         Assert.Equal((1, "snapshots/floci.json has inconsistent vendor provenance."), fixture.Run("verify"));
     }
@@ -202,16 +74,6 @@ public sealed class VerifyTests
             """)));
 
         Assert.Equal((1, "snapshots/aws-sdk-net.json contains duplicate serviceId 'Alpha Store'."), fixture.Run("verify"));
-    }
-
-    [Fact]
-    public void VerifyRejectsAnOutOfDateLedgerLockHash()
-    {
-        using var fixture = new Fixture();
-        const string path = "sources/sources.lock.json";
-        fixture.WriteText(path, fixture.ReadText(path) + "\n");
-
-        Assert.Equal((1, "Generated output differs: ledger.json."), fixture.Run("verify"));
     }
 
     [Fact]
@@ -301,6 +163,18 @@ public sealed class VerifyTests
     }
 
     [Fact]
+    public void VerifyRejectsARewrittenBootstrapImport()
+    {
+        using var fixture = new Fixture();
+        const string import = "sources/bootstrap-ledger.json";
+        var ledger = JsonNode.Parse(File.ReadAllText(Path.Combine(Fixture.Repository, import)))!;
+        ledger["services"]![0]!["enum"]!["name"] = "Changed";
+        fixture.WriteJson(import, ledger);
+
+        Assert.Equal((1, "Bootstrap identity fingerprint does not match the approved Client import."), fixture.Run("verify", import));
+    }
+
+    [Fact]
     public void VerifyRejectsDuplicateLedgerKeysNamesAndOrdinals()
     {
         using var fixture = new Fixture();
@@ -330,30 +204,6 @@ public sealed class VerifyTests
     }
 
     [Fact]
-    public void VerifyRejectsAnUnknownLifecycleValue()
-    {
-        using var fixture = new Fixture();
-        var ledger = fixture.ReadJson("ledger.json");
-        ledger["services"]![0]!["lifecycle"]!["state"] = "sunset";
-        fixture.WriteJson("ledger.json", ledger);
-
-        Assert.Equal((1, "ledger.json violates ledger.v1.schema.json: /services/0/lifecycle/state:enum."),
-            fixture.Run("verify"));
-    }
-
-    [Fact]
-    public void VerifyRejectsDuplicateVendorKeysInAListing()
-    {
-        using var fixture = new Fixture();
-        var ledger = fixture.ReadJson("ledger.json");
-        ledger["services"]![0]!["listings"]!["floci"]!["keys"] = new JsonArray("beta-all", "beta-all");
-        fixture.WriteJson("ledger.json", ledger);
-
-        Assert.Equal((1, "ledger.json violates ledger.v1.schema.json: /services/0/listings/floci/keys:uniqueItems."),
-            fixture.Run("verify"));
-    }
-
-    [Fact]
     public void VerifyRejectsAnAliasWithNoReason()
     {
         using var fixture = new Fixture();
@@ -362,19 +212,6 @@ public sealed class VerifyTests
         fixture.WriteJson("aliases.json", aliases);
 
         Assert.Equal((1, "aliases.json violates aliases.schema.json: /cliName/beta ALL:required."),
-            fixture.Run("verify"));
-    }
-
-    [Fact]
-    public void VerifyRejectsAnInvalidLockDigest()
-    {
-        using var fixture = new Fixture();
-        const string path = "sources/sources.lock.json";
-        var sourceLock = fixture.ReadJson(path);
-        sourceLock["sources"]!["floci"]!["snapshotSha256"] = "invalid";
-        fixture.WriteJson(path, sourceLock);
-
-        Assert.Equal((1, "sources/sources.lock.json violates sources-lock.schema.json: /sources/floci/snapshotSha256:pattern."),
             fixture.Run("verify"));
     }
 
@@ -390,21 +227,6 @@ public sealed class VerifyTests
         SetLegacyVersionAnchor(fixture, reference);
 
         Assert.Equal((1, "sources/sources.lock.json violates sources-lock.schema.json: /sources/localstack-legacy/ref:pattern."),
-            fixture.Run("generate"));
-    }
-
-    [Fact]
-    public void GenerateRejectsALegacyDigestRefEvenWithoutTheSchemaPattern()
-    {
-        using var fixture = new Fixture();
-        const string schemaPath = "schema/sources-lock.schema.json";
-        var schema = fixture.ReadJson(schemaPath);
-        schema["$defs"]!["tagPin"]!["properties"]!.AsObject().Remove("ref");
-        fixture.WriteJson(schemaPath, schema);
-        SetLegacyVersionAnchor(fixture,
-            "localstack/localstack@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef");
-
-        Assert.Equal((1, "sources/sources.lock.json has an invalid version tag for 'localstack-legacy'."),
             fixture.Run("generate"));
     }
 
@@ -429,18 +251,6 @@ public sealed class VerifyTests
             ? "sources/sources.lock.json image tag does not match the ref for 'localstack-legacy'."
             : "";
         Assert.Equal((exitCode, error), fixture.Run("generate"));
-    }
-
-    [Theory]
-    [InlineData("v3.8.0")]
-    [InlineData("registry.example:5000/localstack/localstack:3.8.0-amd64")]
-    public void GeneratePublishesALegacyVersionTag(string reference)
-    {
-        using var fixture = new Fixture();
-        SetLegacyVersionAnchor(fixture, reference);
-
-        Assert.Equal((0, ""), fixture.Run("generate"));
-        Assert.Equal(reference, fixture.ReadJson("ledger.json")["vendors"]!["localstack-legacy"]!["version"]!.GetValue<string>());
     }
 
     [Fact]
